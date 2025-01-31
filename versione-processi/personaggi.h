@@ -4,12 +4,14 @@
 #define ALTEZZA_RANA 2
 #define LUNGHEZZA_RANA 4
 
-#define ALTEZZA_COCCODRILLO 1
-#define LUNGHEZZA_COCCODRILLO 7
+#define ALTEZZA_COCCODRILLO 2
+#define LUNGHEZZA_COCCODRILLO 8
 
 /* 
     Sprite del Coccodrillo:
-        ⟪:≡≡≡≡>
+          __
+        / o \____
+
 */
 
 /*
