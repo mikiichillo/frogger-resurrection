@@ -1,35 +1,32 @@
-#include <stdlib.h>
-#include <unistd.h>
-#include <ncurses.h>
-#include <pthread.h>
-#include <time.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <signal.h>
-#include <stdio.h>
+#include "librerie.h"
+#include "entities.h"
+#include "macro.h"
 
-#include "personaggi.h"
-
-void movRana();
 void gioco();
-
-
-int pipefd[2];
 
 int main(){
 
-    pid_t pidRana;
+    pid_t pidRana, pidCroc;
     pipe(pipefd); //Inizializzo la pipe
 
     initscr(); noecho(); curs_set(0); 
 
     pidRana = fork();
     if(pidRana < 0){
-        perror("Errore generazione processo Guardia.\n");
+        perror("Errore generazione processo Rana.\n");
         exit(1);
     } else if(pidRana == 0){
         close(pipefd[0]);
         movRana();
+        exit(0);
+    }
+    pidCroc = fork();
+    if(pidCroc < 0){
+        perror("Errore generazione processo Coccodrillo.\n");
+        exit(1);
+    } else if(pidCroc == 0){
+        close(pipefd[0]);
+        funCoccodrillo();
         exit(0);
     }
 
@@ -43,60 +40,48 @@ int main(){
     
 }
 
-void movRana(){
-    Rana rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, {"/00\\", "\\__/"}};
-    int c;
-
-    cbreak();
-    keypad(stdscr, true);
-    
-    write(pipefd[1], &rana, sizeof(rana));
-
-    while(1) {
-        c = (int)getch();
-
-        switch(c) {
-            case KEY_UP:  if(rana.yUp-2>=0){rana.yUp -= 2; rana.yDown -= 2;} break;         //La rana salta in avanti e indietro di 2 caselle
-            case KEY_DOWN: if(rana.yDown+2<LINES-3){rana.yUp += 2; rana.yDown += 2;} break;
-            case KEY_LEFT:  rana.xLeft -= 1; rana.xRight -= 1; break;       //Si sposta di lato di una sola casella
-            case KEY_RIGHT:  rana.xLeft += 1; rana.xRight += 1; break;
-            case ' ': break; //Caso con la barra spaziatrice, per sparare le bombe
-        }
-        
-        write(pipefd[1], &rana, sizeof(rana));
-
-    }
-
-    //close(pipefd[1]);
-}
-
-
 void gioco(){
 
-    start_color();
+    start_color(); srand(time(NULL));
     
-    init_pair(1, COLOR_BLACK, COLOR_GREEN);
-    init_pair(2, COLOR_WHITE, COLOR_CYAN);
-    init_pair(3, COLOR_BLACK, COLOR_YELLOW);
+    init_pair(Sponda, COLOR_BLACK, COLOR_YELLOW);
+    init_pair(Tane, COLOR_BLACK, COLOR_GREEN);
+    init_pair(Fiume, COLOR_WHITE, COLOR_CYAN);
+
+    init_color(RanaBkgd, 431, 678, 101);
+    init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
     
     //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
-    WINDOW *tane = newwin(2, COLS, 0, 0);
-    WINDOW *fiume = newwin(LINES - 7, COLS, 4, 0);
-    WINDOW *spondaSuperiore = newwin(2, COLS, 2, 0);
-    WINDOW *spondaInferiore = newwin(2, COLS, LINES - 5, 0);
-    WINDOW *stats = newwin(3, COLS, LINES - 3, 0);
+    WINDOW *tane = newwin(H_TANE, COLS, 0, 0);
+    WINDOW *fiume = newwin(LINES - (H_SPONDA_INFERIORE + H_SPONDA_SUPERIORE + H_STATS_WD), COLS, H_TANE+H_SPONDA_SUPERIORE, 0);
+    WINDOW *spondaSuperiore = newwin(H_SPONDA_SUPERIORE, COLS, H_TANE, 0);
+    WINDOW *spondaInferiore = newwin(H_SPONDA_INFERIORE, COLS, LINES - (H_SPONDA_INFERIORE+H_STATS_WD), 0);
+    WINDOW *stats = newwin(H_STATS_WD, COLS, LINES - H_STATS_WD, 0);
+    
 
+    Entity temp, rana, croc;
+    int dirCorsie[N_CORSIE];
 
+    //dirCorsie[0] = rand()%2; /// 0 corrisponde ad andare verso sinistra (verrà poi modificato in -1), 1 verso destra
 
-    Rana rana;
+    dirCorsie[0] = 1;       /// metto questo valore per provare se le cose vanno bene, dopo lo togliamo 
+    
+    if(dirCorsie[0] == 0) dirCorsie[0] = -1;
+    for (int i = 0; i < N_CORSIE; i++){
+        if(i!=0) dirCorsie[i] = dirCorsie[i-1]*(-1);
+        write(pipedir[1], &dirCorsie[i], sizeof(dirCorsie[i]));
+    }
+    
 
     //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
-    wbkgd(tane, COLOR_PAIR(1));
-    wbkgd(fiume, COLOR_PAIR(2));
-    wbkgd(spondaInferiore, COLOR_PAIR(3));
-    wbkgd(spondaSuperiore, COLOR_PAIR(3));
+    wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
+    wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
+    wbkgd(tane, COLOR_PAIR(Tane));
+    wbkgd(fiume, COLOR_PAIR(Fiume));
 
     box(stats, ACS_VLINE, ACS_HLINE);
+
+
 
 
     while(1){
@@ -106,24 +91,62 @@ void gioco(){
         werase(spondaSuperiore);
         werase(fiume);
 
-        read(pipefd[0], &rana, sizeof(rana));
-        
+        read(pipefd[0], &temp, sizeof(temp));
 
-        //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
-        for (int i = 0; i < ALTEZZA_RANA; i++){
-            for (int j = 0; j < LUNGHEZZA_RANA; j++){
-                if(rana.yDown<LINES-3 && rana.yUp >= LINES-5){
-                    mvwaddch(spondaInferiore, rana.yUp + i - (LINES-5), rana.xLeft + j, rana.sprite[i][j]);
-                } else if (rana.yDown < LINES-5 && rana.yUp >= 4){
-                    mvwaddch(fiume, rana.yUp + i - (4), rana.xLeft + j, rana.sprite[i][j]);
-                } else if (rana.yDown < 4 && rana.yUp >= 2){
-                    mvwaddch(spondaSuperiore, rana.yUp + i - (2), rana.xLeft + j, rana.sprite[i][j]);
-                } else {
-                    mvwaddch(tane, rana.yUp + i, rana.xLeft + j, rana.sprite[i][j]);
+        if(temp.type == Rana)
+            rana = temp;
+        else if(temp.type == Coccodrillo)
+            croc = temp;
+
+        
+/// Roba per il debug di cose che ancora non funzionano
+        mvwprintw(fiume, 7, 7, "dir %d", dirCorsie[(croc.yDown - 4) / 2]);
+        //mvwprintw(fiume, 8, 7, "speed %d", speedCorsie[(croc.yDown - 4) / 2]);
+        mvwprintw(fiume, 9, 7, "corsia %d", (croc.yDown - 4) / 2);
+        
+        int corsia = (croc.yDown - 4) / 2;
+        //write(pipecorsia[1], &corsia, sizeof(corsia));
+
+
+        for (int i = 0; i < croc.yDown - croc.yUp +1; i++){     ///Stampa il coccodrillo nella direzione corretta
+            if (croc.yDown < LINES-5 && croc.yUp >= 4){
+                if(dirCorsie[(croc.yDown - 4) / 2] == 1){
+                    mvwprintw(fiume, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_DX);
+                    mvwprintw(fiume, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_DX);
+                } else{
+                    mvwprintw(fiume, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_SX);
+                    mvwprintw(fiume, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_SX);
                 }
             }
         }
         
+        for (int i = 0; i < rana.yDown - rana.yUp +1; i++) {
+            if(rana.yDown<LINES-3 && rana.yUp >= LINES-5){
+                wattron(spondaInferiore, COLOR_PAIR(RanaColor));
+                mvwprintw(spondaInferiore, rana.yUp - (LINES-5), rana.xLeft, SPRITE_RANA_UPPER);
+                mvwprintw(spondaInferiore, rana.yUp + 1 - (LINES-5), rana.xLeft, SPRITE_RANA_LOWER);
+                wattroff(spondaInferiore, COLOR_PAIR(RanaColor));
+            } else if (rana.yDown < LINES-5 && rana.yUp >= 4){
+                wattron(fiume, COLOR_PAIR(RanaColor));
+                mvwprintw(fiume, rana.yUp - (4), rana.xLeft, SPRITE_RANA_UPPER);
+                mvwprintw(fiume, rana.yUp + 1 - (4), rana.xLeft, SPRITE_RANA_LOWER);
+                wattroff(fiume, COLOR_PAIR(RanaColor));
+            } else if (rana.yDown < 4 && rana.yUp >= 2){
+                wattron(spondaSuperiore, COLOR_PAIR(RanaColor));
+                mvwprintw(spondaSuperiore, rana.yUp - (2), rana.xLeft, SPRITE_RANA_UPPER);
+                mvwprintw(spondaSuperiore, rana.yUp + 1 - (2), rana.xLeft, SPRITE_RANA_LOWER);
+                wattroff(spondaSuperiore, COLOR_PAIR(RanaColor));
+            } else {
+                wattron(tane, COLOR_PAIR(RanaColor));
+                mvwprintw(tane, rana.yUp, rana.xLeft, SPRITE_RANA_UPPER);
+                mvwprintw(tane, rana.yUp + 1, rana.xLeft, SPRITE_RANA_LOWER);
+                wattroff(tane, COLOR_PAIR(RanaColor));
+            }
+        }
+           
+        
+
+
         wrefresh(tane);
         wrefresh(spondaSuperiore);
         wrefresh(fiume);
@@ -132,10 +155,11 @@ void gioco(){
 
         box(stats, ACS_VLINE, ACS_HLINE);
         
-        wbkgd(tane, COLOR_PAIR(1));
-        wbkgd(fiume, COLOR_PAIR(2));
-        wbkgd(spondaInferiore, COLOR_PAIR(3));
-        wbkgd(spondaSuperiore, COLOR_PAIR(3));
+        wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
+        wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
+        wbkgd(tane, COLOR_PAIR(Tane));
+        wbkgd(fiume, COLOR_PAIR(Fiume));
 
     }
+
 }

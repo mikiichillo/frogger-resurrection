@@ -1,8 +1,8 @@
-a.out: clean main.o personaggi.o 
-	gcc main.o personaggi.o -lncurses -lpthread
+a.out: clean main.o entities.o 
+	gcc main.o entities.o -lncurses -lpthread
 main.o: main.c
 	gcc -c main.c 
-personaggi.o: personaggi.h personaggi.c
-	gcc -c personaggi.c
+entities.o: entities.h entities.c
+	gcc -c entities.c
 clean:
 	rm -f *.o	#Non riesco a farla funzionare

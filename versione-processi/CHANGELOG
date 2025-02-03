@@ -1,0 +1,9 @@
+3/02
+- aggiunto il secondo sprite del coccodrillo (per distinguere la direzione in cui si muove)
+- aggiunte varie macro (compreso array che definisce le velocità di movimento in ogni corsia)
+- aggiunta stampa del coccodrillo e funzione per il suo movimento
+- la funzione per il movimento del coccodrillo ha bisogno di alcuni ritocchi, deve capire il corso in cui si trova e di conseguenza la direzione in cui il coccodrillo si deve muovere
+- (consiglio di matteo) dividere la finestra del fiume in sottofinestre per distinguere i vari corsi d'acqua, io pensavo di assegnare semplicemente un id a ogni sezione della finestra (in base alle coordinate del coccodrillo)
+- aggiunto colore (molto brutto) alla rana, ma continua a fare abbastanza schifo
+- non so come ma ho rovinato il colore della sponda che adesso non esiste più
+- diviso le funzioni in diversi file .h e .c, ma l'enum speedCorsie crea problemi (è attualmente commentata)

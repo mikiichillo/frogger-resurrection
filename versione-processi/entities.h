@@ -1,0 +1,47 @@
+#ifndef PERSONAGGI_H
+#define PERSONAGGI_H
+
+#include "librerie.h"
+#include "macro.h"
+
+
+#define ALTEZZA_RANA 2
+#define LUNGHEZZA_RANA 4
+
+#define ALTEZZA_COCCODRILLO 2
+#define LUNGHEZZA_COCCODRILLO 9
+
+/*
+    Sprite della Rana:
+        /00\
+        \__/
+*/
+#define SPRITE_RANA_UPPER "/00\\"
+#define SPRITE_RANA_LOWER "\\__/"
+
+/* 
+    Sprite del Coccodrillo:
+          __
+        / o \____
+
+             __
+        ____/ o \
+
+*/
+#define SPRITE_COCCODRILLO_UPPER_DX "     __"
+#define SPRITE_COCCODRILLO_LOWER_DX "____/ o \\"
+#define SPRITE_COCCODRILLO_UPPER_SX "  __"
+#define SPRITE_COCCODRILLO_LOWER_SX "/ o \\____"
+
+
+typedef enum {Rana, Coccodrillo, Granata, Proiettile} entityType;
+
+typedef struct {
+    int xLeft, xRight, yUp, yDown;
+    entityType type;
+} Entity;
+
+void movRana();
+void funCoccodrillo();
+
+#endif
