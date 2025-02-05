@@ -30,21 +30,19 @@ void funCoccodrillo(){
     Entity croc = {COLS/2, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, Coccodrillo};
 
     write(pipefd[1], &croc, sizeof(croc));
-    int dir, corsia;
+    int dir;
     dir = -1;
+    int speed = 2;
+    //read(pipespeed[0], &speed, sizeof(speed)); //Non funziona manco questo
     //read(pipedir[0], &dir, sizeof(dir)); //non funziona, non legge bene dalla pipe la direzione e prende un valore a caso
 
     while (1){
         
-        //read(pipecorsia[0], &corsia, sizeof(corsia));
+        croc.xLeft += dir;
+        croc.xRight += dir;
         
-        for (int i = 0; i < /*speedCorsie[(croc.yDown - 4) / 2]*/ 0; i++){
-            croc.xLeft += dir;
-            croc.xRight += dir;
-        }
-
         write(pipefd[1], &croc, sizeof(croc));
-        usleep(150000);
+        usleep(150000 - (15000*speed));
     }
     
 }
@@ -62,7 +60,9 @@ void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsi
         mvwprintw(finestra, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_DX);
         mvwprintw(finestra, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_DX);
     } else{
-        mvwprintw(finestra, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_SX);
-        mvwprintw(finestra, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_SX);
+        for (int i = 0; i < LUNGHEZZA_COCCODRILLO; i++){
+            mvwprintw(finestra, croc.yUp - (4), croc.xLeft +i, "%c", SPRITE_COCCODRILLO_UPPER_SX[i]);
+            mvwprintw(finestra, croc.yUp - (4) + 1, croc.xLeft +i, "%c", SPRITE_COCCODRILLO_LOWER_SX[i]);
+        }
     }
 }

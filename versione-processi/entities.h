@@ -28,9 +28,9 @@
         ____/ o \
 
 */
-#define SPRITE_COCCODRILLO_UPPER_DX "     __"
+#define SPRITE_COCCODRILLO_UPPER_DX "     __  "
 #define SPRITE_COCCODRILLO_LOWER_DX "____/ o \\"
-#define SPRITE_COCCODRILLO_UPPER_SX "  __"
+#define SPRITE_COCCODRILLO_UPPER_SX "  __     "
 #define SPRITE_COCCODRILLO_LOWER_SX "/ o \\____"
 
 

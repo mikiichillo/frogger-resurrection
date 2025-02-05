@@ -61,6 +61,7 @@ void gioco(){
 
     Entity temp, rana, croc;
     int dirCorsie[N_CORSIE];
+    int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
 
     //dirCorsie[0] = rand()%2; /// 0 corrisponde ad andare verso sinistra (verrà poi modificato in -1), 1 verso destra
 
@@ -82,8 +83,6 @@ void gioco(){
     box(stats, ACS_VLINE, ACS_HLINE);
 
 
-
-
     while(1){
         
         werase(tane);
@@ -99,13 +98,13 @@ void gioco(){
             croc = temp;
 
         
-/// Roba per il debug di cose che ancora non funzionano
+        /// Roba per il debug di cose che ancora non funzionano
         mvwprintw(fiume, 7, 7, "dir %d", dirCorsie[(croc.yDown - 4) / 2]);
-        //mvwprintw(fiume, 8, 7, "speed %d", speedCorsie[(croc.yDown - 4) / 2]);
+        mvwprintw(fiume, 8, 7, "speed %d", velCorsie[(croc.yDown - 4) / 2]);
         mvwprintw(fiume, 9, 7, "corsia %d", (croc.yDown - 4) / 2);
         
-        int corsia = (croc.yDown - 4) / 2;
-        //write(pipecorsia[1], &corsia, sizeof(corsia));
+        //int corsia = ((croc.yDown - 4) / 2);
+        //write(pipespeed[1], &velCorsie[(croc.yDown - 4) / 2], sizeof(velCorsie[(croc.yDown - 4) / 2]));
 
 
         //Stampa il coccodrillo nella direzione corretta
@@ -116,10 +115,13 @@ void gioco(){
         //Stampa la rana
         if(rana.yDown<LINES-H_STATS_WD && rana.yUp >= LINES-(H_SPONDA_INFERIORE + H_STATS_WD)){
             printRana(rana, spondaInferiore, LINES-(H_SPONDA_INFERIORE + H_STATS_WD));
-        } else if (rana.yDown < LINES-5 && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+
+        } else if (rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
             printRana(rana, fiume, (H_TANE + H_SPONDA_SUPERIORE));
+
         } else if (rana.yDown < (H_TANE + H_SPONDA_SUPERIORE) && rana.yUp >= H_TANE){
             printRana(rana, spondaSuperiore, H_TANE);
+
         } else {
             printRana(rana, tane, 0);
         }
