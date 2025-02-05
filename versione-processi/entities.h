@@ -44,4 +44,7 @@ typedef struct {
 void movRana();
 void funCoccodrillo();
 
+void printRana(Entity rana, WINDOW *finestra, int distance);
+void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);
+
 #endif

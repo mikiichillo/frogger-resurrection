@@ -108,41 +108,22 @@ void gioco(){
         //write(pipecorsia[1], &corsia, sizeof(corsia));
 
 
-        for (int i = 0; i < croc.yDown - croc.yUp +1; i++){     ///Stampa il coccodrillo nella direzione corretta
-            if (croc.yDown < LINES-5 && croc.yUp >= 4){
-                if(dirCorsie[(croc.yDown - 4) / 2] == 1){
-                    mvwprintw(fiume, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_DX);
-                    mvwprintw(fiume, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_DX);
-                } else{
-                    mvwprintw(fiume, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_SX);
-                    mvwprintw(fiume, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_SX);
-                }
-            }
+        //Stampa il coccodrillo nella direzione corretta
+        if (croc.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && croc.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+            printCoccodrillo(croc, fiume, N_CORSIE, dirCorsie);
         }
         
-        for (int i = 0; i < rana.yDown - rana.yUp +1; i++) {
-            if(rana.yDown<LINES-3 && rana.yUp >= LINES-5){
-                wattron(spondaInferiore, COLOR_PAIR(RanaColor));
-                mvwprintw(spondaInferiore, rana.yUp - (LINES-5), rana.xLeft, SPRITE_RANA_UPPER);
-                mvwprintw(spondaInferiore, rana.yUp + 1 - (LINES-5), rana.xLeft, SPRITE_RANA_LOWER);
-                wattroff(spondaInferiore, COLOR_PAIR(RanaColor));
-            } else if (rana.yDown < LINES-5 && rana.yUp >= 4){
-                wattron(fiume, COLOR_PAIR(RanaColor));
-                mvwprintw(fiume, rana.yUp - (4), rana.xLeft, SPRITE_RANA_UPPER);
-                mvwprintw(fiume, rana.yUp + 1 - (4), rana.xLeft, SPRITE_RANA_LOWER);
-                wattroff(fiume, COLOR_PAIR(RanaColor));
-            } else if (rana.yDown < 4 && rana.yUp >= 2){
-                wattron(spondaSuperiore, COLOR_PAIR(RanaColor));
-                mvwprintw(spondaSuperiore, rana.yUp - (2), rana.xLeft, SPRITE_RANA_UPPER);
-                mvwprintw(spondaSuperiore, rana.yUp + 1 - (2), rana.xLeft, SPRITE_RANA_LOWER);
-                wattroff(spondaSuperiore, COLOR_PAIR(RanaColor));
-            } else {
-                wattron(tane, COLOR_PAIR(RanaColor));
-                mvwprintw(tane, rana.yUp, rana.xLeft, SPRITE_RANA_UPPER);
-                mvwprintw(tane, rana.yUp + 1, rana.xLeft, SPRITE_RANA_LOWER);
-                wattroff(tane, COLOR_PAIR(RanaColor));
-            }
+        //Stampa la rana
+        if(rana.yDown<LINES-H_STATS_WD && rana.yUp >= LINES-(H_SPONDA_INFERIORE + H_STATS_WD)){
+            printRana(rana, spondaInferiore, LINES-(H_SPONDA_INFERIORE + H_STATS_WD));
+        } else if (rana.yDown < LINES-5 && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+            printRana(rana, fiume, (H_TANE + H_SPONDA_SUPERIORE));
+        } else if (rana.yDown < (H_TANE + H_SPONDA_SUPERIORE) && rana.yUp >= H_TANE){
+            printRana(rana, spondaSuperiore, H_TANE);
+        } else {
+            printRana(rana, tane, 0);
         }
+        
            
         
 

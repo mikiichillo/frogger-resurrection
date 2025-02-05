@@ -48,3 +48,21 @@ void funCoccodrillo(){
     }
     
 }
+
+
+void printRana(Entity rana, WINDOW *finestra, int distance){
+    wattron(finestra, COLOR_PAIR(RanaColor));
+    mvwprintw(finestra, rana.yUp - (distance), rana.xLeft, SPRITE_RANA_UPPER);
+    mvwprintw(finestra, rana.yUp + 1 - (distance), rana.xLeft, SPRITE_RANA_LOWER);
+    wattroff(finestra, COLOR_PAIR(RanaColor));
+}
+
+void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]){
+    if(dirCorsie[(croc.yDown - 4) / 2] == 1){
+        mvwprintw(finestra, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_DX);
+        mvwprintw(finestra, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_DX);
+    } else{
+        mvwprintw(finestra, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_SX);
+        mvwprintw(finestra, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_SX);
+    }
+}

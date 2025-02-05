@@ -1,6 +1,6 @@
 a.out: clean main.o entities.o 
 	gcc main.o entities.o -lncurses -lpthread
-main.o: main.c
+main.o: macro.h main.c
 	gcc -c main.c 
 entities.o: entities.h entities.c
 	gcc -c entities.c

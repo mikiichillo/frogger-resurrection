@@ -7,3 +7,6 @@
 - aggiunto colore (molto brutto) alla rana, ma continua a fare abbastanza schifo
 - non so come ma ho rovinato il colore della sponda che adesso non esiste più
 - diviso le funzioni in diversi file .h e .c, ma l'enum speedCorsie crea problemi (è attualmente commentata)
+
+5/02
+- aggiunta funzione apposita per stampare rana e coccodrillo
