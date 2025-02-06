@@ -40,6 +40,14 @@ void gioco(){
     Entity coccodrilli[N_COCCODRILLI_MAX] = {0};
     for(int i = 0; i < N_COCCODRILLI_MAX; i++){
         pidCoccodrilli[i] = fork();
+        {
+            Msg msg;
+            msg.id = pidCoccodrilli[i];  
+            msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
+            msg.speed = 1;  // Velocità standard
+
+            write(pipecorsia[1], &msg, sizeof(msg));
+        }
         if(pidCoccodrilli[i] == 0){
             funCoccodrillo();
             exit(0);
@@ -81,6 +89,7 @@ void gioco(){
         if(i!=0) dirCorsie[i] = dirCorsie[i-1]*(-1);
     }
     
+    
 
 
     //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
@@ -100,6 +109,8 @@ void gioco(){
         werase(spondaSuperiore);
         werase(fiume);
 
+
+
         //Leggo dalla pipe tutto il suo contenuto e aggiorno ogni entità presente
         while(read(pipefd[0], &temp, sizeof(temp)) > 0){
             if(temp.type == Rana){
@@ -111,16 +122,16 @@ void gioco(){
                 }
             }
         }
-        for (int i = 0; i < N_COCCODRILLI_MAX; i++)
-        {
-            mvwprintw(fiume, 1+i, 1, "vel:%d, dir:%d, corsia:%d", velCorsie[(coccodrilli[i].yDown - 4) / 2], dirCorsie[(coccodrilli[i].yDown - 4) / 2], (coccodrilli[i].yDown - 4) / 2);
+
+        //Debug da togliere
+        for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            //mvwprintw(fiume, 1+i, 1, "vel:%d, dir:%d, corsia:%d", velCorsie[(coccodrilli[i].yDown - 4) / 2], dirCorsie[(coccodrilli[i].yDown - 4) / 2], (coccodrilli[i].yDown - 4) / 2);
         }
         
         
-        //int corsia = ((croc.yDown - 4) / 2);
-        //write(pipespeed[1], &velCorsie[(croc.yDown - 4) / 2], sizeof(velCorsie[(croc.yDown - 4) / 2]));
+
+        //Passa ai coccodrilli le informazioni sulla corsia in cui si trovano
         for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-            mvwprintw(fiume, 1+i, 1, "vel:%d, dir:%d, corsia:%d", velCorsie[(coccodrilli[i].yDown - 4) / 2], dirCorsie[(coccodrilli[i].yDown - 4) / 2], (coccodrilli[i].yDown - 4) / 2);
             Msg corsia;
             corsia.id = coccodrilli[i].id;
             corsia.speed = velCorsie[(coccodrilli[i].yDown - 4) / 2];
@@ -148,7 +159,26 @@ void gioco(){
 
         } else {
             printRana(rana, tane, 0);
-        }       
+        }
+
+
+
+
+        //Eliminazione processi coccodrillo
+        for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xRight < 0){
+                kill(pidCoccodrilli[i], SIGKILL);
+                waitpid(pidCoccodrilli[i], NULL, 0);
+
+                pidCoccodrilli[i] = fork();
+                if(pidCoccodrilli[i] == 0){
+                    funCoccodrillo();
+                    exit(0);
+                }
+                coccodrilli[i].id = pidCoccodrilli[i];
+            }
+        }
+               
 
 
 

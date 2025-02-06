@@ -27,9 +27,9 @@ void movRana(){
 }
 
 void funCoccodrillo(){
-    Entity croc = {0, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), Coccodrillo};
+    Entity croc = {COLS/2, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), Coccodrillo};
     Msg corsia;
-    int dir, speed;
+    int dir = 1, speed = 1, posIniziale = 0;
     
     //Temporaneo
         croc.yUp-=2*(croc.id%4);
@@ -39,22 +39,19 @@ void funCoccodrillo(){
     while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
         if(corsia.id == croc.id){
             dir = corsia.dir;
-            speed = corsia.speed;
-            if(dir == 1){
-                croc.xLeft = 5;
-                croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-            } 
+            speed = corsia.speed; 
         }
     }
 
+
     //Boh non fa niente e non capisco perché
-    if(dir == 1){
+    /*if(dir == 1){
         croc.xLeft = 0;
         croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
     } else if(dir == -1){
         croc.xLeft = COLS;
         croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-    }
+    }*/
 
     write(pipefd[1], &croc, sizeof(croc));
     
@@ -65,8 +62,11 @@ void funCoccodrillo(){
                 speed = corsia.speed;
             }
         }
-        croc.xLeft += dir;
-        croc.xRight += dir;
+
+        if(dir == 1 || dir == -1){
+            croc.xLeft += dir;
+            croc.xRight += dir;
+        }
         
         write(pipefd[1], &croc, sizeof(croc));
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
@@ -84,8 +84,10 @@ void printRana(Entity rana, WINDOW *finestra, int distance){
 
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]){
     if(dirCorsie[(croc.yDown - 4) / 2] == 1){
-        mvwprintw(finestra, croc.yUp - (4), croc.xLeft, SPRITE_COCCODRILLO_UPPER_DX);
-        mvwprintw(finestra, croc.yUp + 1 - (4), croc.xLeft, SPRITE_COCCODRILLO_LOWER_DX);
+        for (int i = 0; i < LUNGHEZZA_COCCODRILLO; i++){
+            mvwprintw(finestra, croc.yUp - (4), croc.xLeft +i, "%c", SPRITE_COCCODRILLO_UPPER_DX[i]);
+            mvwprintw(finestra, croc.yUp - (4) + 1, croc.xLeft +i, "%c", SPRITE_COCCODRILLO_LOWER_DX[i]);
+        }
     } else{
         for (int i = 0; i < LUNGHEZZA_COCCODRILLO; i++){
             mvwprintw(finestra, croc.yUp - (4), croc.xLeft +i, "%c", SPRITE_COCCODRILLO_UPPER_SX[i]);
