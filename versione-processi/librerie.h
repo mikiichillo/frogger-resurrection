@@ -10,5 +10,7 @@
 #include <sys/wait.h>
 #include <signal.h>
 #include <stdio.h>
+#include <fcntl.h>
+
 
 #endif

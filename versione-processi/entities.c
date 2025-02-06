@@ -1,7 +1,7 @@
 #include "entities.h"
 
 void movRana(){
-    Entity rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, Rana};
+    Entity rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), Rana};
     int c;
 
     cbreak();
@@ -27,22 +27,49 @@ void movRana(){
 }
 
 void funCoccodrillo(){
-    Entity croc = {COLS/2, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, Coccodrillo};
+    Entity croc = {0, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), Coccodrillo};
+    Msg corsia;
+    int dir, speed;
+    
+    //Temporaneo
+        croc.yUp-=2*(croc.id%4);
+        croc.yDown-=2*(croc.id%4);
+    
+
+    while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
+        if(corsia.id == croc.id){
+            dir = corsia.dir;
+            speed = corsia.speed;
+            if(dir == 1){
+                croc.xLeft = 5;
+                croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+            } 
+        }
+    }
+
+    //Boh non fa niente e non capisco perché
+    if(dir == 1){
+        croc.xLeft = 0;
+        croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+    } else if(dir == -1){
+        croc.xLeft = COLS;
+        croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+    }
 
     write(pipefd[1], &croc, sizeof(croc));
-    int dir;
-    dir = -1;
-    int speed = 2;
-    //read(pipespeed[0], &speed, sizeof(speed)); //Non funziona manco questo
-    //read(pipedir[0], &dir, sizeof(dir)); //non funziona, non legge bene dalla pipe la direzione e prende un valore a caso
-
+    
     while (1){
-        
+        while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
+            if(corsia.id == croc.id){
+                dir = corsia.dir;
+                speed = corsia.speed;
+            }
+        }
         croc.xLeft += dir;
         croc.xRight += dir;
         
         write(pipefd[1], &croc, sizeof(croc));
-        usleep(150000 - (15000*speed));
+        usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
     }
     
 }

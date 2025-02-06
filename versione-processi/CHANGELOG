@@ -10,3 +10,6 @@
 
 5/02
 - aggiunta funzione apposita per stampare rana e coccodrillo
+
+6/02
+- il gioco gestisce automaticamente più processi coccodrillo ma ancora non dove spawnano

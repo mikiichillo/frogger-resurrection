@@ -35,9 +35,14 @@
 
 
 typedef enum {Rana, Coccodrillo, Granata, Proiettile} entityType;
+typedef struct{
+    int id;
+    int speed;
+    int dir;
+} Msg;
 
 typedef struct {
-    int xLeft, xRight, yUp, yDown;
+    int xLeft, xRight, yUp, yDown, id;
     entityType type;
 } Entity;
 

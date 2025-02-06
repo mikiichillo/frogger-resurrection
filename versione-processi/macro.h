@@ -2,6 +2,7 @@
 #define MACRO_H
 
 #define N_CORSIE 11
+#define N_COCCODRILLI_MAX 2
 #define MOVIMENTO_LATERALE_RANA 1
 
 #define H_TANE 2
@@ -12,7 +13,6 @@
 typedef enum {Sponda, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloColor, GranataColor, ProiettileColor} Colori;
 
 int pipefd[2];
-int pipedir[2];
-int pipespeed[2];
+int pipecorsia[2];
 
 #endif
