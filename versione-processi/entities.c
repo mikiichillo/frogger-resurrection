@@ -10,8 +10,9 @@ void movRana(){
     write(pipefd[1], &rana, sizeof(rana));
 
     while(1) {
-        c = (int)getch();
+        //read(piperana[0], &rana, sizeof(rana));
 
+        c = (int)getch();
         switch(c) {
             case KEY_UP:  if(rana.yUp-ALTEZZA_RANA>=0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA;} break;         //La rana salta in avanti e indietro di 2 caselle
             case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA<LINES-3){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA;} break;
@@ -27,7 +28,7 @@ void movRana(){
 }
 
 void funCoccodrillo(){
-    Entity croc = {COLS/2, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), Coccodrillo};
+    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), Coccodrillo};
     Msg corsia;
     int dir = 1, speed = 1, posIniziale = 0;
     
@@ -35,34 +36,38 @@ void funCoccodrillo(){
         croc.yUp-=2*(croc.id%4);
         croc.yDown-=2*(croc.id%4);
     
-
+    int i = 0;
     while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
         if(corsia.id == croc.id){
             dir = corsia.dir;
-            speed = corsia.speed; 
+            speed = corsia.speed;
+            if(i == 0){
+                if(dir == -1){
+                    croc.xLeft = COLS;
+                    croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+                }
+                i++;
+            }
         }
-    }
-
-
-    //Boh non fa niente e non capisco perché
-    /*if(dir == 1){
-        croc.xLeft = 0;
-        croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-    } else if(dir == -1){
-        croc.xLeft = COLS;
-        croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-    }*/
+    }    
 
     write(pipefd[1], &croc, sizeof(croc));
-    
+    i = 0;
     while (1){
         while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
                 speed = corsia.speed;
+                if(i == 0){
+                    if(dir == -1){
+                        croc.xLeft = COLS;
+                        croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+                    }
+                    i++;
+                }
             }
         }
-
+        
         if(dir == 1 || dir == -1){
             croc.xLeft += dir;
             croc.xRight += dir;

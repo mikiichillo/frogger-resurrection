@@ -14,3 +14,6 @@
 6/02
 - il gioco gestisce automaticamente più processi coccodrillo ma ancora non dove spawnano
 - adesso li elimina pure e respawnano automaticamente in corsie casuali, ma non riesco a gestire in che lato dello schermo devono spawnare in base alla direzione in cui devono andare (tutto a sinistra se devono andare verso destra e viceversa)
+
+7/02
+- ora i coccodrilli spawnano nel lato giusto dello schermo in base alla direzione della loro corsia

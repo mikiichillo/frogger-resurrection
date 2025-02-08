@@ -7,8 +7,11 @@ void gioco();
 int main(){
     pipe(pipefd); //Inizializzo la pipe
     pipe(pipecorsia);
+    pipe(piperana);
     fcntl(pipefd[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(pipecorsia[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    fcntl(piperana[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+
 
     initscr(); noecho(); curs_set(0); 
 
@@ -42,7 +45,7 @@ void gioco(){
         pidCoccodrilli[i] = fork();
         {
             Msg msg;
-            msg.id = pidCoccodrilli[i];  
+            msg.id = coccodrilli[i].id;  
             msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
             msg.speed = 1;  // Velocità standard
 
@@ -100,7 +103,6 @@ void gioco(){
     wbkgd(stats, COLOR_PAIR(Tane));
 
     box(stats, ACS_VLINE, ACS_HLINE);
-    int i=0, n=0;
     while(1){
         
         //Pulisco tutto lo schermo
@@ -138,7 +140,7 @@ void gioco(){
             corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
             write(pipecorsia[1], &corsia, sizeof(corsia));
         }
-        
+
 
         //Stampa i coccodrilli nella direzione corretta
         for (int i = 0; i < N_COCCODRILLI_MAX; i++){
@@ -163,10 +165,9 @@ void gioco(){
 
 
 
-
         //Eliminazione processi coccodrillo
         for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-            if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xRight < 0){
+            if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xLeft < 0-LUNGHEZZA_COCCODRILLO-1){
                 kill(pidCoccodrilli[i], SIGKILL);
                 waitpid(pidCoccodrilli[i], NULL, 0);
 
@@ -180,6 +181,15 @@ void gioco(){
         }
                
 
+        //Gestione collisione tra rana e coccodrilli
+        for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
+                rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                write(piperana[1], &rana, sizeof(rana));
+            }
+        }
+        
 
 
 
