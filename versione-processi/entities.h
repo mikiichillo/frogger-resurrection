@@ -43,8 +43,14 @@ typedef struct{
 
 typedef struct {
     int xLeft, xRight, yUp, yDown, id;
+    bool shot;
     entityType type;
 } Entity;
+
+typedef struct {
+    int xLeft, xRight, yUp, yDown, id;
+    bool chiusa; 
+} Tana;
 
 void movRana();
 void funCoccodrillo();

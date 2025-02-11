@@ -17,3 +17,9 @@
 
 7/02
 - ora i coccodrilli spawnano nel lato giusto dello schermo in base alla direzione della loro corsia
+
+8-10/02
+- aggiunte che non mi ricordo, sto sclerando con la gestione delle rane che si muovono sopra i coccodrilli
+
+11/02
+- aggiunto parametro "shot" alle entità (rane e coccodrilli) che potrà essere usato per gestire quando le entità sparano le granate o i proiettili

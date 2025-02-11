@@ -11,6 +11,7 @@
 #include <signal.h>
 #include <stdio.h>
 #include <fcntl.h>
+#include <stdbool.h>
 
 
 #endif

@@ -1,16 +1,24 @@
 #include "entities.h"
 
 void movRana(){
-    Entity rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), Rana};
+    Entity rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
     int c;
 
     cbreak();
     keypad(stdscr, true);
+
+    //read(piperana[0], &temp, sizeof(temp));
     
     write(pipefd[1], &rana, sizeof(rana));
 
     while(1) {
-        //read(piperana[0], &rana, sizeof(rana));
+        // while(read(piperana[0], &temp, sizeof(temp)) > 0){
+        //     if(rana.id == temp.id)
+        //         rana = temp;
+        // }
+
+        //rana = temp;
+
 
         c = (int)getch();
         switch(c) {
@@ -28,7 +36,7 @@ void movRana(){
 }
 
 void funCoccodrillo(){
-    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), Coccodrillo};
+    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), false, Coccodrillo};
     Msg corsia;
     int dir = 1, speed = 1, posIniziale = 0;
     
