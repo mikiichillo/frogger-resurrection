@@ -203,12 +203,14 @@ void gioco(){
                    
     
             //Gestione collisione tra rana e coccodrilli
+            mvwprintw(fiume, 1, 1, "x:%d, y:%d", rana.xLeft, rana.yUp); //Debug
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                mvwprintw(fiume, 1, 1, "x:%d, y:%d", rana.xLeft, rana.yUp);
                 if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
+
                     rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
-                    write(piperana[1], &rana, sizeof(rana));
+
+                    write(piperana[1], &rana, sizeof(rana));    //Non funziona
                 }
             }
             

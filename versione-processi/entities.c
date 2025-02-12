@@ -12,13 +12,10 @@ void movRana(){
     write(pipefd[1], &rana, sizeof(rana));
 
     while(1) {
-        // while(read(piperana[0], &temp, sizeof(temp)) > 0){
-        //     if(rana.id == temp.id)
-        //         rana = temp;
-        // }
+        read(piperana[0], &temp, sizeof(temp));
 
-        //rana = temp;
-
+        
+        
 
         c = (int)getch();
         switch(c) {
@@ -67,7 +64,7 @@ void funCoccodrillo(){
                 dir = corsia.dir;
                 speed = corsia.speed;
                 if(i == 0){
-                    if(dir == -1){
+                    if(dir == -1){  //Imposta la posizione iniziale del coccodrillo a seconda della corsia in cui si trova
                         croc.xLeft = COLS;
                         croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
                     }
