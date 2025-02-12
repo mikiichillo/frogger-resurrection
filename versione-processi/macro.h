@@ -13,7 +13,7 @@
 #define H_SPONDA_INFERIORE 2
 #define H_STATS_WD 3
 
-typedef enum {Sponda, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloColor, GranataColor, ProiettileColor} Colori;
+typedef enum {Sponda, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloColor, GranataColor, ProiettileColor, Stats} Colori;
 
 int pipefd[2];
 int pipecorsia[2];

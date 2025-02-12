@@ -65,7 +65,7 @@ void gioco(){
     
     ///Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
 
-    //start_color(); 
+    start_color(); 
     srand(time(NULL));
 
 
@@ -81,7 +81,8 @@ void gioco(){
     ///Inizializzazione colori
     init_pair(Sponda, COLOR_YELLOW, COLOR_YELLOW);
     init_pair(Tane, COLOR_BLACK, COLOR_GREEN);
-    init_pair(Fiume, COLOR_WHITE, COLOR_CYAN);
+    init_pair(Fiume, COLOR_GREEN, COLOR_CYAN);
+    init_pair(Stats, COLOR_WHITE, COLOR_BLACK);
 
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
@@ -92,7 +93,7 @@ void gioco(){
     wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
     wbkgd(taneWnd, COLOR_PAIR(Tane));
     wbkgd(fiume, COLOR_PAIR(Fiume));
-    wbkgd(stats, COLOR_PAIR(Tane));
+    wbkgd(stats, COLOR_PAIR(Stats));
     box(stats, ACS_VLINE, ACS_HLINE);
     
 
