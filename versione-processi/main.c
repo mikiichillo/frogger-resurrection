@@ -239,10 +239,14 @@ void gioco(){
 
             for (int i = 0; i < N_TANE; i++){
                 if(rana.xLeft >= tane[i].xLeft && rana.xRight <= tane[i].xRight && rana.yUp == tane[i].yUp && rana.yDown == tane[i].yDown){
-                    tane[i].chiusa = true;
                     taneChiuse++;
                     roundOver = true;
                     dead = false;
+                    if(tane[i].chiusa){
+                        dead = true;        //Se la tana era già chiusa, la rana muore
+                    } else {
+                        tane[i].chiusa = true;
+                    }
                 }
             }
             
@@ -254,13 +258,18 @@ void gioco(){
             
             //Stampa statistiche
             time(&actual);
-            t = (int)difftime(actual, start);
-            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d", vite, (MAX_DUR_MANCHE - t), taneChiuse);
+            t = MAX_DUR_MANCHE - (int)difftime(actual, start);
+            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d", vite, t, taneChiuse);
 
 
             //Controllo morte rana
             if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
                 //roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
+                
+                if(t == 0){     //Tempo scaduto
+                    dead = true;
+                    roundOver = true;
+                }
             }
     
 
