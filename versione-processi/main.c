@@ -26,43 +26,6 @@ int main(){
 
 void gioco(){
 
-    ///Creazione personaggi
-    
-    //Rana
-    pid_t pidRana = fork();
-    if(pidRana == 0){
-        close(pipefd[0]);
-        movRana();
-        exit(0);
-    } else if(pidRana < 0){
-        perror("Errore generazione processo Rana.\n");
-        exit(1);
-    }
-
-    //Coccodrilli
-    pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {0};
-    Entity coccodrilli[N_COCCODRILLI_MAX] = {0};
-    for(int i = 0; i < N_COCCODRILLI_MAX; i++){
-        pidCoccodrilli[i] = fork();
-        {
-            Msg msg;
-            msg.id = coccodrilli[i].id;  
-            msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
-            msg.speed = 1;  // Velocità standard
-
-            write(pipecorsia[1], &msg, sizeof(msg));
-        }
-        if(pidCoccodrilli[i] == 0){
-            funCoccodrillo();
-            exit(0);
-        } else if(pidCoccodrilli[i] < 0){
-            perror("Errore generazione processo Croc.\n");
-            exit(1);
-        }
-        coccodrilli[i].id = pidCoccodrilli[i];
-    }
-    
-    
     ///Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
 
     start_color(); 
@@ -80,18 +43,20 @@ void gioco(){
 
     ///Inizializzazione colori
     init_pair(Sponda, COLOR_YELLOW, COLOR_YELLOW);
-    init_pair(Tane, COLOR_BLACK, COLOR_GREEN);
+    init_pair(TaneBkgd, COLOR_BLACK, COLOR_GREEN);
     init_pair(Fiume, COLOR_GREEN, COLOR_CYAN);
     init_pair(Stats, COLOR_WHITE, COLOR_BLACK);
 
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
 
+    //init_pair(Tane, );
+
     ///Colorazione finestre
     //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
     wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
     wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
-    wbkgd(taneWnd, COLOR_PAIR(Tane));
+    wbkgd(taneWnd, COLOR_PAIR(TaneBkgd));
     wbkgd(fiume, COLOR_PAIR(Fiume));
     wbkgd(stats, COLOR_PAIR(Stats));
     box(stats, ACS_VLINE, ACS_HLINE);
@@ -104,7 +69,6 @@ void gioco(){
     bool roundOver, dead, gameOver = false, win = false;
     int vite = N_VITE, points = 0, taneChiuse = 0, t;
     time_t actual, start;
-    time(&start);
 
 
     //Inizializzazione direzione corsie
@@ -117,13 +81,60 @@ void gioco(){
 
     //Inizializzazione tane
     Tana tane[N_TANE] = {0};
+    for (int i = 0; i < N_TANE; i++){
+        tane[i].yUp = 0;
+        tane[i].yDown = H_TANE -1;
+        tane[i].chiusa = false;
+        if(i==0) tane[i].xLeft = 2;
+        else tane[i].xLeft = tane[i-1].xRight + 2;
+        tane[i].xRight = tane[i].xLeft + LUNGHEZZA_RANA -1;
+    }
+    
 
 
 
     
     while(!gameOver && !win){
         roundOver = false;
-        dead = false;
+
+        ///Creazione personaggi
+    
+        //Rana
+        pid_t pidRana = fork();
+        if(pidRana == 0){
+            close(pipefd[0]);
+            movRana();
+            exit(0);
+        } else if(pidRana < 0){
+            perror("Errore generazione processo Rana.\n");
+            exit(1);
+        }
+
+        //Coccodrilli
+        pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {0};
+        Entity coccodrilli[N_COCCODRILLI_MAX] = {0};
+        for(int i = 0; i < N_COCCODRILLI_MAX; i++){
+            pidCoccodrilli[i] = fork();
+            {
+                Msg msg;
+                msg.id = coccodrilli[i].id;  
+                msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
+                msg.speed = 1;  // Velocità standard
+
+                write(pipecorsia[1], &msg, sizeof(msg));
+            }
+            if(pidCoccodrilli[i] == 0){
+                funCoccodrillo();
+                exit(0);
+            } else if(pidCoccodrilli[i] < 0){
+                perror("Errore generazione processo Croc.\n");
+                exit(1);
+            }
+            coccodrilli[i].id = pidCoccodrilli[i];
+        }
+
+
+        time(&start);   //Tempo inizio manche
 
         while(!roundOver){
         
@@ -133,7 +144,8 @@ void gioco(){
             werase(spondaSuperiore);
             werase(fiume);
     
-    
+            //Aggiornamento variabili
+            dead = true;    //Fino a prova contraria, la rana è morta
     
             //Lettura dalla pipe di tutto il suo contenuto e aggiornamento di ogni entità presente
             while(read(pipefd[0], &temp, sizeof(temp)) > 0){
@@ -184,6 +196,17 @@ void gioco(){
             } else {
                 printRana(rana, taneWnd, 0);
             }
+
+            //Stampa delle tane
+            for (int i = 0; i < N_TANE; i++){
+                wattron(taneWnd, COLOR_PAIR(Fiume));
+                for (int j = 0; j < LUNGHEZZA_RANA; j++){
+                    mvwprintw(taneWnd, tane[i].yUp, tane[i].xLeft + j, " ");
+                    mvwprintw(taneWnd, tane[i].yUp + 1, tane[i].xLeft + j, " ");
+                }
+                wattroff(taneWnd, COLOR_PAIR(Fiume));
+            }
+            
     
     
     
@@ -210,16 +233,41 @@ void gioco(){
 
                     rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                    dead = false;
 
                     write(piperana[1], &rana, sizeof(rana));    //Non funziona
                 }
             }
+
+
+
+            //spazio per futura gestione delle tane
+
+            for (int i = 0; i < N_TANE; i++){
+                if(rana.xLeft >= tane[i].xLeft && rana.xRight <= tane[i].xRight && rana.yUp == tane[i].yUp && rana.yDown == tane[i].yDown){
+                    tane[i].chiusa = true;
+                    taneChiuse++;
+                    roundOver = true;
+                    dead = false;
+                }
+            }
+            
+
+
+
+
             
             
             //Stampa statistiche
             time(&actual);
             t = (int)difftime(actual, start);
-            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d", vite, (MAX_DUR_MANCHE - t));
+            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d", vite, (MAX_DUR_MANCHE - t), taneChiuse);
+
+
+            //Controllo morte rana
+            if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+                //roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
+            }
     
 
 
@@ -235,9 +283,9 @@ void gioco(){
             {
                 wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
                 wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
-                wbkgd(taneWnd, COLOR_PAIR(Tane));
+                wbkgd(taneWnd, COLOR_PAIR(TaneBkgd));
                 wbkgd(fiume, COLOR_PAIR(Fiume));
-                wbkgd(stats, COLOR_PAIR(Tane));
+                wbkgd(stats, COLOR_PAIR(TaneBkgd));
                 box(stats, ACS_VLINE, ACS_HLINE);
             }
     
@@ -248,6 +296,15 @@ void gioco(){
             vite--;
         } else {
             points++;
+        }
+
+        roundOver = false;
+
+        kill(pidRana, SIGKILL);
+        waitpid(pidRana, NULL, 0);
+        for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            kill(pidCoccodrilli[i], SIGKILL);
+            waitpid(pidCoccodrilli[i], NULL, 0);
         }
 
         

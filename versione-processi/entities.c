@@ -33,7 +33,7 @@ void movRana(){
 }
 
 void funCoccodrillo(){
-    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-13, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), false, Coccodrillo};
+    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), false, Coccodrillo};
     Msg corsia;
     int dir = 1, speed = 1, posIniziale = 0;
     
