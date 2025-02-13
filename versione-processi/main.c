@@ -35,11 +35,10 @@ void gioco(){
     ///Creazione finestre
     //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
     WINDOW *taneWnd = newwin(H_TANE, COLS, 0, 0);
-    WINDOW *fiume = newwin(LINES - (H_SPONDA_INFERIORE + H_STATS_WD), COLS, H_TANE+H_SPONDA_SUPERIORE, 0);
     WINDOW *spondaSuperiore = newwin(H_SPONDA_SUPERIORE, COLS, H_TANE, 0);
-    WINDOW *spondaInferiore = newwin(H_SPONDA_INFERIORE, COLS, LINES - (H_SPONDA_INFERIORE+H_STATS_WD), 0);
+    WINDOW *fiume = newwin(LINES - (H_TANE + H_SPONDA_SUPERIORE + H_SPONDA_INFERIORE + H_STATS_WD), COLS, H_TANE + H_SPONDA_SUPERIORE, 0);
+    WINDOW *spondaInferiore = newwin(H_SPONDA_INFERIORE, COLS, H_TANE + H_SPONDA_SUPERIORE + LINES - (H_TANE + H_SPONDA_SUPERIORE + H_SPONDA_INFERIORE + H_STATS_WD), 0);
     WINDOW *stats = newwin(H_STATS_WD, COLS, LINES - H_STATS_WD, 0);
-    
 
     ///Inizializzazione colori
     init_pair(Sponda, COLOR_YELLOW, COLOR_YELLOW);
