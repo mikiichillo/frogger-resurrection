@@ -58,4 +58,6 @@ void funCoccodrillo();
 void printRana(Entity rana, WINDOW *finestra, int distance);
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);
 
+void printTana(Tana tana, WINDOW *finestra);
+
 #endif

@@ -199,12 +199,7 @@ void gioco(){
 
             //Stampa delle tane
             for (int i = 0; i < N_TANE; i++){
-                wattron(taneWnd, COLOR_PAIR(Fiume));
-                for (int j = 0; j < LUNGHEZZA_RANA; j++){
-                    mvwprintw(taneWnd, tane[i].yUp, tane[i].xLeft + j, " ");
-                    mvwprintw(taneWnd, tane[i].yUp + 1, tane[i].xLeft + j, " ");
-                }
-                wattroff(taneWnd, COLOR_PAIR(Fiume));
+                printTana(tane[i], taneWnd);
             }
             
     

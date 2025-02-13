@@ -105,3 +105,16 @@ void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsi
         }
     }
 }
+
+void printTana(Tana tana, WINDOW *finestra){
+    if(tana.chiusa){
+        //Aggiungere colore per indicare la tana chiusa (presumibilmente grigio)
+    } else {
+        wattron(finestra, COLOR_PAIR(Fiume));    //Colore da cambiare, pensavo a un marrone
+    }
+    for (int j = 0; j < LUNGHEZZA_RANA; j++){
+        mvwprintw(finestra, tana.yUp, tana.xLeft + j, " ");
+        mvwprintw(finestra, tana.yUp + 1, tana.xLeft + j, " ");
+    }
+    wattroff(finestra, COLOR_PAIR(Fiume));
+}
