@@ -95,13 +95,17 @@ void printRana(Entity rana, WINDOW *finestra, int distance){
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]){
     if(dirCorsie[(croc.yDown - 4) / 2] == 1){
         for (int i = 0; i < LUNGHEZZA_COCCODRILLO; i++){
+            //wattron(finestra, COLOR_PAIR(CoccodrilloColor));
             mvwprintw(finestra, croc.yUp - (4), croc.xLeft +i, "%c", SPRITE_COCCODRILLO_UPPER_DX[i]);
             mvwprintw(finestra, croc.yUp - (4) + 1, croc.xLeft +i, "%c", SPRITE_COCCODRILLO_LOWER_DX[i]);
+            //wattroff(finestra, COLOR_PAIR(CoccodrilloColor));
         }
     } else{
         for (int i = 0; i < LUNGHEZZA_COCCODRILLO; i++){
+            //wattron(finestra, COLOR_PAIR(CoccodrilloColor));
             mvwprintw(finestra, croc.yUp - (4), croc.xLeft +i, "%c", SPRITE_COCCODRILLO_UPPER_SX[i]);
             mvwprintw(finestra, croc.yUp - (4) + 1, croc.xLeft +i, "%c", SPRITE_COCCODRILLO_LOWER_SX[i]);
+            //wattroff(finestra, COLOR_PAIR(CoccodrilloColor));
         }
     }
 }
