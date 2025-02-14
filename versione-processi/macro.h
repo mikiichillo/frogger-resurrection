@@ -38,5 +38,6 @@ typedef enum {Sponda = 1, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, Coccodrill
 extern int pipefd[2];
 extern int pipecorsia[2];
 extern int piperana[2];
+extern int pipex[2];
 
 #endif

@@ -1,7 +1,7 @@
 #include "entities.h"
 
 void movRana(){
-    Entity rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
+    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
     int c, x;
 
     cbreak();
@@ -11,17 +11,22 @@ void movRana(){
 
     while(1) {
         
-        read(piperana[0], &temp, sizeof(temp));
+        // if(read(pipex[0], &x, sizeof(x)) > 0){
+        //     rana.xLeft += x;
+        //     rana.xRight += x;
+        //     write(pipefd[1], &rana, sizeof(rana));
+        // }
         //rana = temp;
+
 
         rana.shot =false;
 
         c = (int)getch();
         switch(c) {
-            case KEY_UP:  if(rana.yUp-ALTEZZA_RANA>=0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA;} break;         //La rana salta in avanti e indietro di 2 caselle
-            case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA<LINES-3){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA;} break;
-            case KEY_LEFT:  rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; break;       //Si sposta di lato di una sola casella
-            case KEY_RIGHT:  rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; break;
+            case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA;} break;         //La rana salta in avanti e indietro di 2 caselle
+            case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA;} break;
+            case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA;} break;       //Si sposta di lato di una sola casella
+            case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA <= COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA;} break;
             case ' ': rana.shot = true; break; //Caso con la barra spaziatrice, per sparare le bombe
         }
         

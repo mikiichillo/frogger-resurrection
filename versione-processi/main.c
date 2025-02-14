@@ -7,12 +7,14 @@ int main(){
     pipe(pipefd); //Inizializzo la pipe
     pipe(pipecorsia);
     pipe(piperana);
+    pipe(pipex);
     fcntl(pipefd[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(pipecorsia[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    fcntl(pipex[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
 
-
-    system("printf '\\e[8;31;90t'"); //Comando per forzare le dimensioni del terminale
+    
+    system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
     usleep(50000);
     initscr(); noecho(); curs_set(0); 
 
@@ -88,8 +90,8 @@ void gioco(){
         tane[i].yUp = 0;
         tane[i].yDown = H_TANE -1;
         tane[i].chiusa = false;
-        if(i==0) tane[i].xLeft = 2;
-        else tane[i].xLeft = tane[i-1].xRight + 2;
+        if(i==0) tane[i].xLeft = DIST_TANA + 2;
+        else tane[i].xLeft = tane[i-1].xRight + DIST_TANA + 1;
         tane[i].xRight = tane[i].xLeft + LUNGHEZZA_RANA -1;
     }
     
@@ -207,10 +209,10 @@ void gioco(){
                 printRana(rana, taneWnd, 0);
             }
 
-            // //Stampa delle tane
-            // for (int i = 0; i < N_TANE; i++){
-            //     printTana(tane[i], taneWnd);
-            // }
+            //Stampa delle tane
+            for (int i = 0; i < N_TANE; i++){
+                printTana(tane[i], taneWnd);
+            }
             
     
     
@@ -243,9 +245,11 @@ void gioco(){
             mvwprintw(fiume, 1, 1, "x:%d, y:%d", rana.xLeft, rana.yUp); //Debug
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
-                    rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
-                    rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     dead = false;
+                    
+                    rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                    rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+
 
                     
                     write(piperana[1], &rana, sizeof(rana));
@@ -338,6 +342,7 @@ void gioco(){
         } else if(taneChiuse == N_TANE){
             win = true;
         }
+        
 
     }
 

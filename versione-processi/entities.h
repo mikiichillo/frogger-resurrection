@@ -11,6 +11,8 @@
 #define ALTEZZA_COCCODRILLO 2
 #define LUNGHEZZA_COCCODRILLO 9
 
+#define DIST_TANA 10
+
 /*
     Sprite della Rana:
         /00\
