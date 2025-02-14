@@ -315,8 +315,10 @@ void gioco(){
         //Aggiornamento dati partita
         if(dead){
             vite--;
+            points += LOSS_POINTS;
         } else {
-            points++;
+            points += WIN_MANCHE_POINTS;
+            points += t*TEMPO_RESTANTE_MULTIPLIER;
         }
 
         roundOver = false;
@@ -337,9 +339,5 @@ void gioco(){
         }
 
     }
-
-
-
-    
 
 }

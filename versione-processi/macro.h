@@ -13,6 +13,23 @@
 #define H_SPONDA_INFERIORE 2
 #define H_STATS_WD 3
 
+//Come vengono assegnati i punti al giocatore?
+/*
+    Vittoria manche: +100 punti
+    Tempo restante: +t*10 punti
+    Esplosione proiettile coccodrillo: +50 punti
+
+    Perdita manche: -50 punti
+
+    Fine partita: +ViteRimanenti*500 punti
+*/
+#define WIN_MANCHE_POINTS 100
+#define TEMPO_RESTANTE_MULTIPLIER 10
+#define EXPLOSION_POINTS 50
+#define LOSS_POINTS (-50)
+#define VITE_RIMANENTI_MULTIPLIER 500
+
+
 typedef enum {Sponda, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
 
 extern int pipefd[2];
