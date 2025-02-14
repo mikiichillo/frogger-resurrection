@@ -15,8 +15,8 @@
 
 typedef enum {Sponda, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
 
-int pipefd[2];
-int pipecorsia[2];
-int piperana[2];
+extern int pipefd[2];
+extern int pipecorsia[2];
+extern int piperana[2];
 
 #endif
