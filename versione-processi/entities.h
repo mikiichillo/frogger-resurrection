@@ -79,4 +79,6 @@ void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsi
 
 void printTana(Tana tana, WINDOW *finestra);
 
+void printGranata(Entity granata, WINDOW *finestra);
+
 #endif

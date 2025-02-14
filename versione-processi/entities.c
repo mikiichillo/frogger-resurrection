@@ -11,12 +11,9 @@ void movRana(){
 
     while(1) {
         
-        // if(read(pipex[0], &x, sizeof(x)) > 0){
-        //     rana.xLeft += x;
-        //     rana.xRight += x;
-        //     write(pipefd[1], &rana, sizeof(rana));
+        // if(read(piperana[0], &temp, sizeof(temp)) > 0){
+        //     rana = temp;
         // }
-        //rana = temp;
 
 
         rana.shot =false;
@@ -89,6 +86,7 @@ void funCoccodrillo(){
 }
 
 
+
 void movGranata(){
     Entity granata = {0, 0, 0, 0, getpid(), false, Granata};
     int direzione;
@@ -99,6 +97,7 @@ void movGranata(){
         granata.xRight += direzione;
         granata.xLeft = granata.xRight;
         write(pipefd[1], &granata, sizeof(granata));
+        usleep(150000);
     }
 }
 
@@ -139,4 +138,10 @@ void printTana(Tana tana, WINDOW *finestra){
         mvwprintw(finestra, tana.yUp + 1, tana.xLeft + j, " ");
     }
     wattroff(finestra, COLOR_PAIR(Fiume));
+}
+
+void printGranata(Entity granata, WINDOW *finestra){
+    wattron(finestra, COLOR_PAIR(RanaColor));
+    mvwprintw(finestra, granata.yUp, granata.xLeft, "%c", SPRITE_GRANATA);
+    wattroff(finestra, COLOR_PAIR(RanaColor));
 }

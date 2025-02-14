@@ -153,6 +153,7 @@ void gioco(){
             werase(spondaSuperiore);
             werase(fiume);
             werase(stats);
+
     
             //Aggiornamento variabili
             dead = true;    //Fino a prova contraria, la rana è morta
@@ -166,6 +167,8 @@ void gioco(){
                         if(temp.id == coccodrilli[i].id || coccodrilli[i].id == 0)
                             coccodrilli[i] = temp;
                     }
+                } else if(temp.type == Granata){
+                    granate = temp;
                 }
             }
     
@@ -174,7 +177,20 @@ void gioco(){
                 //mvwprintw(fiume, 1+i, 1, "vel:%d, dir:%d, corsia:%d", velCorsie[(coccodrilli[i].yDown - 4) / 2], dirCorsie[(coccodrilli[i].yDown - 4) / 2], (coccodrilli[i].yDown - 4) / 2);
             }
             
-            
+            //Controllo sparo
+            // if(rana.shot){
+            //     mvwprintw(fiume, 3, 1, "shot");
+            //     rana.shot = false;
+            //     pidGranate = fork();
+            //     if(pidGranate == 0){
+            //         movGranata();
+            //         exit(0);
+            //     } else if(pidGranate < 0){
+            //         perror("Errore generazione processo Granata.\n");
+            //         exit(1);
+            //     }
+            //     granate.id = pidGranate;
+            // }
     
             //Passaggio ai coccodrilli delle informazioni sulla corsia in cui si trovano
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
@@ -214,6 +230,8 @@ void gioco(){
                 printTana(tane[i], taneWnd);
             }
             
+            //Stampa delle granate
+            printGranata(granate, fiume);
     
     
     
@@ -232,13 +250,7 @@ void gioco(){
                 }
             }
                    
-            // if(rana.shot){
-            //     mvwprintw(fiume, 3, 1, "shot");
-            //     rana.shot = false;
-            //     pidGranate = fork();
-            //     movGranata();
-            //     exit(0);
-            // }
+            
 
 
             //Gestione collisione tra rana e coccodrilli
@@ -250,8 +262,6 @@ void gioco(){
                     rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
 
-
-                    
                     write(piperana[1], &rana, sizeof(rana));
                 }
             }
