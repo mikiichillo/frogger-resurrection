@@ -33,6 +33,21 @@
 #define SPRITE_COCCODRILLO_UPPER_SX "  __     "
 #define SPRITE_COCCODRILLO_LOWER_SX "/ o \\____"
 
+/*
+    Sprite della Granata:
+    
+        @
+*/
+#define SPRITE_GRANATA '@'
+
+
+/*
+    Sprite del proiettile: 
+
+        *
+*/
+#define SPRITE_PROIETTILE '*'
+
 
 typedef enum {Rana, Coccodrillo, Granata, Proiettile} entityType;
 typedef struct{
