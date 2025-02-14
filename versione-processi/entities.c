@@ -2,20 +2,19 @@
 
 void movRana(){
     Entity rana = {COLS/2, rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
-    int c;
+    int c, x;
 
     cbreak();
     keypad(stdscr, true);
-
-    //read(piperana[0], &temp, sizeof(temp));
     
     write(pipefd[1], &rana, sizeof(rana));
 
     while(1) {
+        
         read(piperana[0], &temp, sizeof(temp));
+        //rana = temp;
 
-        
-        
+        rana.shot =false;
 
         c = (int)getch();
         switch(c) {
@@ -23,11 +22,11 @@ void movRana(){
             case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA<LINES-3){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA;} break;
             case KEY_LEFT:  rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; break;
-            case ' ': break; //Caso con la barra spaziatrice, per sparare le bombe
+            case ' ': rana.shot = true; break; //Caso con la barra spaziatrice, per sparare le bombe
         }
         
         write(pipefd[1], &rana, sizeof(rana));
-
+        
     }
 
 }
@@ -82,6 +81,20 @@ void funCoccodrillo(){
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
     }
     
+}
+
+
+void movGranata(){
+    Entity granata = {0, 0, 0, 0, getpid(), false, Granata};
+    int direzione;
+
+    direzione = 1;
+
+    while(1){
+        granata.xRight += direzione;
+        granata.xLeft = granata.xRight;
+        write(pipefd[1], &granata, sizeof(granata));
+    }
 }
 
 

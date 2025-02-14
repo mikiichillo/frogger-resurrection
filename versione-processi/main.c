@@ -1,6 +1,5 @@
 #include "librerie.h"
 #include "entities.h"
-#include "macro.h"
 
 void gioco();
 
@@ -28,7 +27,7 @@ void gioco(){
 
     ///Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
 
-    start_color(); 
+    // start_color(); 
     srand(time(NULL));
 
 
@@ -104,7 +103,6 @@ void gioco(){
         //Rana
         pid_t pidRana = fork();
         if(pidRana == 0){
-            close(pipefd[0]);
             movRana();
             exit(0);
         } else if(pidRana < 0){
@@ -135,7 +133,12 @@ void gioco(){
             coccodrilli[i].id = pidCoccodrilli[i];
         }
 
+        //Granate
+        pid_t pidGranate;
+        Entity granate;
 
+
+        write(piperana[1], &rana, sizeof(rana));
         time(&start);   //Tempo inizio manche
 
         while(!roundOver){
@@ -145,6 +148,7 @@ void gioco(){
             werase(spondaInferiore);
             werase(spondaSuperiore);
             werase(fiume);
+            werase(stats);
     
             //Aggiornamento variabili
             dead = true;    //Fino a prova contraria, la rana è morta
@@ -176,6 +180,8 @@ void gioco(){
                 corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                 write(pipecorsia[1], &corsia, sizeof(corsia));
             }
+
+            
     
     
             //Stampa dei coccodrilli nella direzione corretta
@@ -199,10 +205,10 @@ void gioco(){
                 printRana(rana, taneWnd, 0);
             }
 
-            //Stampa delle tane
-            for (int i = 0; i < N_TANE; i++){
-                printTana(tane[i], taneWnd);
-            }
+            // //Stampa delle tane
+            // for (int i = 0; i < N_TANE; i++){
+            //     printTana(tane[i], taneWnd);
+            // }
             
     
     
@@ -222,17 +228,25 @@ void gioco(){
                 }
             }
                    
-    
+            // if(rana.shot){
+            //     mvwprintw(fiume, 3, 1, "shot");
+            //     rana.shot = false;
+            //     pidGranate = fork();
+            //     movGranata();
+            //     exit(0);
+            // }
+
+
             //Gestione collisione tra rana e coccodrilli
             mvwprintw(fiume, 1, 1, "x:%d, y:%d", rana.xLeft, rana.yUp); //Debug
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
-
                     rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     dead = false;
 
-                    write(piperana[1], &rana, sizeof(rana));    //Non funziona
+
+                    write(piperana[1], &rana, sizeof(rana));
                 }
             }
 
