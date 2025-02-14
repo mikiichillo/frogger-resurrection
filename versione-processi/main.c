@@ -12,8 +12,9 @@ int main(){
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
 
 
+    system("printf '\\e[8;31;90t'"); //Comando per forzare le dimensioni del terminale
+    usleep(50000);
     initscr(); noecho(); curs_set(0); 
-    //system("printf '\\e[8;30;100t'"); //Comando per forzare le dimensioni del terminale
 
 
     gioco();
@@ -245,7 +246,7 @@ void gioco(){
                     rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
                     dead = false;
 
-
+                    
                     write(piperana[1], &rana, sizeof(rana));
                 }
             }
