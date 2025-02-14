@@ -33,7 +33,7 @@
 #define PROB_SPARO_PROIETTILE 300 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
 
 
-typedef enum {Sponda, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
+typedef enum {Sponda = 1, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
 
 extern int pipefd[2];
 extern int pipecorsia[2];

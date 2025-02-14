@@ -28,7 +28,8 @@ void gioco(){
 
     ///Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
 
-    // start_color(); 
+    start_color(); 
+    use_default_colors(); 
     srand(time(NULL));
 
 
@@ -46,8 +47,8 @@ void gioco(){
     init_pair(Fiume, COLOR_GREEN, COLOR_CYAN);
     init_pair(Stats, COLOR_WHITE, COLOR_BLACK);
 
-    // init_color(CoccodrilloLine, 4, 196, 90);
-    // init_pair(CoccodrilloColor, CoccodrilloLine, COLOR_CYAN);
+    init_color(CoccodrilloLine, 4, 196, 90);
+    init_pair(CoccodrilloColor, CoccodrilloLine, COLOR_CYAN);
 
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
