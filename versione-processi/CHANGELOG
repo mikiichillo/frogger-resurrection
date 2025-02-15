@@ -35,3 +35,6 @@
 14/02
 - risolto problema che dava su ubuntu di variabili dichiarate più volte
 - fixato il colore delle sponde e dei coccodrilli
+15/02
+- cambiato il colore alle tane, e alle enumerazione facendole partire da 8; perche quelle da 0 a 7 sono per i colori default (COLOR_WHITE, COLORE_RED, ecc...)
+

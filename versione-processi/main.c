@@ -55,7 +55,9 @@ void gioco(){
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
 
-    //init_pair(Tane, );
+    init_color(TanaBkgd, 513, 411, 325);
+    init_pair(Tane, TanaBkgd, TanaBkgd);
+
 
     ///Colorazione finestre
     //Devo organizzare meglio come scrivere le cose con varie macro ma funziona
