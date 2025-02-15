@@ -55,8 +55,8 @@ void gioco(){
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
 
-    init_color(TanaBkgd, 513, 411, 325);
-    init_pair(Tane, TanaBkgd, TanaBkgd);
+    init_color(TaneBkgd, 513, 411, 325);
+    init_pair(Tane, TaneBkgd, TaneBkgd);
 
 
     ///Colorazione finestre
