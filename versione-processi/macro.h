@@ -2,7 +2,7 @@
 #define MACRO_H
 
 #define N_CORSIE 11
-#define N_COCCODRILLI_MAX 5
+#define N_COCCODRILLI_MAX 20
 #define MOVIMENTO_LATERALE_RANA 1
 #define N_VITE 5
 #define N_TANE 5

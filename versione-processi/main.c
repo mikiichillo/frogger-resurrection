@@ -244,30 +244,47 @@ void gioco(){
                     waitpid(pidCoccodrilli[i], NULL, 0);
     
                     pidCoccodrilli[i] = fork();
+                    {
+                        Msg msg;
+                        msg.id = coccodrilli[i].id;  
+                        msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
+                        msg.speed = 1;  // Velocità standard
+        
+                        write(pipecorsia[1], &msg, sizeof(msg));
+                    }
                     if(pidCoccodrilli[i] == 0){
                         funCoccodrillo();
                         exit(0);
+                    } else if(pidCoccodrilli[i] < 0){
+                        perror("Errore generazione processo Croc.\n");
+                        exit(1);
                     }
                     coccodrilli[i].id = pidCoccodrilli[i];
+                    
+                    
                 }
             }
                    
-            
-
 
             //Gestione collisione tra rana e coccodrilli
-            mvwprintw(fiume, 1, 1, "x:%d, y:%d", rana.xLeft, rana.yUp); //Debug
+            mvwprintw(fiume, 1, 1, "x:%d, y:%d, id:%d", rana.xLeft, rana.yUp, rana.id); //Debug
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
                     dead = false;
+                    mvwprintw(fiume, 3, 1, "collisione! id:%d", coccodrilli[i].id); //Debug
                     
-                    rana.xRight += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
-                    rana.xLeft += dirCorsie[(coccodrilli[i].yDown - 4) / 2];
-
-                    write(piperana[1], &rana, sizeof(rana));
+                    Msg corsia;
+                    corsia.id = rana.id;
+                    corsia.speed = velCorsie[(coccodrilli[i].yDown - 4) / 2];
+                    corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                    
+                    
+                    // write(pipecorsia[1], &corsia, sizeof(corsia));
+                    write(pipex[1], &corsia.dir, sizeof(corsia.dir));
+                    // write(piperana[1], &rana, sizeof(rana));
                 }
             }
-
+            
 
 
             //spazio per futura gestione delle tane

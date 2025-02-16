@@ -2,7 +2,8 @@
 
 void movRana(){
     Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
-    int c, x;
+    Msg corsia;
+    int c, dir = 0, speed = 0;
 
     cbreak();
     keypad(stdscr, true);
@@ -11,10 +12,25 @@ void movRana(){
 
     while(1) {
         
-        // if(read(piperana[0], &temp, sizeof(temp)) > 0){
-        //     rana = temp;
+        speed = 0;
+        
+        // while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
+        //     if(corsia.id == rana.id){
+        //         dir = corsia.dir;
+        //         speed = corsia.speed;
+        //     }
         // }
 
+        // if(read(pipex[0], &dir, sizeof(dir)) > 0){
+        //     if(dir == 1 || dir == -1){
+        //         rana.xLeft += dir;
+        //         rana.xRight += dir;
+        //     }
+        //     dir = 0;
+        // }
+        
+
+        // read(piperana[0], &rana, sizeof(rana));
 
         rana.shot =false;
 
@@ -36,11 +52,11 @@ void movRana(){
 void funCoccodrillo(){
     Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), false, Coccodrillo};
     Msg corsia;
-    int dir = 1, speed = 1, posIniziale = 0;
-    
-    //Temporaneo
-        croc.yUp-=2*(croc.id%4);
-        croc.yDown-=2*(croc.id%4);
+    int dir = 1, speed = 1, posIniziale = 0, h;
+
+    h = rand()%N_CORSIE;
+    croc.yUp-=2*h;
+    croc.yDown-=2*h;
     
     int i = 0;
     while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
