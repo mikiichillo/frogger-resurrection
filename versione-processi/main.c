@@ -99,22 +99,26 @@ void gioco(){
     
 
 
-
+    
+    //Rana
+    pid_t pidRana = fork();
+    if(pidRana == 0){
+        movRana();
+        exit(0);
+    } else if(pidRana < 0){
+        perror("Errore generazione processo Rana.\n");
+        exit(1);
+    }
     
     while(!gameOver && !win){
         roundOver = false;
 
         ///Creazione personaggi
     
-        //Rana
-        pid_t pidRana = fork();
-        if(pidRana == 0){
-            movRana();
-            exit(0);
-        } else if(pidRana < 0){
-            perror("Errore generazione processo Rana.\n");
-            exit(1);
-        }
+        rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
+        rana.xRight = rana.xLeft+LUNGHEZZA_RANA-1;
+        rana.yUp = LINES-5;
+        rana.yDown = rana.yUp+ALTEZZA_RANA-1;
 
         //Coccodrilli
         pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {0};
@@ -357,8 +361,8 @@ void gioco(){
 
         roundOver = false;
 
-        kill(pidRana, SIGKILL);
-        waitpid(pidRana, NULL, 0);
+        //kill(pidRana, SIGKILL);
+        //waitpid(pidRana, NULL, 0);
         for (int i = 0; i < N_COCCODRILLI_MAX; i++){
             kill(pidCoccodrilli[i], SIGKILL);
             waitpid(pidCoccodrilli[i], NULL, 0);
