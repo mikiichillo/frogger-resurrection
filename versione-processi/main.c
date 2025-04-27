@@ -15,7 +15,7 @@ int main(){
 
     
     system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
-    usleep(50000);
+    usleep(20000);
     initscr(); noecho(); curs_set(0); 
 
 
@@ -73,7 +73,7 @@ void gioco(){
     Entity temp, rana;
     int dirCorsie[N_CORSIE];
     int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
-    bool roundOver, dead, gameOver = false, win = false;
+    bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false;
     int vite = N_VITE, points = 0, taneChiuse = 0, t;
     time_t actual, start;
 
@@ -100,7 +100,7 @@ void gioco(){
 
 
     
-    //Rana
+    //Creazione rana
     pid_t pidRana = fork();
     if(pidRana == 0){
         movRana();
@@ -110,11 +110,13 @@ void gioco(){
         exit(1);
     }
     
+
     while(!gameOver && !win){
         roundOver = false;
 
         ///Creazione personaggi
     
+        //Set posizione rana a inizio manche
         rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
         rana.xRight = rana.xLeft+LUNGHEZZA_RANA-1;
         rana.yUp = LINES-5;
@@ -275,20 +277,23 @@ void gioco(){
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
                     dead = false;
-                    mvwprintw(fiume, 3, 1, "collisione! id:%d", coccodrilli[i].id); //Debug
-                    
-                    Msg corsia;
-                    corsia.id = rana.id;
-                    corsia.speed = velCorsie[(coccodrilli[i].yDown - 4) / 2];
-                    corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
-                    
-                    
-                    // write(pipecorsia[1], &corsia, sizeof(corsia));
-                    write(pipex[1], &corsia.dir, sizeof(corsia.dir));
-                    // write(piperana[1], &rana, sizeof(rana));
+                    collisioneCoccodrilli = true;
                 }
             }
             
+
+            if(collisioneCoccodrilli){
+                mvwprintw(fiume, 3, 1, "Collisione!!!"); //Debug
+                int mov = 0;
+                mov = dirCorsie[(rana.yDown - 4) / 2];
+                if(mov == 1 || mov == -1){
+                    rana.xLeft += mov;
+                    rana.xRight += mov;
+                }
+                write(pipex[1], &rana, sizeof(rana));
+                
+                collisioneCoccodrilli = false;
+            }
 
 
             //spazio per futura gestione delle tane
@@ -319,14 +324,14 @@ void gioco(){
 
 
             //Controllo morte rana
-            if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
-                //roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
+            // if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+            //     //roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
                 
-                if(t == 0){     //Tempo scaduto
-                    dead = true;
-                    roundOver = true;
-                }
-            }
+            //     if(t == 0){     //Tempo scaduto
+            //         dead = true;
+            //         roundOver = true;
+            //     }
+            // }
     
 
 

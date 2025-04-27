@@ -4,44 +4,35 @@ void movRana(){
     Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
     Msg corsia;
     int c, dir = 0, speed = 0;
+    int x, y;
 
     cbreak();
     keypad(stdscr, true);
+    nodelay(stdscr, true);
+
+    fcntl(pipex[0], F_SETFL, O_NONBLOCK);
     
     write(pipefd[1], &rana, sizeof(rana));
 
     while(1) {
-        
-        speed = 0;
-        
-        // while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
-        //     if(corsia.id == rana.id){
-        //         dir = corsia.dir;
-        //         speed = corsia.speed;
-        //     }
-        // }
-
-        // if(read(pipex[0], &dir, sizeof(dir)) > 0){
-        //     if(dir == 1 || dir == -1){
-        //         rana.xLeft += dir;
-        //         rana.xRight += dir;
-        //     }
-        //     dir = 0;
-        // }
-        
-
-        // read(piperana[0], &rana, sizeof(rana));
-
         rana.shot =false;
-
+        
+        // Lettura eventuale aggiornamento posizione dal padre
+        Entity nuovaRana;
+        if (read(pipex[0], &nuovaRana, sizeof(nuovaRana)) > 0) {
+            rana.xLeft = nuovaRana.xLeft;
+            rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+        }
+        
         c = (int)getch();
         switch(c) {
             case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA;} break;         //La rana salta in avanti e indietro di 2 caselle
             case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA;} break;
             case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA;} break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA <= COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA;} break;
-            case ' ': rana.shot = true; break; //Caso con la barra spaziatrice, per sparare le bombe
+            case 's': rana.shot = true; break; //Caso con la barra spaziatrice, per sparare le bombe
         }
+        
         
         write(pipefd[1], &rana, sizeof(rana));
         
