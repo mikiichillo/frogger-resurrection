@@ -38,3 +38,5 @@
 15/02
 - cambiato il colore alle tane, e alle enumerazione facendole partire da 8; perche quelle da 0 a 7 sono per i colori default (COLOR_WHITE, COLORE_RED, ecc...)
 
+27/04
+- Finalmente la rana si muove nel modo corretto yey

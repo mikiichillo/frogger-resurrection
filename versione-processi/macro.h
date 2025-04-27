@@ -19,14 +19,14 @@
     Tempo restante: +t*10 punti
     Esplosione proiettile coccodrillo: +50 punti
 
-    Perdita manche: -50 punti
+    Perdita manche: -300 punti
 
     Fine partita: +ViteRimanenti*500 punti
 */
 #define WIN_MANCHE_POINTS 100
 #define TEMPO_RESTANTE_MULTIPLIER 10
 #define EXPLOSION_POINTS 50
-#define LOSS_POINTS (-50)
+#define LOSS_POINTS (-300)
 #define VITE_RIMANENTI_MULTIPLIER 500
 
 

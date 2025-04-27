@@ -1,7 +1,7 @@
 #include "entities.h"
 
 void movRana(){
-    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES-5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
+    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
     Msg corsia;
     int c, dir = 0, speed = 0;
     int x, y;
@@ -10,7 +10,7 @@ void movRana(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    fcntl(pipex[0], F_SETFL, O_NONBLOCK);
+    fcntl(piperana[0], F_SETFL, O_NONBLOCK);
     
     write(pipefd[1], &rana, sizeof(rana));
 
@@ -19,9 +19,11 @@ void movRana(){
         
         // Lettura eventuale aggiornamento posizione dal padre
         Entity nuovaRana;
-        if (read(pipex[0], &nuovaRana, sizeof(nuovaRana)) > 0) {
+        if (read(piperana[0], &nuovaRana, sizeof(nuovaRana)) > 0) {
             rana.xLeft = nuovaRana.xLeft;
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+            rana.yUp = nuovaRana.yUp;
+            rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
         }
         
         c = (int)getch();
