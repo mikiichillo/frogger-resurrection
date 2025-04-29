@@ -1,8 +1,7 @@
 #include "rana.h"
 
 void movRana(){
-    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, getpid(), None, Rana}, temp;
-    Msg corsia;
+    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, 0, getpid(), None, Rana}, temp;
     int c, dir = 0, speed = 0;
     int x, y;
 
@@ -35,7 +34,7 @@ void movRana(){
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA <= COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
             case 's': rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
         }
-        
+        rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
         write(pipefd[1], &rana, sizeof(rana));
         

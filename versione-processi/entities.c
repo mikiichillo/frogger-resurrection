@@ -1,7 +1,7 @@
 #include "entities.h"
 
 void movGranata(){
-    Entity granata = {0, 0, 0, 0, getpid(), false, Granata};
+    Entity granata = {0, 0, 0, 0, 0, getpid(), false, Granata};
     int direzione;
 
     direzione = 1;

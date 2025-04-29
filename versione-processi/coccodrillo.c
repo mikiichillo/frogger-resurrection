@@ -1,8 +1,8 @@
 #include "coccodrillo.h"
 
 void funCoccodrillo(){
-    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), None, Coccodrillo};
-    Msg corsia;
+    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
+    Corsia corsia;
     int dir = 1, speed = 1, posIniziale = 0, h;
 
     h = rand()%N_CORSIE;
@@ -14,6 +14,7 @@ void funCoccodrillo(){
         if(corsia.id == croc.id){
             dir = corsia.dir;
             speed = corsia.speed;
+            croc.corsia = corsia.nCorsia;
             if(i == 0){
                 if(dir == -1){
                     croc.xLeft = COLS;
@@ -31,6 +32,7 @@ void funCoccodrillo(){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
                 speed = corsia.speed;
+                croc.corsia = corsia.nCorsia;
                 if(i == 0){
                     if(dir == -1){  //Imposta la posizione iniziale del coccodrillo a seconda della corsia in cui si trova
                         croc.xLeft = COLS;

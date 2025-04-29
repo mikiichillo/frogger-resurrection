@@ -27,13 +27,11 @@
 
 typedef enum {Rana, Coccodrillo, Granata, Proiettile} entityType;
 typedef struct{
-    int id;
-    int speed;
-    int dir;
-} Msg;
+    int id, speed, dir, nCorsia;
+} Corsia;
 
 typedef struct {
-    int xLeft, xRight, yUp, yDown, id;
+    int xLeft, xRight, yUp, yDown, corsia, id;
     tipoInput input;
     entityType type;
 } Entity;

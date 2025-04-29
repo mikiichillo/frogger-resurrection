@@ -129,15 +129,25 @@ void gioco(){
         
 
         //Inizializzazione processi coccodrillo
-        pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {0};
-        Entity coccodrilli[N_COCCODRILLI_MAX] = {0};
+        pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {};
+        Entity coccodrilli[N_COCCODRILLI_MAX] = {};
+        int nCoccodrilliCorsia[N_CORSIE] = {};
+
         for(int i = 0; i < N_COCCODRILLI_MAX; i++){
             pidCoccodrilli[i] = fork();
             {
-                Msg msg;
+                Corsia msg;
                 msg.id = coccodrilli[i].id;  
                 msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
                 msg.speed = 1;  // Velocità standard
+                bool aux = true;
+                for(int j = 0; j < N_CORSIE && aux; j++){
+                    if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
+                        nCoccodrilliCorsia[j]++;
+                        msg.nCorsia = j;
+                        aux = false;
+                    }
+                }
 
                 write(pipecorsia[1], &msg, sizeof(msg));
             }
@@ -194,10 +204,11 @@ void gioco(){
 
             //Passaggio ai coccodrilli delle informazioni sulla corsia in cui si trovano
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                Msg corsia;
+                Corsia corsia;
                 corsia.id = coccodrilli[i].id;
-                corsia.speed = velCorsie[(coccodrilli[i].yDown - 4) / 2];
-                corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                corsia.nCorsia = (coccodrilli[i].yDown - H_STATS_WD - 1) / 2;
+                corsia.speed = velCorsie[corsia.nCorsia];
+                corsia.dir = dirCorsie[corsia.nCorsia];
                 write(pipecorsia[1], &corsia, sizeof(corsia));
             }
 
@@ -219,7 +230,7 @@ void gioco(){
 
 
             
-            mvwprintw(stats, 1, 1, "x:%d, y:%d, id coccodrillo:%d", rana.xLeft, rana.yUp, idCoccodrillo); //Debug
+            mvwprintw(stats, 1, 1, "x:%d, y:%d, corsia:%d", rana.xLeft, rana.yUp, nCoccodrilliCorsia[0]); //Debug
 
             //Gestione collisione tra rana e coccodrilli
             if(idCoccodrillo == -1){
@@ -261,16 +272,27 @@ void gioco(){
             //Eliminazione processi coccodrillo
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xLeft < 0-LUNGHEZZA_COCCODRILLO-1){
+                    nCoccodrilliCorsia[coccodrilli[i].corsia]--;
                     kill(pidCoccodrilli[i], SIGKILL);
                     waitpid(pidCoccodrilli[i], NULL, 0);
+
     
                     pidCoccodrilli[i] = fork();
                     {
-                        Msg msg;
+                        Corsia msg;
                         msg.id = coccodrilli[i].id;  
                         msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
                         msg.speed = 1;  // Velocità standard
         
+                        bool aux = true;
+                        for(int j = 0; j < N_CORSIE && aux; j++){
+                            if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
+                                nCoccodrilliCorsia[j]++;
+                                msg.nCorsia = j;
+                                aux = false;
+                            }
+                        }
+
                         write(pipecorsia[1], &msg, sizeof(msg));
                     }
                     if(pidCoccodrilli[i] == 0){
@@ -288,7 +310,7 @@ void gioco(){
 
             // Controllo morte rana
             if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE) && idCoccodrillo == -1){
-                roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
+                // roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
                 
                 if(t == 0){     //Tempo scaduto
                     dead = true;
@@ -332,7 +354,7 @@ void gioco(){
             //Stampa statistiche
             time(&actual);
             t = MAX_DUR_MANCHE - (int)difftime(actual, start);
-            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
+            // mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
 
             //Aggiornamento di tutte le finestre
@@ -343,13 +365,14 @@ void gioco(){
                 wrefresh(spondaInferiore);
                 wrefresh(stats);
             }
+            
             //Ricolorazione delle finestre
             {
                 wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
                 wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
                 wbkgd(taneWnd, COLOR_PAIR(TaneBkgd));
                 wbkgd(fiume, COLOR_PAIR(Fiume));
-                wbkgd(stats, COLOR_PAIR(TaneBkgd));
+                wbkgd(stats, COLOR_PAIR(Stats));
                 box(stats, ACS_VLINE, ACS_HLINE);
             }
     
