@@ -40,3 +40,7 @@
 
 27/04
 - Finalmente la rana si muove nel modo corretto yey
+
+29/04
+- La rana si muove correttamente sui coccodrilli
+- La condizione di morte della rana sembra funzionare correttamente, impedendo alla rana di morire se si trova su un coccodrillo
