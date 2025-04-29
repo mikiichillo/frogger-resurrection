@@ -34,6 +34,7 @@
 
 
 typedef enum {Sponda = 8, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
+typedef enum {None, Movimento, Sparo} tipoInput;
 
 extern int pipefd[2];
 extern int pipecorsia[2];

@@ -71,9 +71,14 @@ void gioco(){
     Entity temp, rana;
     int dirCorsie[N_CORSIE];
     int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
+    int oldCrocX[N_COCCODRILLI_MAX] = {};
     bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false;
-    int vite = N_VITE, points = 0, taneChiuse = 0, t, mov;
+    int vite = N_VITE, points = 0, taneChiuse = 0, t;
     time_t actual, start;
+    
+
+    //VARIABILI TEMPORANEE PER LAVORARE A CASO CHE POTREBBERO SERVIRE IN QUALCHE MODO, EVENTUALMENTE LE SPOSTIAMO DOPO
+    int mov, idCoccodrillo = -1, x = 0;
 
 
     //Inizializzazione direzione corsie
@@ -163,27 +168,36 @@ void gioco(){
 
             //Aggiornamento variabili
             dead = true;    //Fino a prova contraria, la rana è morta
+            collisioneCoccodrilli = false;
+
     
             //Lettura dalla pipe di tutto il suo contenuto e aggiornamento di ogni entità presente
             while(read(pipefd[0], &temp, sizeof(temp)) > 0){
                 if(temp.type == Rana){
                     rana = temp;
+                    if(rana.input == Movimento){
+                        idCoccodrillo = -1;  //Imposta l'id su cui la rana si trova su -1, controllerà successivamente se si trova ancora su un coccodrillo (e su quale)
+                    }
                 } else if(temp.type == Coccodrillo){
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                         if(temp.id == coccodrilli[i].id || coccodrilli[i].id == 0)
-                            coccodrilli[i] = temp;
+                            {oldCrocX[i] = coccodrilli[i].xLeft;
+                            coccodrilli[i] = temp;}
                     }
                 } else if(temp.type == Granata){
                     granate = temp;
                 }
             }
 
-
-            //Debug da togliere
+            //Passaggio ai coccodrilli delle informazioni sulla corsia in cui si trovano
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                //mvwprintw(fiume, 1+i, 1, "vel:%d, dir:%d, corsia:%d", velCorsie[(coccodrilli[i].yDown - 4) / 2], dirCorsie[(coccodrilli[i].yDown - 4) / 2], (coccodrilli[i].yDown - 4) / 2);
+                Msg corsia;
+                corsia.id = coccodrilli[i].id;
+                corsia.speed = velCorsie[(coccodrilli[i].yDown - 4) / 2];
+                corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
+                write(pipecorsia[1], &corsia, sizeof(corsia));
             }
-            
+
             //Controllo sparo
             // if(rana.shot){
             //     mvwprintw(fiume, 3, 1, "shot");
@@ -200,46 +214,49 @@ void gioco(){
             // }
     
 
-            //Passaggio ai coccodrilli delle informazioni sulla corsia in cui si trovano
-            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                Msg corsia;
-                corsia.id = coccodrilli[i].id;
-                corsia.speed = velCorsie[(coccodrilli[i].yDown - 4) / 2];
-                corsia.dir = dirCorsie[(coccodrilli[i].yDown - 4) / 2];
-                write(pipecorsia[1], &corsia, sizeof(corsia));
-            }
 
-            //Stampa dei coccodrilli nella direzione corretta
-            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                if (coccodrilli[i].yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && coccodrilli[i].yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
-                    printCoccodrillo(coccodrilli[i], fiume, N_CORSIE, dirCorsie);
+            
+                   
+
+            mvwprintw(stats, 1, 1, "x:%d, y:%d, id coccodrillo:%d", rana.xLeft, rana.yUp, idCoccodrillo); //Debug
+
+            //Gestione collisione tra rana e coccodrilli
+            if(idCoccodrillo == -1){
+                for (int i = 0; i < N_COCCODRILLI_MAX && !collisioneCoccodrilli; i++){
+                    if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
+                        collisioneCoccodrilli = true;
+                        idCoccodrillo = i;
+                        mov = rana.xLeft - coccodrilli[i].xLeft;
+                    } else{
+                        idCoccodrillo = -1;
+                    }
                 }
             }
-            
-            //Stampa della rana
-            if(rana.yDown<LINES-H_STATS_WD && rana.yUp >= LINES-(H_SPONDA_INFERIORE + H_STATS_WD)){
-                printRana(rana, spondaInferiore, LINES-(H_SPONDA_INFERIORE + H_STATS_WD));
-    
-            } else if (rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
-                printRana(rana, fiume, (H_TANE + H_SPONDA_SUPERIORE));
-    
-            } else if (rana.yDown < (H_TANE + H_SPONDA_SUPERIORE) && rana.yUp >= H_TANE){
-                printRana(rana, spondaSuperiore, H_TANE);
-    
-            } else {
-                printRana(rana, taneWnd, 0);
+
+            if(idCoccodrillo != -1){
+                rana.xLeft = coccodrilli[idCoccodrillo].xLeft + mov;
+                rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+
+                write(piperana[1], &rana, sizeof(rana));
             }
 
-            //Stampa delle tane
-            for (int i = 0; i < N_TANE; i++){
-                printTana(tane[i], taneWnd);
-            }
             
-            //Stampa delle granate
-            printGranata(granate, fiume);
-    
-    
-    
+
+            //Gestione del funzionamento delle tane
+            for (int i = 0; i < N_TANE; i++){
+                if(rana.xLeft >= tane[i].xLeft && rana.xRight <= tane[i].xRight && rana.yUp == tane[i].yUp && rana.yDown == tane[i].yDown){
+                    taneChiuse++;
+                    roundOver = true;
+                    dead = false;
+                    if(tane[i].chiusa){
+                        dead = true;        //Se la tana era già chiusa, la rana muore
+                    } else {
+                        tane[i].chiusa = true;
+                    }
+                }
+            }
+
+
             //Eliminazione processi coccodrillo
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xLeft < 0-LUNGHEZZA_COCCODRILLO-1){
@@ -266,71 +283,55 @@ void gioco(){
                     
                 }
             }
-                   
-
-            //Gestione collisione tra rana e coccodrilli
-            mvwprintw(fiume, 1, 1, "x:%d, y:%d, id:%d", rana.xLeft, rana.yUp, rana.id); //Debug
-            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
-                    dead = false;
-                    collisioneCoccodrilli = true;
-                    mov = dirCorsie[(rana.yDown - 4) / 2];
-                }
-            }
             
-            if(collisioneCoccodrilli){
-                // mvwprintw(fiume, 3, 1, "Collisione!!!"); //Debug
-                // int mov = 0;
-                // mov = dirCorsie[(rana.yDown - 4) / 2];
-                // if(mov == 1 || mov == -1){
-                //     rana.xLeft += mov;
-                //     rana.xRight += mov;
-                // }
-                rana.xLeft += mov;
-                rana.xRight += mov;
 
-                write(piperana[1], &rana, sizeof(rana));
+            // Controllo morte rana
+            if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE) && idCoccodrillo == -1){
+                roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
                 
-                collisioneCoccodrilli = false;
-            }
-
-            
-
-            write(piperana[1], &rana, sizeof(rana));
-
-            //spazio per futura gestione delle tane
-
-            for (int i = 0; i < N_TANE; i++){
-                if(rana.xLeft >= tane[i].xLeft && rana.xRight <= tane[i].xRight && rana.yUp == tane[i].yUp && rana.yDown == tane[i].yDown){
-                    taneChiuse++;
+                if(t == 0){     //Tempo scaduto
+                    dead = true;
                     roundOver = true;
-                    dead = false;
-                    if(tane[i].chiusa){
-                        dead = true;        //Se la tana era già chiusa, la rana muore
-                    } else {
-                        tane[i].chiusa = true;
-                    }
                 }
             }
-            
+
 
             
+            //Stampa dei coccodrilli nella direzione corretta
+            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+                if (coccodrilli[i].yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && coccodrilli[i].yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+                    printCoccodrillo(coccodrilli[i], fiume, N_CORSIE, dirCorsie);
+                }
+            }
+
+            //Stampa della rana
+            if(rana.yDown<LINES-H_STATS_WD && rana.yUp >= LINES-(H_SPONDA_INFERIORE + H_STATS_WD)){
+                printRana(rana, spondaInferiore, LINES-(H_SPONDA_INFERIORE + H_STATS_WD));
+                
+            } else if (rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
+                printRana(rana, fiume, (H_TANE + H_SPONDA_SUPERIORE));
+                
+            } else if (rana.yDown < (H_TANE + H_SPONDA_SUPERIORE) && rana.yUp >= H_TANE){
+                printRana(rana, spondaSuperiore, H_TANE);
+                
+            } else {
+                printRana(rana, taneWnd, 0);
+            }
+            
+
+            //Stampa delle tane
+            for (int i = 0; i < N_TANE; i++){
+                printTana(tane[i], taneWnd);
+            }
+            
+            //Stampa delle granate
+            // printGranata(granate, fiume);
+    
+
             //Stampa statistiche
             time(&actual);
             t = MAX_DUR_MANCHE - (int)difftime(actual, start);
             mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
-
-
-            //Controllo morte rana
-            // if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
-            //     //roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
-                
-            //     if(t == 0){     //Tempo scaduto
-            //         dead = true;
-            //         roundOver = true;
-            //     }
-            // }
-    
 
 
             //Aggiornamento di tutte le finestre

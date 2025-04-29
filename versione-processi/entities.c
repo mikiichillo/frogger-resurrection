@@ -1,7 +1,7 @@
 #include "entities.h"
 
 void movRana(){
-    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, getpid(), false, Rana}, temp;
+    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, getpid(), None, Rana}, temp;
     Msg corsia;
     int c, dir = 0, speed = 0;
     int x, y;
@@ -15,7 +15,7 @@ void movRana(){
     write(pipefd[1], &rana, sizeof(rana));
 
     while(1) {
-        rana.shot =false;
+        rana.input = None;
         
         // Lettura eventuale aggiornamento posizione dal padre
         Entity nuovaRana;
@@ -26,13 +26,14 @@ void movRana(){
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
         }
         
+        
         c = (int)getch();
         switch(c) {
-            case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA;} break;         //La rana salta in avanti e indietro di 2 caselle
-            case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA;} break;
-            case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA;} break;       //Si sposta di lato di una sola casella
-            case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA <= COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA;} break;
-            case 's': rana.shot = true; break; //Caso con la barra spaziatrice, per sparare le bombe
+            case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA; rana.input = Movimento;} break;         //La rana salta in avanti e indietro di 2 caselle
+            case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA; rana.input = Movimento;} break;
+            case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
+            case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA <= COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
+            case 's': rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
         }
         
         
@@ -43,7 +44,7 @@ void movRana(){
 }
 
 void funCoccodrillo(){
-    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), false, Coccodrillo};
+    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, getpid(), None, Coccodrillo};
     Msg corsia;
     int dir = 1, speed = 1, posIniziale = 0, h;
 

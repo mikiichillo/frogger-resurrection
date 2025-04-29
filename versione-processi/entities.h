@@ -60,7 +60,7 @@ typedef struct{
 
 typedef struct {
     int xLeft, xRight, yUp, yDown, id;
-    bool shot;
+    tipoInput input;
     entityType type;
 } Entity;
 
