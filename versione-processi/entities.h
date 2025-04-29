@@ -4,36 +4,10 @@
 #include "librerie.h"
 #include "macro.h"
 
-
+// Le dimensioni della rana le tengo in entities.h perché sono identiche alle dimensioni delle tane
 #define ALTEZZA_RANA 2
 #define LUNGHEZZA_RANA 4
 
-#define ALTEZZA_COCCODRILLO 2
-#define LUNGHEZZA_COCCODRILLO 9
-
-#define DIST_TANA 10
-
-/*
-    Sprite della Rana:
-        /00\
-        \__/
-*/
-#define SPRITE_RANA_UPPER "/00\\"
-#define SPRITE_RANA_LOWER "\\__/"
-
-/* 
-    Sprite del Coccodrillo:
-          __
-        / o \____
-
-             __
-        ____/ o \
-
-*/
-#define SPRITE_COCCODRILLO_UPPER_DX "     __  "
-#define SPRITE_COCCODRILLO_LOWER_DX "____/ o \\"
-#define SPRITE_COCCODRILLO_UPPER_SX "  __     "
-#define SPRITE_COCCODRILLO_LOWER_SX "/ o \\____"
 
 /*
     Sprite della Granata:
@@ -64,20 +38,10 @@ typedef struct {
     entityType type;
 } Entity;
 
-typedef struct {
-    int xLeft, xRight, yUp, yDown, id;
-    bool chiusa; 
-} Tana;
 
-void movRana();
-void funCoccodrillo();
+
 
 void movGranata();
-
-void printRana(Entity rana, WINDOW *finestra, int distance);
-void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);
-
-void printTana(Tana tana, WINDOW *finestra);
 
 void printGranata(Entity granata, WINDOW *finestra);
 

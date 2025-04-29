@@ -3,6 +3,7 @@
 
 #define N_CORSIE 11
 #define N_COCCODRILLI_MAX 20
+#define MAX_COCCODRILLI_CORSIA 3
 #define MOVIMENTO_LATERALE_RANA 1
 #define N_VITE 5
 #define N_TANE 5
@@ -36,9 +37,9 @@
 typedef enum {Sponda = 8, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
 typedef enum {None, Movimento, Sparo} tipoInput;
 
-extern int pipefd[2];
-extern int pipecorsia[2];
-extern int piperana[2];
+extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo padre
+extern int pipecorsia[2];   //Pipe inversa che comunica da processo padre a processi coccodrilli
+extern int piperana[2];     //Pipe inversa che comunica da processo padre a processo rana
 extern int pipex[2];
 
 #endif

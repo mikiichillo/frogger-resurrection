@@ -1,5 +1,8 @@
 #include "librerie.h"
 #include "entities.h"
+#include "rana.h"
+#include "coccodrillo.h"
+#include "tane.h"
 
 void gioco();
 
@@ -73,12 +76,12 @@ void gioco(){
     int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
     int oldCrocX[N_COCCODRILLI_MAX] = {};
     bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false;
-    int vite = N_VITE, points = 0, taneChiuse = 0, t;
+    int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1;
     time_t actual, start;
     
 
     //VARIABILI TEMPORANEE PER LAVORARE A CASO CHE POTREBBERO SERVIRE IN QUALCHE MODO, EVENTUALMENTE LE SPOSTIAMO DOPO
-    int mov, idCoccodrillo = -1, x = 0;
+    int x = 0;
 
 
     //Inizializzazione direzione corsie
@@ -198,10 +201,10 @@ void gioco(){
                 write(pipecorsia[1], &corsia, sizeof(corsia));
             }
 
+
             //Controllo sparo
-            // if(rana.shot){
+            // if(rana.input == Sparo){
             //     mvwprintw(fiume, 3, 1, "shot");
-            //     rana.shot = false;
             //     pidGranate = fork();
             //     if(pidGranate == 0){
             //         movGranata();
@@ -216,8 +219,6 @@ void gioco(){
 
 
             
-                   
-
             mvwprintw(stats, 1, 1, "x:%d, y:%d, id coccodrillo:%d", rana.xLeft, rana.yUp, idCoccodrillo); //Debug
 
             //Gestione collisione tra rana e coccodrilli
@@ -226,7 +227,7 @@ void gioco(){
                     if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
                         collisioneCoccodrilli = true;
                         idCoccodrillo = i;
-                        mov = rana.xLeft - coccodrilli[i].xLeft;
+                        movOnCoccodrillo = rana.xLeft - coccodrilli[i].xLeft;
                     } else{
                         idCoccodrillo = -1;
                     }
@@ -234,7 +235,7 @@ void gioco(){
             }
 
             if(idCoccodrillo != -1){
-                rana.xLeft = coccodrilli[idCoccodrillo].xLeft + mov;
+                rana.xLeft = coccodrilli[idCoccodrillo].xLeft + movOnCoccodrillo;
                 rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
 
                 write(piperana[1], &rana, sizeof(rana));
@@ -320,9 +321,9 @@ void gioco(){
             
 
             //Stampa delle tane
-            for (int i = 0; i < N_TANE; i++){
-                printTana(tane[i], taneWnd);
-            }
+            
+            printTane(N_TANE, tane, taneWnd);
+            
             
             //Stampa delle granate
             // printGranata(granate, fiume);
