@@ -44,3 +44,6 @@
 29/04
 - La rana si muove correttamente sui coccodrilli
 - La condizione di morte della rana sembra funzionare correttamente, impedendo alla rana di morire se si trova su un coccodrillo
+
+30/04
+- aggiunta funzionalità che fa spawnare i coccodrilli in altre posizioni della corsia (non per forza all'inizio), in modo da visualizzarne di più nello schermo. ancora manca un modo per gestire bene quanti coccodrilli spawnano nelle corsie e le corrette distanze

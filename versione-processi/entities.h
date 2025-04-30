@@ -36,7 +36,9 @@ typedef struct {
     entityType type;
 } Entity;
 
-
+typedef struct{
+    int id, x;
+} Start;
 
 
 void movGranata();

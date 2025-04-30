@@ -3,43 +3,38 @@
 void funCoccodrillo(){
     Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
     Corsia corsia;
+    Start info;
     int dir = 1, speed = 1, posIniziale = 0, h;
 
-    h = rand()%N_CORSIE;
+    h = rand()%N_CORSIE +1;
+    croc.corsia = h;
     croc.yUp-=2*h;
     croc.yDown-=2*h;
     
     int i = 0;
-    while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
-        if(corsia.id == croc.id){
-            dir = corsia.dir;
-            speed = corsia.speed;
-            croc.corsia = corsia.nCorsia;
-            if(i == 0){
-                if(dir == -1){
-                    croc.xLeft = COLS;
-                    croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-                }
-                i++;
-            }
-        }
-    }    
-
-    write(pipefd[1], &croc, sizeof(croc));
-    i = 0;
     while (1){
         while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
                 speed = corsia.speed;
                 croc.corsia = corsia.nCorsia;
-                if(i == 0){
-                    if(dir == -1){  //Imposta la posizione iniziale del coccodrillo a seconda della corsia in cui si trova
-                        croc.xLeft = COLS;
-                        croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-                    }
-                    i++;
-                }
+                // croc.yUp-=2*croc.corsia;
+                // croc.yDown-=2*croc.corsia;    
+                // if(i == 0){
+                //     if(dir == -1){  //Imposta la posizione iniziale del coccodrillo a seconda della corsia in cui si trova
+                //         croc.xLeft = COLS;
+                //         croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+                //     }
+                //     i++;
+                // }
+            }
+        }
+
+        //Riceve un informazione che gli indica in che posizione della corsia spawnare
+        while(read(pipex[0], &info, sizeof(info)) > 0){
+            if(info.id == croc.id){
+                croc.xLeft = info.x;
+                croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
             }
         }
         
@@ -48,6 +43,15 @@ void funCoccodrillo(){
             croc.xRight += dir;
         }
         
+        //Controllo se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
+        if(croc.xLeft > COLS){
+            croc.xRight = 0;
+            croc.xLeft = croc.xRight-(LUNGHEZZA_COCCODRILLO-1);
+        } else if(croc.xRight < 0){
+            croc.xLeft = COLS;
+            croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+        }
+
         write(pipefd[1], &croc, sizeof(croc));
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
     }

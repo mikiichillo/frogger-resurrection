@@ -16,7 +16,7 @@ int main(){
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(pipex[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
 
-    
+
     system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
     usleep(20000);
     initscr(); noecho(); curs_set(0); 
@@ -74,6 +74,7 @@ void gioco(){
     Entity temp, rana;
     int dirCorsie[N_CORSIE];
     int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
+    // int velCorsie[] = {3};
     int oldCrocX[N_COCCODRILLI_MAX] = {};
     bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false;
     int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1;
@@ -134,12 +135,22 @@ void gioco(){
         int nCoccodrilliCorsia[N_CORSIE] = {};
 
         for(int i = 0; i < N_COCCODRILLI_MAX; i++){
+            
             pidCoccodrilli[i] = fork();
+            if(pidCoccodrilli[i] == 0){
+                funCoccodrillo();
+                exit(0);
+            } else if(pidCoccodrilli[i] < 0){
+                perror("Errore generazione processo Croc.\n");
+                exit(1);
+            }
+            coccodrilli[i].id = pidCoccodrilli[i];
             {
                 Corsia msg;
                 msg.id = coccodrilli[i].id;  
                 msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
                 msg.speed = 1;  // Velocità standard
+                msg.nCorsia = 0;
                 bool aux = true;
                 for(int j = 0; j < N_CORSIE && aux; j++){
                     if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
@@ -151,14 +162,14 @@ void gioco(){
 
                 write(pipecorsia[1], &msg, sizeof(msg));
             }
-            if(pidCoccodrilli[i] == 0){
-                funCoccodrillo();
-                exit(0);
-            } else if(pidCoccodrilli[i] < 0){
-                perror("Errore generazione processo Croc.\n");
-                exit(1);
-            }
-            coccodrilli[i].id = pidCoccodrilli[i];
+
+            //Invia al coccodrillo la posizione della corsia in cui spawnare
+            Start info;
+            int mov = (COLS/MAX_COCCODRILLI_CORSIA)*(i%MAX_COCCODRILLI_CORSIA);
+            info.id = coccodrilli[i].id;
+            info.x = mov;
+
+            write(pipex[1], &info, sizeof(info));
         }
 
         //Granate
@@ -177,6 +188,8 @@ void gioco(){
             werase(spondaSuperiore);
             werase(fiume);
             werase(stats);
+            box(stats, ACS_VLINE, ACS_HLINE);
+
             
 
             //Aggiornamento variabili
@@ -230,7 +243,7 @@ void gioco(){
 
 
             
-            mvwprintw(stats, 1, 1, "x:%d, y:%d, corsia:%d", rana.xLeft, rana.yUp, nCoccodrilliCorsia[0]); //Debug
+            mvwprintw(stats, 1, 1, "x:%d, y:%d, corsia:%d, startCroc:%d", rana.xLeft, rana.yUp, rana.corsia, LINES-5); //Debug
 
             //Gestione collisione tra rana e coccodrilli
             if(idCoccodrillo == -1){
@@ -269,44 +282,56 @@ void gioco(){
             }
 
 
-            //Eliminazione processi coccodrillo
-            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xLeft < 0-LUNGHEZZA_COCCODRILLO-1){
-                    nCoccodrilliCorsia[coccodrilli[i].corsia]--;
-                    kill(pidCoccodrilli[i], SIGKILL);
-                    waitpid(pidCoccodrilli[i], NULL, 0);
+            // //Eliminazione processi coccodrillo
+            // for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            //     if(coccodrilli[i].xLeft > COLS || coccodrilli[i].xLeft < 0-LUNGHEZZA_COCCODRILLO-1){
+            //         nCoccodrilliCorsia[coccodrilli[i].corsia]--;
+            //         // x = coccodrilli[i].corsia;
+            //         kill(pidCoccodrilli[i], SIGKILL);
+            //         waitpid(pidCoccodrilli[i], NULL, 0);
 
     
-                    pidCoccodrilli[i] = fork();
-                    {
-                        Corsia msg;
-                        msg.id = coccodrilli[i].id;  
-                        msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
-                        msg.speed = 1;  // Velocità standard
+            //         pidCoccodrilli[i] = fork();
+            //         {
+            //             Corsia msg;
+            //             msg.id = coccodrilli[i].id;  
+            //             msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
+            //             msg.speed = 1;  // Velocità standard
         
-                        bool aux = true;
-                        for(int j = 0; j < N_CORSIE && aux; j++){
-                            if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
-                                nCoccodrilliCorsia[j]++;
-                                msg.nCorsia = j;
-                                aux = false;
-                            }
-                        }
+            //             bool aux = true;
+            //             for(int j = 0; j < N_CORSIE && aux; j++){
+            //                 if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
+            //                     nCoccodrilliCorsia[j]++;
+            //                     msg.nCorsia = j;
+            //                     aux = false;
+            //                 }
+            //             }
+            //             // msg.nCorsia = x;
 
-                        write(pipecorsia[1], &msg, sizeof(msg));
-                    }
-                    if(pidCoccodrilli[i] == 0){
-                        funCoccodrillo();
-                        exit(0);
-                    } else if(pidCoccodrilli[i] < 0){
-                        perror("Errore generazione processo Croc.\n");
-                        exit(1);
-                    }
-                    coccodrilli[i].id = pidCoccodrilli[i];
+            //             write(pipecorsia[1], &msg, sizeof(msg));
+            //         }
+            //         if(pidCoccodrilli[i] == 0){
+            //             funCoccodrillo();
+            //             exit(0);
+            //         } else if(pidCoccodrilli[i] < 0){
+            //             perror("Errore generazione processo Croc.\n");
+            //             exit(1);
+            //         }
+            //         coccodrilli[i].id = pidCoccodrilli[i];
                     
-                }
-            }
+            //     }
+            // }
             
+            // Anziché eliminare i coccodrilli, li teletrasporto al punto di partenza
+            // for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            //     if(coccodrilli[i].xLeft > COLS){
+            //         coccodrilli[i].xLeft = 0;
+            //         coccodrilli[i].xRight = coccodrilli[i].xLeft+LUNGHEZZA_COCCODRILLO-1;
+            //     } else if(coccodrilli[i].xLeft < 0-LUNGHEZZA_COCCODRILLO-1){
+            //         coccodrilli[i].xLeft = COLS;
+            //         coccodrilli[i].xRight = coccodrilli[i].xLeft+LUNGHEZZA_COCCODRILLO-1;
+            //     }
+            // }
 
             // Controllo morte rana
             if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE) && idCoccodrillo == -1){

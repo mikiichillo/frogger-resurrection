@@ -2,9 +2,12 @@
 #define MACRO_H
 
 #define N_CORSIE 11
-#define N_COCCODRILLI_MAX (N_CORSIE*3)
+#define N_COCCODRILLI_MAX (N_CORSIE*MAX_COCCODRILLI_CORSIA)
 #define MAX_COCCODRILLI_CORSIA 3
+
+
 #define MOVIMENTO_LATERALE_RANA 1
+
 #define N_VITE 5
 #define N_TANE 5
 #define MAX_DUR_MANCHE 180 //durata massima manche in secondi
@@ -41,5 +44,7 @@ extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo
 extern int pipecorsia[2];   //Pipe inversa che comunica da processo padre a processi coccodrilli
 extern int piperana[2];     //Pipe inversa che comunica da processo padre a processo rana
 extern int pipex[2];
+
+
 
 #endif
