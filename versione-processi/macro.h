@@ -38,7 +38,7 @@
 
 
 typedef enum {Sponda = 8, TaneBkgd, Tane, Fiume, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataColor, ProiettileColor, Stats} Colori;
-typedef enum {None, Movimento, Sparo} tipoInput;
+typedef enum {None, Movimento, Sparo, SparoCroc} tipoInput;
 
 extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo padre
 extern int pipecorsia[2];   //Pipe inversa che comunica da processo padre a processi coccodrilli
