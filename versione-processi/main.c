@@ -145,7 +145,8 @@ void gioco(){
                 exit(1);
             }
             coccodrilli[i].id = pidCoccodrilli[i];
-            {
+            
+            {   //Invio al coccodrillo informazioni sulla corsia in cui si trova
                 Corsia msg;
                 msg.id = coccodrilli[i].id;  
                 msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
@@ -217,12 +218,32 @@ void gioco(){
 
             //Passaggio ai coccodrilli delle informazioni sulla corsia in cui si trovano
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                Corsia corsia;
-                corsia.id = coccodrilli[i].id;
-                corsia.nCorsia = (coccodrilli[i].yDown - H_STATS_WD - 1) / 2;
-                corsia.speed = velCorsie[corsia.nCorsia];
-                corsia.dir = dirCorsie[corsia.nCorsia];
-                write(pipecorsia[1], &corsia, sizeof(corsia));
+                // Corsia corsia;
+                // corsia.id = coccodrilli[i].id;
+                // corsia.nCorsia = (coccodrilli[i].yDown - H_STATS_WD - 1) / 2;
+                // corsia.dir = dirCorsie[corsia.nCorsia];
+                // corsia.speed = velCorsie[corsia.nCorsia];
+                // write(pipecorsia[1], &corsia, sizeof(corsia));
+
+
+
+                {
+                    Corsia msg;
+                    msg.id = coccodrilli[i].id;  
+                    msg.nCorsia = (coccodrilli[i].yDown - H_STATS_WD - 1) / 2;
+                    msg.dir = dirCorsie[msg.nCorsia];  // Direzione casuale
+                    msg.speed = velCorsie[msg.nCorsia];  // Velocità standard
+                    bool aux = true;
+                    for(int j = 0; j < N_CORSIE && aux; j++){
+                        if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
+                            nCoccodrilliCorsia[j]++;
+                            msg.nCorsia = j;
+                            aux = false;
+                        }
+                    }
+    
+                    write(pipecorsia[1], &msg, sizeof(msg));
+                }
             }
 
 

@@ -1,33 +1,28 @@
 #include "coccodrillo.h"
 
 void funCoccodrillo(){
-    Entity croc = {0-LUNGHEZZA_COCCODRILLO-1, croc.xLeft+LUNGHEZZA_COCCODRILLO-1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
+    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
+    croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
+    croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
+
     Corsia corsia;
     Start info;
-    int dir = 1, speed = 1, posIniziale = 0, h;
-
-    h = rand()%N_CORSIE +1;
-    croc.corsia = h;
-    croc.yUp-=2*h;
-    croc.yDown-=2*h;
     
-    int i = 0;
+    int dir = 1, speed = 1, posIniziale = 0;
+    bool check = true;
+    
     while (1){
         while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
                 speed = corsia.speed;
                 croc.corsia = corsia.nCorsia;
-                // croc.yUp-=2*croc.corsia;
-                // croc.yDown-=2*croc.corsia;    
-                // if(i == 0){
-                //     if(dir == -1){  //Imposta la posizione iniziale del coccodrillo a seconda della corsia in cui si trova
-                //         croc.xLeft = COLS;
-                //         croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-                //     }
-                //     i++;
-                // }
             }
+        }
+        if(check){  //Imposta il coccodrillo nella corsia giusta
+            croc.yUp -= 2 * croc.corsia;
+            croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
+            check = false;
         }
 
         //Riceve un informazione che gli indica in che posizione della corsia spawnare
@@ -38,6 +33,7 @@ void funCoccodrillo(){
             }
         }
         
+        //Sposto il coccodrillo
         if(dir == 1 || dir == -1){
             croc.xLeft += dir;
             croc.xRight += dir;
@@ -74,4 +70,5 @@ void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsi
             wattroff(finestra, COLOR_PAIR(CoccodrilloColor));
         }
     }
+    mvwprintw(finestra, croc.yUp - (4), croc.xLeft, ">%d, %d, %d<", croc.yUp, croc.yDown, croc.corsia);
 }
