@@ -6,6 +6,7 @@ void movRana(){
     int x, y;
 
     cbreak();
+    noecho();
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
@@ -32,7 +33,7 @@ void movRana(){
             case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA; rana.input = Movimento;} break;
             case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA <= COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
-            case 's': rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
+            case ' ': rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
         }
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         

@@ -1,5 +1,5 @@
-a.out: clean main.o entities.o macro.o rana.o coccodrillo.o tane.o
-	gcc main.o entities.o rana.o coccodrillo.o tane.o macro.o -lncurses -lpthread
+a.out: clean main.o entities.o macro.o rana.o coccodrillo.o tane.o granata.o
+	gcc main.o entities.o rana.o coccodrillo.o tane.o granata.o macro.o -lncurses -lpthread
 main.o: macro.h main.c
 	gcc -c main.c 
 entities.o: entities.h entities.c
@@ -10,6 +10,8 @@ coccodrillo.o: entities.h coccodrillo.h coccodrillo.c
 	gcc -c coccodrillo.c
 tane.o: entities.h tane.h tane.c
 	gcc -c tane.c
+granata.o: entities.h granata.h granata.c
+	gcc -c granata.c
 macro.o: macro.h macro.c
 	gcc -c macro.c
 clean:

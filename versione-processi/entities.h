@@ -9,12 +9,7 @@
 #define LUNGHEZZA_RANA 4
 
 
-/*
-    Sprite della Granata:
-    
-        @
-*/
-#define SPRITE_GRANATA '@'
+
 
 
 /*
@@ -39,10 +34,5 @@ typedef struct {
 typedef struct{
     int id, x;
 } Start;
-
-
-void movGranata();
-
-void printGranata(Entity granata, WINDOW *finestra);
 
 #endif
