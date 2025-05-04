@@ -12,6 +12,7 @@ void funCoccodrillo(){
     bool check = true;
     
     while (1){
+        croc.input = None;
         while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
@@ -46,6 +47,10 @@ void funCoccodrillo(){
         } else if(croc.xRight < 0){
             croc.xLeft = COLS;
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+        }
+
+        if(rand()%PROB_SPARO_PROIETTILE == 0){
+            croc.input = Sparo;
         }
 
         write(pipefd[1], &croc, sizeof(croc));

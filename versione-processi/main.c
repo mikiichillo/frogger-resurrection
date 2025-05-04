@@ -4,6 +4,7 @@
 #include "coccodrillo.h"
 #include "tane.h"
 #include "granata.h"
+#include "proiettile.h"
 
 void gioco();
 
@@ -181,6 +182,12 @@ void gioco(){
         Entity granate[N_GRANATE];
         bool granataKilled[N_GRANATE];
 
+        // Proiettili
+        pid_t *pidProiettili;
+        Entity *proiettili;
+        bool *proiettiliKilled;
+        int nProiettili = 0;
+
 
         
         time(&start);   //Tempo inizio manche
@@ -247,9 +254,30 @@ void gioco(){
                 } else if(temp.type == Coccodrillo){
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                         if(temp.id == coccodrilli[i].id || coccodrilli[i].id == 0){
-                                oldCrocX[i] = coccodrilli[i].xLeft;
-                                coccodrilli[i] = temp;
-                            }
+                            oldCrocX[i] = coccodrilli[i].xLeft;
+                            coccodrilli[i] = temp;
+                        }
+                        if(coccodrilli[i].input == Sparo){
+                            // nProiettili++;
+                            // realloc(pidProiettili, nProiettili*sizeof(Entity));
+                            // pidProiettili[nProiettili - 1] = fork();
+                            // if(pidProiettili[nProiettili - 1] == 0){
+                            //     movProiettile();
+                            //     exit(0);
+                            // } else if (pidProiettili[nProiettili - 1] < 0){
+                            //     perror("Errore generazione processo proiettile");
+                            //     exit(1);
+                            // }
+                            // realloc(proiettili, nProiettili*sizeof(Entity));
+                            // proiettili[nProiettili - 1].id = pidProiettili[nProiettili - 1];
+
+                            // int aux = coccodrilli[i].corsia;
+                            // coccodrilli[i].corsia = dirCorsie[coccodrilli[i].corsia];
+                            // write(pipex[1], &(coccodrilli[i]), sizeof(coccodrilli[i]));
+                            // coccodrilli[i].corsia = aux;
+                            // realloc(proiettiliKilled, nProiettili*sizeof(bool));
+                            // proiettiliKilled[nProiettili - 1] = false;
+                        }
                     }
                 } else if(temp.type == Granata){
                     for (int i = 0; i < N_GRANATE; i++){
@@ -388,6 +416,11 @@ void gioco(){
             for (int i = 0; i < N_GRANATE; i++){
                 printGranata(granate[i], fiume);
             }            
+
+            for (int i = 0; i < nProiettili; i++){
+                printProiettile(proiettili[i], fiume);
+            }
+            
 
             //Stampa delle tane
             printTane(N_TANE, tane, taneWnd);

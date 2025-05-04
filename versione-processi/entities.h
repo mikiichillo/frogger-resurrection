@@ -9,17 +9,6 @@
 #define LUNGHEZZA_RANA 4
 
 
-
-
-
-/*
-    Sprite del proiettile: 
-
-        *
-*/
-#define SPRITE_PROIETTILE '*'
-
-
 typedef enum {Rana, Coccodrillo, Granata, Proiettile} entityType;
 typedef struct{
     int id, speed, dir, nCorsia;
