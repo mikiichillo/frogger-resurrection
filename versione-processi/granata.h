@@ -9,7 +9,7 @@
     
         @
 */
-#define SPRITE_GRANATA '@'
+#define SPRITE_GRANATA "@"
 
 
 void movGranata();

@@ -8,6 +8,8 @@
 
 #define MOVIMENTO_LATERALE_RANA 1
 
+#define N_GRANATE 2
+
 #define N_VITE 5
 #define N_TANE 5
 #define MAX_DUR_MANCHE 180 //durata massima manche in secondi

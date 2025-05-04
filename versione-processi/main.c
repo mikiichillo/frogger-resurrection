@@ -79,8 +79,8 @@ void gioco(){
     int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
     // int velCorsie[] = {3};
     int oldCrocX[N_COCCODRILLI_MAX] = {};
-    bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false;
-    int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1;
+    bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
+    int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
     time_t actual, start;
     
 
@@ -177,8 +177,8 @@ void gioco(){
         }
 
         //Granate
-        pid_t pidGranate;
-        Entity granate;
+        pid_t pidGranate[N_GRANATE];
+        Entity granate[N_GRANATE];
 
 
         
@@ -210,17 +210,33 @@ void gioco(){
                             break;
                         }
                         case Sparo: {
-                            pidGranate = fork();
-                            if(pidGranate == 0){
-                                movGranata();
-                                exit(0);
-                            } else if(pidGranate < 0){
-                                perror("Errore generazione processo Granata.\n");
-                                exit(1);
-                            }
-                            granate.id = pidGranate;
+                            if(!granataSparata){
+                                int aux = rana.corsia;
+                                rana.corsia = 1;    
+                                //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire alle due granate di doversi 
+                                //spostare in due direzioni diverse
+                                for (int i = 0; i < N_GRANATE; i++)
+                                {
+                                    pidGranate[i] = fork();
+                                    if(pidGranate[i] == 0){
+                                        movGranata();
+                                        exit(0);
+                                    } else if(pidGranate[i] < 0){
+                                        perror("Errore generazione processo Granata.\n");
+                                        exit(1);
+                                    }
+                                    granate[i].id = pidGranate[i];
 
-                            write(pipex[1], &(rana), sizeof(rana));
+                                    write(pipex[1], &(rana), sizeof(rana));
+                                    if(rana.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
+                                        rana.corsia = -1;
+                                    }
+                                    nGranate++;
+                                }
+                                rana.corsia = aux;
+                                granataSparata = true;
+
+                            }
                             break;
                         }
                         default:
@@ -234,7 +250,12 @@ void gioco(){
                             }
                     }
                 } else if(temp.type == Granata){
-                    granate = temp;
+                    for (int i = 0; i < N_GRANATE; i++){
+                        if(temp.id == granate[i].id || granate[i].id == 0){
+                            granate[i] = temp;
+                        }
+                    }
+                    
                 }
             }
 
@@ -265,7 +286,7 @@ void gioco(){
 
 
             
-            mvwprintw(stats, 1, 1, "x:%d, y:%d, corsia:%d, nSpari:%d, mov:%d", rana.xLeft, rana.yUp, rana.corsia, spari, rana.input); //Debug
+            mvwprintw(stats, 1, 1, "x1:%d, x2:%d, n:%d, sparo:%d", granate[0].xLeft, granate[1].xLeft, nGranate, granataSparata); //Debug
             // for (int i = 0; i < N_COCCODRILLI_MAX; i++) {
             //     mvwprintw(stats, i+2, 1, "Croc %d - x:%d y:%d corsia:%d id:%d",
             //               i, coccodrilli[i].xLeft, coccodrilli[i].yUp, coccodrilli[i].corsia, coccodrilli[i].id);
@@ -312,7 +333,7 @@ void gioco(){
 
             // Controllo morte rana
             if(dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE) && idCoccodrillo == -1){
-                // roundOver = true; //La rana effettivamente muore ma muore anche se salta sui coccodrilli
+                // roundOver = true;
                 
                 if(t == 0){     //Tempo scaduto
                     dead = true;
@@ -320,6 +341,23 @@ void gioco(){
                 }
             }
 
+
+            // Controllo morte granata
+            if(granataSparata){
+                for (int i = 0; i < N_GRANATE; i++){
+                    if((granate[i].xLeft < 0 || granate[i].xRight > COLS)){
+                        kill(pidGranate[i], SIGKILL);
+                        waitpid(pidGranate[i], NULL, 0);
+                        nGranate--;
+                    }
+                    if(nGranate == 0){
+                        granataSparata = false;
+                    }
+                }
+            }
+
+
+            
 
             
             //Stampa dei coccodrilli nella direzione corretta
@@ -342,15 +380,17 @@ void gioco(){
             } else {
                 printRana(rana, taneWnd, 0);
             }
-            
+
+            //Stampa delle granate
+            for (int i = 0; i < N_GRANATE; i++){
+                printGranata(granate[i], fiume);
+            }            
 
             //Stampa delle tane
-            
             printTane(N_TANE, tane, taneWnd);
             
             
-            //Stampa delle granate
-            printGranata(granate, fiume);
+            
     
 
             //Stampa statistiche
