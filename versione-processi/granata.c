@@ -24,7 +24,7 @@ void movGranata(){
         granata.xLeft += dir;
         granata.xRight += dir;
         write(pipefd[1], &granata, sizeof(granata));
-        usleep(150000);
+        usleep(75000);
     }
 }
 

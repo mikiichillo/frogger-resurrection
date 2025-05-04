@@ -179,6 +179,7 @@ void gioco(){
         //Granate
         pid_t pidGranate[N_GRANATE];
         Entity granate[N_GRANATE];
+        bool granataKilled[N_GRANATE];
 
 
         
@@ -232,6 +233,7 @@ void gioco(){
                                         rana.corsia = -1;
                                     }
                                     nGranate++;
+                                    granataKilled[i] = false;
                                 }
                                 rana.corsia = aux;
                                 granataSparata = true;
@@ -286,7 +288,7 @@ void gioco(){
 
 
             
-            mvwprintw(stats, 1, 1, "x1:%d, x2:%d, n:%d, sparo:%d", granate[0].xLeft, granate[1].xLeft, nGranate, granataSparata); //Debug
+            mvwprintw(stats, 1, 1, "x1:%d, x2:%d, n:%d, sparo:%d, %d, %d", granate[0].xLeft, granate[1].xLeft, nGranate, granataSparata, granataKilled[0], granataKilled[1]); //Debug
             // for (int i = 0; i < N_COCCODRILLI_MAX; i++) {
             //     mvwprintw(stats, i+2, 1, "Croc %d - x:%d y:%d corsia:%d id:%d",
             //               i, coccodrilli[i].xLeft, coccodrilli[i].yUp, coccodrilli[i].corsia, coccodrilli[i].id);
@@ -345,10 +347,11 @@ void gioco(){
             // Controllo morte granata
             if(granataSparata){
                 for (int i = 0; i < N_GRANATE; i++){
-                    if((granate[i].xLeft < 0 || granate[i].xRight > COLS)){
+                    if((granate[i].xLeft < 0 || granate[i].xRight > COLS) && !granataKilled[i]){
                         kill(pidGranate[i], SIGKILL);
                         waitpid(pidGranate[i], NULL, 0);
                         nGranate--;
+                        granataKilled[i] = true;
                     }
                     if(nGranate == 0){
                         granataSparata = false;
