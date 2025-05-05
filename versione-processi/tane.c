@@ -6,6 +6,7 @@ void printTane(int numTane, Tana *tane, WINDOW *finestra){
     {
         if(tane[i].chiusa){
             //Aggiungere colore per indicare la tana chiusa (presumibilmente grigio)
+            wattron(finestra, COLOR_PAIR(TaneClosed));
         } else {
             wattron(finestra, COLOR_PAIR(Tane));    //Colore da cambiare, pensavo a un marrone
         }
@@ -14,6 +15,7 @@ void printTane(int numTane, Tana *tane, WINDOW *finestra){
             mvwprintw(finestra, tane[i].yUp + 1, tane[i].xLeft + j, " ");
         }
         wattroff(finestra, COLOR_PAIR(Tane));
+        wattroff(finestra, COLOR_PAIR(TaneClosed));
     }
     
 }

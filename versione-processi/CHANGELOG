@@ -48,6 +48,9 @@
 30/04
 - aggiunta funzionalità che fa spawnare i coccodrilli in altre posizioni della corsia (non per forza all'inizio), in modo da visualizzarne di più nello schermo. ancora manca un modo per gestire bene quanti coccodrilli spawnano nelle corsie e le corrette distanze
 
-2/05
+02/05
 - primi passi sulla gestione delle granate, il padre rileva che la rana ha intenzione di sparare ma ancora devo gestire bene come spawnano le granate
 - ho abbandonato momentaneamente la gestione dei coccodrilli perché mi stavo esaurendo e preferivo passare ad altro
+
+05/05
+- aggiunto colore per le tane chiuse, fa schifo e andrebbe cambiato però funziona

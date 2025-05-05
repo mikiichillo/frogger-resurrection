@@ -56,13 +56,22 @@ void gioco(){
     init_pair(Stats, COLOR_WHITE, COLOR_BLACK);
 
     init_color(CoccodrilloLine, 4, 196, 90);
-    init_pair(CoccodrilloColor, CoccodrilloLine, COLOR_CYAN);
+    init_pair(CoccodrilloColor, COLOR_CYAN, CoccodrilloLine);
 
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
 
     init_color(TaneBkgd, 513, 411, 325);
     init_pair(Tane, TaneBkgd, TaneBkgd);
+
+    init_color(TaneClosedBkgd, 843, 843, 843);      //Colore che fa schifo, da cambiare
+    init_pair(TaneClosed, TaneClosedBkgd, TaneClosedBkgd);
+
+    init_color(GranataBkgd, 674, 0, 1000);
+    init_pair(GranataColor, COLOR_WHITE, GranataBkgd);
+
+    init_color(ProiettileBkgd, 700, 0, 0);
+    init_pair(ProiettileColor, COLOR_BLACK, ProiettileBkgd);
 
 
     ///Colorazione finestre

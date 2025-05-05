@@ -30,7 +30,7 @@ void movGranata(){
 
 
 void printGranata(Entity granata, WINDOW *finestra){
-    wattron(finestra, COLOR_PAIR(RanaColor));
+    wattron(finestra, COLOR_PAIR(GranataColor));
     mvwprintw(finestra, granata.yUp, granata.xLeft, SPRITE_GRANATA);
-    wattroff(finestra, COLOR_PAIR(RanaColor));
+    wattroff(finestra, COLOR_PAIR(GranataColor));
 }
