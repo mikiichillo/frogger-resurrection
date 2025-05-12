@@ -1,6 +1,9 @@
 #include "coccodrillo.h"
 
 void funCoccodrillo(){
+    usleep(10000);
+
+
     Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
@@ -10,6 +13,8 @@ void funCoccodrillo(){
     
     int dir = 1, speed = 1, posIniziale = 0;
     bool check = true;
+
+    srand(croc.id);
     
     while (1){
         croc.input = None;
@@ -27,7 +32,7 @@ void funCoccodrillo(){
         }
 
         //Riceve un informazione che gli indica in che posizione della corsia spawnare
-        while(read(pipex[0], &info, sizeof(info)) > 0){
+        while(read(pipestart[0], &info, sizeof(info)) > 0){
             if(info.id == croc.id){
                 croc.xLeft = info.x;
                 croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;

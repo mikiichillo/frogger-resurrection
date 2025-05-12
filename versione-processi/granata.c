@@ -5,7 +5,7 @@ void movGranata(){
     int dir = 1;
     Entity spawn;
 
-    if(read(pipex[0], &spawn, sizeof(spawn)) > 0){
+    if(read(pipegranata[0], &spawn, sizeof(spawn)) > 0){
         granata.xLeft = spawn.xLeft;
         granata.xRight = spawn.xRight;
         granata.yDown = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);

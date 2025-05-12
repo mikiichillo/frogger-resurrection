@@ -1,14 +1,17 @@
 #ifndef MACRO_H
 #define MACRO_H
 
-#define N_CORSIE 11
-#define N_COCCODRILLI_MAX (N_CORSIE*MAX_COCCODRILLI_CORSIA)
+#define N_CORSIE 11 
+#define N_COCCODRILLI_MAX 4
+// (N_CORSIE*MAX_COCCODRILLI_CORSIA)
 #define MAX_COCCODRILLI_CORSIA 3
 
 
 #define MOVIMENTO_LATERALE_RANA 1
 
 #define N_GRANATE 2
+
+#define MAX_PROIETTILI 10
 
 #define N_VITE 5
 #define N_TANE 5
@@ -45,8 +48,9 @@ typedef enum {None, Movimento, Sparo, SparoCroc, Pausa} tipoInput;
 extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo padre
 extern int pipecorsia[2];   //Pipe inversa che comunica da processo padre a processi coccodrilli
 extern int piperana[2];     //Pipe inversa che comunica da processo padre a processo rana
-extern int pipex[2];
-
+extern int pipestart[2];
+extern int pipegranata[2];
+extern int pipeproiettile[2];
 
 
 #endif

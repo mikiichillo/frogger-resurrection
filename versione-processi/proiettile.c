@@ -5,7 +5,7 @@ void movProiettile(){
     int dir = 1;
     Entity spawn;
 
-    if(read(pipex[0], &spawn, sizeof(spawn)) > 0){
+    if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
         proiettile.xLeft = spawn.xLeft;
         proiettile.xRight = spawn.xRight;
         proiettile.yDown = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
@@ -28,7 +28,7 @@ void movProiettile(){
 };
 
 void printProiettile(Entity proiettile, WINDOW *finestra){
-    wattron(finestra, COLOR_PAIR(RanaColor));
+    wattron(finestra, COLOR_PAIR(ProiettileColor));
     mvwprintw(finestra, proiettile.yUp, proiettile.xLeft, SPRITE_PROIETTILE);
-    wattroff(finestra, COLOR_PAIR(RanaColor));
+    wattroff(finestra, COLOR_PAIR(ProiettileColor));
 }
