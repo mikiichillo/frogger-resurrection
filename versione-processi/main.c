@@ -12,11 +12,15 @@ int main(){
     pipe(pipefd); //Inizializzo la pipe
     pipe(pipecorsia);
     pipe(piperana);
-    pipe(pipex);
+    pipe(pipestart);
+    pipe(pipegranata);
+    pipe(pipeproiettile);
     fcntl(pipefd[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(pipecorsia[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
-    fcntl(pipex[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    fcntl(pipestart[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    fcntl(pipegranata[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    fcntl(pipeproiettile[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
 
 
     system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
@@ -183,7 +187,7 @@ void gioco(){
             info.id = coccodrilli[i].id;
             info.x = mov;
 
-            write(pipex[1], &info, sizeof(info));
+            write(pipestart[1], &info, sizeof(info));
         }
 
         //Granate
@@ -244,7 +248,7 @@ void gioco(){
                                     }
                                     granate[i].id = pidGranate[i];
 
-                                    write(pipex[1], &(rana), sizeof(rana));
+                                    write(pipegranata[1], &(rana), sizeof(rana));
                                     if(rana.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
                                         rana.corsia = -1;
                                     }
@@ -282,7 +286,7 @@ void gioco(){
 
                             // int aux = coccodrilli[i].corsia;
                             // coccodrilli[i].corsia = dirCorsie[coccodrilli[i].corsia];
-                            // write(pipex[1], &(coccodrilli[i]), sizeof(coccodrilli[i]));
+                            // write(pipeproiettile[1], &(coccodrilli[i]), sizeof(coccodrilli[i]));
                             // coccodrilli[i].corsia = aux;
                             // realloc(proiettiliKilled, nProiettili*sizeof(bool));
                             // proiettiliKilled[nProiettili - 1] = false;
