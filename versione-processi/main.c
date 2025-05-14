@@ -65,10 +65,10 @@ void gioco(){
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
 
-    init_color(TaneBkgd, 513, 411, 325);
+    init_color(TaneBkgd, 600, 400, 200);
     init_pair(Tane, TaneBkgd, TaneBkgd);
 
-    init_color(TaneClosedBkgd, 843, 843, 843);      //Colore che fa schifo, da cambiare
+    init_color(TaneClosedBkgd, 333, 333, 333);      //Colore che fa schifo, da cambiare
     init_pair(TaneClosed, TaneClosedBkgd, TaneClosedBkgd);
 
     init_color(GranataBkgd, 674, 0, 1000);
