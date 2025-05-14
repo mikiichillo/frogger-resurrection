@@ -68,7 +68,7 @@ void gioco(){
     init_color(TaneBkgd, 600, 400, 200);
     init_pair(Tane, TaneBkgd, TaneBkgd);
 
-    init_color(TaneClosedBkgd, 333, 333, 333);      //Colore che fa schifo, da cambiare
+    init_color(TaneClosedBkgd, 333, 333, 333);
     init_pair(TaneClosed, TaneClosedBkgd, TaneClosedBkgd);
 
     init_color(GranataBkgd, 674, 0, 1000);
@@ -354,6 +354,13 @@ void gioco(){
             if(idCoccodrillo != -1){
                 rana.xLeft = coccodrilli[idCoccodrillo].xLeft + movOnCoccodrillo;
                 rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+
+                if(rana.xLeft < 0 || rana.xRight > COLS){
+                    dead = true;
+                    roundOver = true;
+                    idCoccodrillo = -1;
+                }
+
 
                 write(piperana[1], &rana, sizeof(rana));
             }
