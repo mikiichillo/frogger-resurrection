@@ -151,46 +151,47 @@ void gioco(){
         Entity coccodrilli[N_COCCODRILLI_MAX] = {};
         int nCoccodrilliCorsia[N_CORSIE] = {};
 
-        for(int i = 0; i < N_COCCODRILLI_MAX; i++){
-            
-            pidCoccodrilli[i] = fork();
-            if(pidCoccodrilli[i] == 0){
-                funCoccodrillo();
-                exit(0);
-            } else if(pidCoccodrilli[i] < 0){
-                perror("Errore generazione processo Croc.\n");
-                p++;
-                exit(1);
-            }
-            coccodrilli[i].id = pidCoccodrilli[i];
-            
-            //Invio al coccodrillo informazioni sulla corsia in cui si trova
-            Corsia msg;
-            msg.id = coccodrilli[i].id;  
-            msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
-            msg.speed = 1;  // Velocità standard
-            bool aux = true;
-            for(int j = 0; j < N_CORSIE && aux; j++){
-                if(nCoccodrilliCorsia[j] != MAX_COCCODRILLI_CORSIA){
-                    nCoccodrilliCorsia[j]++;
-                    msg.nCorsia = j;
-                    aux = false;
-                }
-            }
+        for (int i = 0; i < N_COCCODRILLI_MAX; i++) {
+    pidCoccodrilli[i] = fork();
+    if (pidCoccodrilli[i] == 0) {
+        funCoccodrillo();
+        exit(0);
+    } else if (pidCoccodrilli[i] < 0) {
+        perror("Errore generazione processo Croc.\n");
+        exit(1);
+    }
 
-            
+    coccodrilli[i].id = pidCoccodrilli[i];
 
-            write(pipecorsia[1], &msg, sizeof(msg));
-            
+    // Assegna il coccodrillo a una corsia
+    Corsia msg;
+    msg.id = coccodrilli[i].id;
+    msg.dir = (rand() % 2) ? 1 : -1; // Direzione casuale
+    msg.speed = 1; // Velocità standard
 
-            //Invia al coccodrillo la posizione della corsia in cui spawnare
-            Start info;
-            int mov = (COLS/MAX_COCCODRILLI_CORSIA)*(i%MAX_COCCODRILLI_CORSIA);
-            info.id = coccodrilli[i].id;
-            info.x = mov;
+    // Distribuisce inizialmente almeno un coccodrillo per corsia
+    int corsiaAssegnata = i % N_CORSIE;
 
-            write(pipestart[1], &info, sizeof(info));
+    // Se tutte le corsie hanno almeno un coccodrillo, distribuisce in modo bilanciato
+    for (int j = 0; j < N_CORSIE; j++) {
+        if (nCoccodrilliCorsia[corsiaAssegnata] < MAX_COCCODRILLI_CORSIA) {
+            nCoccodrilliCorsia[corsiaAssegnata]++;
+            msg.nCorsia = corsiaAssegnata;
+            break;
         }
+        corsiaAssegnata = (corsiaAssegnata + 1) % N_CORSIE; // Cambia corsia se piena
+    }
+
+    write(pipecorsia[1], &msg, sizeof(msg));
+
+    // Posizione iniziale del coccodrillo
+    Start info;
+    int mov = (COLS / MAX_COCCODRILLI_CORSIA) * (i % MAX_COCCODRILLI_CORSIA);
+    info.id = coccodrilli[i].id;
+    info.x = mov;
+
+    write(pipestart[1], &info, sizeof(info));
+}
 
         //Granate
         pid_t pidGranate[N_GRANATE];
