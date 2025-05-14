@@ -1,7 +1,7 @@
 #include "granata.h"
 
 void movGranata(){
-    Entity granata = {0, 0, 0, 0, 0, getpid(), None, Granata};
+    Entity granata = {-1, -1, -1, -1, 0, getpid(), None, Granata};
     int dir = 1;
     Entity spawn;
 

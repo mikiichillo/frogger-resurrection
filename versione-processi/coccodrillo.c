@@ -1,10 +1,10 @@
 #include "coccodrillo.h"
 
 void funCoccodrillo(){
-    usleep(10000);
+    //usleep(10000);
 
 
-    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES-5, croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
+    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
 
@@ -25,8 +25,9 @@ void funCoccodrillo(){
                 croc.corsia = corsia.nCorsia;
             }
         }
-        if(check){  //Imposta il coccodrillo nella corsia giusta
-            croc.yUp -= 2 * croc.corsia;
+
+        if(check){  //Imposta il coccodrillo nella corsia giusta solo una volta
+            croc.yUp -= 2 * (croc.corsia+1);
             croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
             check = false;
         }
@@ -54,9 +55,9 @@ void funCoccodrillo(){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
         }
 
-        if(rand()%PROB_SPARO_PROIETTILE == 0){
-            croc.input = Sparo;
-        }
+        // if(rand()%PROB_SPARO_PROIETTILE == 0){
+        //     croc.input = Sparo;
+        // }
 
         write(pipefd[1], &croc, sizeof(croc));
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia

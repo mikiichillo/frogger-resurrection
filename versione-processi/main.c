@@ -171,12 +171,14 @@ void gioco(){
             msg.speed = 1;  // Velocità standard
             bool aux = true;
             for(int j = 0; j < N_CORSIE && aux; j++){
-                if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
+                if(nCoccodrilliCorsia[j] != MAX_COCCODRILLI_CORSIA){
                     nCoccodrilliCorsia[j]++;
                     msg.nCorsia = j;
                     aux = false;
                 }
             }
+
+            
 
             write(pipecorsia[1], &msg, sizeof(msg));
             
@@ -193,7 +195,7 @@ void gioco(){
         //Granate
         pid_t pidGranate[N_GRANATE];
         Entity granate[N_GRANATE];
-        bool granataKilled[N_GRANATE];
+        bool granataKilled[N_GRANATE] = {true};
 
         // Proiettili
         pid_t *pidProiettili;
@@ -298,7 +300,6 @@ void gioco(){
                             granate[i] = temp;
                         }
                     }
-                    
                 }
             }
 
@@ -312,7 +313,7 @@ void gioco(){
                 corsia.speed = velCorsie[corsia.nCorsia]; // Velocità standard
                 bool aux = true;
                 for(int j = 0; j < N_CORSIE && aux; j++){
-                    if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
+                    if(nCoccodrilliCorsia[j] != MAX_COCCODRILLI_CORSIA){
                         nCoccodrilliCorsia[j]++;
                         corsia.nCorsia = j;
                         aux = false;
@@ -329,11 +330,13 @@ void gioco(){
 
 
             
-            mvwprintw(stats, 1, 1, "x1:%d, x2:%d, n:%d, sparo:%d, %d, %d", granate[0].xLeft, granate[1].xLeft, nGranate, granataSparata, granataKilled[0], granataKilled[1]); //Debug
-            // for (int i = 0; i < N_COCCODRILLI_MAX; i++) {
-            //     mvwprintw(stats, i+2, 1, "Croc %d - x:%d y:%d corsia:%d id:%d",
-            //               i, coccodrilli[i].xLeft, coccodrilli[i].yUp, coccodrilli[i].corsia, coccodrilli[i].id);
-            // }
+            // mvwprintw(stats, 1, 1, "x1:%d, x2:%d, n:%d, sparo:%d, %d, %d", granate[0].xLeft, granate[1].xLeft, nGranate, granataSparata, granataKilled[0], granataKilled[1]); //Debug
+            mvwprintw(stats, 1, 1, "x:%d, y:%d, bla:%d", rana.xLeft, rana.yUp, LINES-5); //Debug
+
+            for (int i = 0; i < N_COCCODRILLI_MAX; i++) {
+                mvwprintw(fiume, i+2, 1, "Croc %d - x:%d y:%d corsia:%d id:%d",
+                          i, coccodrilli[i].xLeft, coccodrilli[i].yUp, coccodrilli[i].corsia, coccodrilli[i].id);
+            }
 
             //Gestione collisione tra rana e coccodrilli
             if(idCoccodrillo == -1){
@@ -427,7 +430,8 @@ void gioco(){
 
             //Stampa delle granate
             for (int i = 0; i < N_GRANATE; i++){
-                printGranata(granate[i], fiume);
+                if(!granataKilled[i])
+                    printGranata(granate[i], fiume);
             }            
 
             for (int i = 0; i < nProiettili; i++){
