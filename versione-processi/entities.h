@@ -21,7 +21,7 @@ typedef struct {
 } Entity;
 
 typedef struct{
-    int id, x;
+    int id, x, y;
 } Start;
 
 #endif

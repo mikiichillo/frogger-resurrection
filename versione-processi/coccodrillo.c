@@ -14,10 +14,17 @@ void funCoccodrillo(){
     int dir = 1, speed = 1, posIniziale = 0;
     bool check = true;
 
+    FILE *filex;
+
     srand(croc.id);
     
     while (1){
         croc.input = None;
+
+        // filex = fopen("file.txt", "a");
+        // fprintf(filex, "Crocodile %d, x:%d, y:%d\n", croc.id, croc.xLeft, croc.yUp);
+        // fclose(filex);
+
         while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
@@ -25,18 +32,20 @@ void funCoccodrillo(){
                 croc.corsia = corsia.nCorsia;
             }
         }
-
-        if(check){  //Imposta il coccodrillo nella corsia giusta solo una volta
-            croc.yUp -= 2 * (croc.corsia+1);
-            croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-            check = false;
-        }
+        
+        // if(check){  //Imposta il coccodrillo nella corsia giusta solo una volta
+        //     croc.yUp -= 2 * (croc.corsia+1);
+        //     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
+        //     check = false;
+        // }
 
         //Riceve un informazione che gli indica in che posizione della corsia spawnare
         while(read(pipestart[0], &info, sizeof(info)) > 0){
             if(info.id == croc.id){
                 croc.xLeft = info.x;
                 croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+                croc.yUp = info.y;
+                croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
             }
         }
         
@@ -59,7 +68,10 @@ void funCoccodrillo(){
         //     croc.input = Sparo;
         // }
 
-        write(pipefd[1], &croc, sizeof(croc));
+        if(write(pipefd[1], &croc, sizeof(croc)) == -1){
+            perror("Errore scrittura pipe coccodrillo.\n");
+            exit(1);
+        }
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
     }
     
@@ -81,5 +93,5 @@ void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsi
             wattroff(finestra, COLOR_PAIR(CoccodrilloColor));
         }
     }
-    mvwprintw(finestra, croc.yUp - (4), croc.xLeft, ">%d, %d, %d<", croc.yUp, croc.yDown, croc.corsia);
+    // mvwprintw(finestra, croc.yUp - (4), croc.xLeft, ">%d, %d, %d<", croc.yUp, croc.yDown, croc.corsia);
 }
