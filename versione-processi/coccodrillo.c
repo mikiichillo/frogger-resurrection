@@ -1,6 +1,6 @@
 #include "coccodrillo.h"
 
-void funCoccodrillo(){
+void funCoccodrillo(int indiceFiglio){
     //usleep(10000);
 
 
@@ -16,6 +16,21 @@ void funCoccodrillo(){
 
     FILE *filex;
 
+    //Riceve un informazione che gli indica in che posizione della corsia spawnare
+    while(read(pipestart[indiceFiglio][0], &info, sizeof(info)) > 0){
+        if(info.id == croc.id){
+            croc.xLeft = info.x;
+            croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+            croc.yUp = info.y;
+            croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
+
+
+            filex = fopen("file.txt", "a");
+            fprintf(filex, "Crocodile %d, x:%d, y:%d\n", croc.id, croc.xLeft, croc.yUp);
+            fclose(filex);
+        }
+    }
+
     srand(croc.id);
     
     while (1){
@@ -25,7 +40,7 @@ void funCoccodrillo(){
         // fprintf(filex, "Crocodile %d, x:%d, y:%d\n", croc.id, croc.xLeft, croc.yUp);
         // fclose(filex);
 
-        while(read(pipecorsia[0], &corsia, sizeof(corsia)) > 0){
+        while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
                 speed = corsia.speed;
@@ -39,15 +54,7 @@ void funCoccodrillo(){
         //     check = false;
         // }
 
-        //Riceve un informazione che gli indica in che posizione della corsia spawnare
-        while(read(pipestart[0], &info, sizeof(info)) > 0){
-            if(info.id == croc.id){
-                croc.xLeft = info.x;
-                croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-                croc.yUp = info.y;
-                croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-            }
-        }
+        
         
         //Sposto il coccodrillo
         if(dir == 1 || dir == -1){

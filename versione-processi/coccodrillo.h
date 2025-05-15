@@ -21,7 +21,7 @@
 #define SPRITE_COCCODRILLO_UPPER_SX "  __     "
 #define SPRITE_COCCODRILLO_LOWER_SX "/ o \\____"
 
-void funCoccodrillo();
+void funCoccodrillo(int indiceFiglio);
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);
 
 #endif

@@ -10,15 +10,29 @@ void gioco();
 
 int main(){
     pipe(pipefd); //Inizializzo la pipe
-    pipe(pipecorsia);
+    for (int i = 0; i < N_COCCODRILLI_MAX; i++)
+    {
+        pipe(pipecorsia[i]); //Iniz
+    }
+    
     pipe(piperana);
-    pipe(pipestart);
+    for (int i = 0; i < N_COCCODRILLI_MAX; i++)
+    {
+        pipe(pipestart[i]);
+    }
+    
     pipe(pipegranata);
     pipe(pipeproiettile);
     fcntl(pipefd[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
-    fcntl(pipecorsia[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    for (int i = 0; i < N_COCCODRILLI_MAX; i++)
+    {
+        fcntl(pipecorsia[i][0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    }
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
-    fcntl(pipestart[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    for (int i = 0; i < N_COCCODRILLI_MAX; i++)
+    {
+        fcntl(pipestart[i][0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
+    }
     fcntl(pipegranata[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
     fcntl(pipeproiettile[0], F_SETFL, O_NONBLOCK); //Imposto la pipe in modalità non bloccante
 
@@ -163,14 +177,11 @@ void gioco(){
             
 
             if(pidCoccodrilli[i] == 0){
-                filex = fopen("file.txt", "a");
-                fprintf(filex, "Crocodile %d\n", getpid());
-                fclose(filex);
-                funCoccodrillo();
+                
+                funCoccodrillo(i);
                 exit(0);
             } else if(pidCoccodrilli[i] < 0){
                 perror("Errore generazione processo Croc.\n");
-                p++;
                 exit(1);
             }
             coccodrilli[i].id = pidCoccodrilli[i];
@@ -178,47 +189,27 @@ void gioco(){
             //Invio al coccodrillo informazioni sulla corsia in cui si trova
             Corsia msg;
 
-            // msg.id = coccodrilli[i].id;  
-            // msg.nCorsia = i%N_CORSIE;
-            // msg.dir = dirCorsie[msg.nCorsia];
-            // msg.speed = velCorsie[msg.nCorsia];
-
-            // // msg.dir = (rand() % 2) ? 1 : -1;  // Direzione casuale
-            // // msg.speed = 1;  // Velocità standard
-            // // bool aux = true;
-            // // for(int j = 0; j < N_CORSIE && aux; j++){
-            // //     if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
-            // //         nCoccodrilliCorsia[j]++;
-            // //         msg.nCorsia = j;
-            // //         aux = false;
-            // //     }
-            // // }
-
-            // // if(nCoccodrilliCorsia[i%N_CORSIE] < MAX_COCCODRILLI_CORSIA){
-            // //     nCoccodrilliCorsia[i%N_CORSIE]++;
-            // //     msg.nCorsia = i%N_CORSIE;
-            // //     aux = false;
-            // // }
-            
-
-            // write(pipecorsia[1], &msg, sizeof(msg));
+            msg.id = coccodrilli[i].id;
+            msg.nCorsia = i%N_CORSIE;
+            msg.dir = dirCorsie[msg.nCorsia];
+            msg.speed = velCorsie[msg.nCorsia];
             
 
             //Invia al coccodrillo la posizione della corsia in cui spawnare
             Start info;
-            info.x = (COLS/MAX_COCCODRILLI_CORSIA)*(i%MAX_COCCODRILLI_CORSIA);
-            info.y = LINES - (H_STATS_WD + H_SPONDA_INFERIORE) - 2*(i%N_CORSIE);
-            info.id = coccodrilli[i].id;
             
-            msg.id = coccodrilli[i].id;
-            msg.nCorsia = (info.y - (H_STATS_WD + H_SPONDA_INFERIORE))/2;
-            msg.dir = dirCorsie[msg.nCorsia];
-            msg.speed = velCorsie[msg.nCorsia];
-
-            if(write(pipecorsia[1], &msg, sizeof(msg)) == -1){
+            info.id = coccodrilli[i].id;
+            if (msg.dir == 1){
+                info.x = 0;
+            } else {
+                info.x = COLS - LUNGHEZZA_COCCODRILLO;
+            }
+            info.y = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
+            
+            if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
                 perror("Errore scrittura pipe corsia");
             }
-            if(write(pipestart[1], &info, sizeof(info)) == -1){
+            if(write(pipestart[i][1], &info, sizeof(info)) == -1){
                 perror("Errore scrittura pipe corsia");
             }
         }
@@ -340,27 +331,11 @@ void gioco(){
                 
                 Corsia corsia;
                 corsia.id = coccodrilli[i].id;
-                corsia.nCorsia = (coccodrilli[i].yDown - (H_TANE+H_SPONDA_SUPERIORE)) / 2;
-                // corsia.nCorsia = i%N_CORSIE;
+                corsia.nCorsia = coccodrilli[i].corsia;
+                corsia.dir = dirCorsie[corsia.nCorsia];
+                corsia.speed = velCorsie[corsia.nCorsia];
 
-                // if(nCoccodrilliCorsia[i%N_CORSIE] < MAX_COCCODRILLI_CORSIA){
-                //     nCoccodrilliCorsia[i%N_CORSIE]++;
-                //     corsia.nCorsia = i%N_CORSIE;
-                // }
-                corsia.dir = dirCorsie[corsia.nCorsia]; // Direzione casuale
-                corsia.speed = velCorsie[corsia.nCorsia]; // Velocità standard
-                bool aux = true;
-                // for(int j = 0; j < N_CORSIE && aux; j++){
-                //     if(nCoccodrilliCorsia[j] < MAX_COCCODRILLI_CORSIA){
-                //         nCoccodrilliCorsia[j]++;
-                //         corsia.nCorsia = j;
-                //         aux = false;
-                //     }
-                // }
-
-                
-                write(pipecorsia[1], &corsia, sizeof(corsia));
-
+                write(pipecorsia[i][1], &corsia, sizeof(corsia));
             }
 
 
