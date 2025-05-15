@@ -50,7 +50,6 @@ typedef enum {None, Movimento, Sparo, SparoCroc, Pausa} tipoInput;
 extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo padre
 extern int pipecorsia[N_COCCODRILLI_MAX][2];   //Pipe inversa che comunica da processo padre a processi coccodrilli
 extern int piperana[2];     //Pipe inversa che comunica da processo padre a processo rana
-extern int pipestart[N_COCCODRILLI_MAX][2];
 extern int pipegranata[2];
 extern int pipeproiettile[2];
 

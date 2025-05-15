@@ -9,18 +9,21 @@ void funCoccodrillo(int indiceFiglio){
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
 
     Corsia corsia;
-    Start info;
     
-    int dir = 1, speed = 1, posIniziale = 0;
+    int dir, speed;
 
 
-    //Riceve un informazione che gli indica in che posizione della corsia spawnare
-    while(read(pipestart[indiceFiglio][0], &info, sizeof(info)) > 0){
-        if(info.id == croc.id){
-            croc.xLeft = info.x;
+    
+    while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
+        if(corsia.id == croc.id){
+            croc.xLeft = corsia.xStart;
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-            croc.yUp = info.y;
+            croc.yUp = corsia.yStart;
             croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
+
+            dir = corsia.dir;
+            speed = corsia.speed;
+            croc.corsia = corsia.nCorsia;
         }
     }
 
@@ -28,14 +31,6 @@ void funCoccodrillo(int indiceFiglio){
     
     while (1){
         croc.input = None;
-
-        while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
-            if(corsia.id == croc.id){
-                dir = corsia.dir;
-                speed = corsia.speed;
-                croc.corsia = corsia.nCorsia;
-            }
-        }
         
         //Sposto il coccodrillo
         if(dir == 1 || dir == -1){

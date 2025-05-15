@@ -16,9 +16,6 @@ int main(){
         pipe(pipecorsia[i]); 
     }
     pipe(piperana);
-    for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-        pipe(pipestart[i]);
-    }
     pipe(pipegranata);
     pipe(pipeproiettile);
 
@@ -28,9 +25,6 @@ int main(){
         fcntl(pipecorsia[i][0], F_SETFL, O_NONBLOCK);
     } 
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); 
-    for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-        fcntl(pipestart[i][0], F_SETFL, O_NONBLOCK); 
-    }
     fcntl(pipegranata[0], F_SETFL, O_NONBLOCK); 
     fcntl(pipeproiettile[0], F_SETFL, O_NONBLOCK); 
 
@@ -184,26 +178,18 @@ void gioco(){
             msg.nCorsia = i%N_CORSIE;
             msg.dir = dirCorsie[msg.nCorsia];
             msg.speed = velCorsie[msg.nCorsia];
+
+            if (msg.dir == 1){
+                msg.xStart = 0 + (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
+            } else {
+                msg.xStart = COLS - LUNGHEZZA_COCCODRILLO - (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
+            }
+            msg.yStart = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
             
             if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
                 perror("Errore scrittura pipe corsia");
             }
             nCoccodrilliCorsia[i%N_CORSIE]++;
-
-            //Invia al coccodrillo la posizione della corsia in cui spawnare
-            Start info;
-            
-            info.id = coccodrilli[i].id;
-            if (msg.dir == 1){
-                info.x = 0 + (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
-            } else {
-                info.x = COLS - LUNGHEZZA_COCCODRILLO - (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
-            }
-            info.y = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
-            
-            if(write(pipestart[i][1], &info, sizeof(info)) == -1){
-                perror("Errore scrittura pipe corsia");
-            }
         }
 
 
@@ -300,18 +286,6 @@ void gioco(){
                         }
                     }
                 }
-            }
-
-            //Passaggio ai coccodrilli delle informazioni sulla corsia in cui si trovano
-            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                
-                Corsia corsia;
-                corsia.id = coccodrilli[i].id;
-                corsia.nCorsia = coccodrilli[i].corsia;
-                corsia.dir = dirCorsie[corsia.nCorsia];
-                corsia.speed = velCorsie[corsia.nCorsia];
-
-                write(pipecorsia[i][1], &corsia, sizeof(corsia));
             }
 
 
