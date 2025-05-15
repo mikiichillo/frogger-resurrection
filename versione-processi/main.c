@@ -106,7 +106,6 @@ void gioco(){
     int dirCorsie[N_CORSIE];
     int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
     // int velCorsie[] = {3};
-    int oldCrocX[N_COCCODRILLI_MAX] = {};
     bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
     int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
     time_t actual, start;
@@ -166,6 +165,8 @@ void gioco(){
         pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {};
         Entity coccodrilli[N_COCCODRILLI_MAX] = {};
         int nCoccodrilliCorsia[N_CORSIE] = {};
+        int oldCrocX[N_COCCODRILLI_MAX] = {};
+
 
         FILE *filex;
                 
@@ -175,9 +176,7 @@ void gioco(){
             
             pidCoccodrilli[i] = fork();
             
-
             if(pidCoccodrilli[i] == 0){
-                
                 funCoccodrillo(i);
                 exit(0);
             } else if(pidCoccodrilli[i] < 0){
@@ -194,21 +193,24 @@ void gioco(){
             msg.dir = dirCorsie[msg.nCorsia];
             msg.speed = velCorsie[msg.nCorsia];
             
+            if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
+                perror("Errore scrittura pipe corsia");
+            }
+
+            nCoccodrilliCorsia[i%N_CORSIE]++;
 
             //Invia al coccodrillo la posizione della corsia in cui spawnare
             Start info;
             
             info.id = coccodrilli[i].id;
             if (msg.dir == 1){
-                info.x = 0;
+                info.x = 0 + (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
             } else {
-                info.x = COLS - LUNGHEZZA_COCCODRILLO;
+                info.x = COLS - LUNGHEZZA_COCCODRILLO - (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
             }
             info.y = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
             
-            if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
-                perror("Errore scrittura pipe corsia");
-            }
+            
             if(write(pipestart[i][1], &info, sizeof(info)) == -1){
                 perror("Errore scrittura pipe corsia");
             }
@@ -346,9 +348,9 @@ void gioco(){
             
             // mvwprintw(stats, 1, 1, "x1:%d, x2:%d, n:%d, sparo:%d, %d, %d", granate[0].xLeft, granate[1].xLeft, nGranate, granataSparata, granataKilled[0], granataKilled[1]); //Debug
             mvwprintw(stats, 1, 1, "x:%d, y:%d, bla:%d", rana.xLeft, rana.yUp, LINES-5); //Debug
-            for (int i = 0; i < N_CORSIE; i++){
-                mvwprintw(fiume, i*2, 1, "c:%d, n:%d", i, nCoccodrilliCorsia[i]); //Debug
-            }
+            // for (int i = 0; i < N_CORSIE; i++){
+            //     mvwprintw(fiume, i*2, 1, "c:%d, n:%d", i, nCoccodrilliCorsia[i]); //Debug
+            // }
             
 
             // for (int i = 0; i < N_COCCODRILLI_MAX; i++) {
