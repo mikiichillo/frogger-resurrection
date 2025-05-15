@@ -47,9 +47,9 @@ void funCoccodrillo(int indiceFiglio){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
         }
 
-        // if(rand()%PROB_SPARO_PROIETTILE == 0){
-        //     croc.input = Sparo;
-        // }
+        if(rand()%PROB_SPARO_PROIETTILE == 0){
+            croc.input = Sparo;
+        }
 
         if(write(pipefd[1], &croc, sizeof(croc)) == -1){
             perror("Errore scrittura pipe coccodrillo.\n");

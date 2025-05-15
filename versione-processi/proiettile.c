@@ -21,6 +21,8 @@ void movProiettile(){
         }
     }
 
+    
+
     while(1){
         proiettile.xLeft += dir;
         proiettile.xRight += dir;

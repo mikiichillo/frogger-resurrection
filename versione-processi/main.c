@@ -199,9 +199,9 @@ void gioco(){
         bool granataKilled[N_GRANATE] = {true};
 
         // Proiettili
-        pid_t *pidProiettili;
-        Entity *proiettili;
-        bool *proiettiliKilled;
+        pid_t pidProiettili[MAX_PROIETTILI];
+        Entity proiettili[MAX_PROIETTILI];
+        bool proiettiliKilled[MAX_PROIETTILI] = {true};
         int nProiettili = 0;
 
 
@@ -276,7 +276,36 @@ void gioco(){
                             coccodrilli[i] = temp;
                         }
                         if(coccodrilli[i].input == Sparo){
-                            
+                            // bool sparo = false;
+                            // if(nProiettili < MAX_PROIETTILI){
+                            //     nProiettili++;
+                            //     for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
+                            //         if(proiettiliKilled[j]){
+                            //             int aux = coccodrilli[i].corsia;
+                            //             coccodrilli[i].corsia = dirCorsie[(coccodrilli[i].yUp/2)];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
+                            //             pidProiettili[j] = fork();
+                            //             if(pidProiettili[j] == 0){
+                            //                 movProiettile();
+                            //                 exit(0);
+                            //             } else if(pidProiettili[j] < 0){
+                            //                 perror("Errore generazione processo Proiettile.\n");
+                            //                 exit(1);
+                            //             }
+
+                            //             proiettili[j].id = pidProiettili[j];
+                                        
+                            //             proiettiliKilled[j] = false;
+                            //             sparo = true;
+
+                            //             if(write(pipeproiettile[1], &coccodrilli[i], sizeof(coccodrilli[i])) == -1){
+                            //                 perror("Errore scrittura pipe proiettile");
+                            //             }
+
+                            //             coccodrilli[i].corsia = aux;
+                            //         }
+                            //     }
+                                
+                            // }
                         }
                     }
                 } else if(temp.type == Granata){
@@ -359,9 +388,36 @@ void gioco(){
                 }
             }
 
+            // Controllo morte proiettile
+            if(nProiettili > 0){
+                for (int i = 0; i < MAX_PROIETTILI; i++){
+                    if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
+                        kill(pidProiettili[i], SIGKILL);
+                        waitpid(pidProiettili[i], NULL, 0);
+                        nProiettili--;
+                        proiettiliKilled[i] = true;
+                    }
+                }
+            }
+                
 
+            //Controllo collisione tra granate e proiettili
+            if(nProiettili > 0 && nGranate > 0){
+                for (int i = 0; i < N_GRANATE; i++){
+                    for (int j = 0; j < MAX_PROIETTILI; j++){
+                        if(granate[i].xLeft >= proiettili[j].xLeft && granate[i].xRight <= proiettili[j].xRight && granate[i].yUp == proiettili[j].yUp && granate[i].yDown == proiettili[j].yDown){
+                            kill(pidGranate[i], SIGKILL);
+                            waitpid(pidGranate[i], NULL, 0);
+                            kill(pidProiettili[j], SIGKILL);
+                            waitpid(pidProiettili[j], NULL, 0);
+                            points += EXPLOSION_POINTS;
+                            nGranate--;
+                            nProiettili--;
+                        }
+                    }
+                }
+            }
             
-
             
             //Stampa dei coccodrilli nella direzione corretta
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
@@ -392,7 +448,9 @@ void gioco(){
             }            
 
             for (int i = 0; i < nProiettili; i++){
-                printProiettile(proiettili[i], fiume);
+                if(!proiettiliKilled[i]){
+                    printProiettile(proiettili[i], fiume);
+                }
             }
             
 
