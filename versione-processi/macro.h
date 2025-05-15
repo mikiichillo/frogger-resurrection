@@ -38,6 +38,8 @@
 #define LOSS_POINTS (-300)
 #define VITE_RIMANENTI_MULTIPLIER 500
 
+#define PAUSA 'p'
+
 
 #define PROB_SPARO_PROIETTILE 300 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
 

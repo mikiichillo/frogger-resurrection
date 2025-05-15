@@ -1,5 +1,43 @@
 #include "rana.h"
 
+void pausa() {
+    int ch;
+    int row, col;
+    getmaxyx(stdscr, row, col);
+    
+    const char *msg = "Gioco in pausa. Premi 'P' per continuare...";
+    int msg_len = strlen(msg);
+    int msg_row = row / 2;
+    int msg_col = (col - msg_len) / 2;
+    
+    // Crea una nuova finestra larga quanto il messaggio, posizionata al centro
+    WINDOW *pause_win = newwin(1, msg_len, msg_row, msg_col);
+    
+    // Visualizza il messaggio in grassetto nella finestra
+    wattron(pause_win, A_BOLD);
+    mvwprintw(pause_win, 0, 0, "%s", msg);
+    wattroff(pause_win, A_BOLD);
+    wrefresh(pause_win);
+    
+    // Imposta l'input in modalità bloccante per attendere la pressione del tasto
+    nodelay(stdscr, FALSE);
+    
+    while ((ch = getch()) != 'P' && ch != 'p') {
+        // Rimani in attesa che venga premuto 'P' o 'p'
+    }
+    
+    // Elimina la finestra della pausa: questo la rimuove dallo schermo
+    delwin(pause_win);
+    
+    // Forza il ridisegno dell'area sottostante
+    touchwin(stdscr);
+    refresh();
+    
+    nodelay(stdscr, TRUE);
+}
+
+
+
 void movRana(){
     Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, 0, getpid(), None, Rana}, temp;
     int c, dir = 0, speed = 0;
@@ -34,6 +72,13 @@ void movRana(){
             case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA < COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
             case ' ': rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
+            case PAUSA:  // oppure 'P'
+                // Chiamata alla funzione di pausa
+                pausa();
+                // Dopo la pausa, puoi decidere se riprendere su Movimento oppure
+                // gestire diversamente l'input della rana
+                rana.input = Movimento; 
+                break;
         }
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         

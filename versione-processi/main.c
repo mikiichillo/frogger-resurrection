@@ -132,6 +132,8 @@ void gioco(){
         exit(1);
     }
 
+    
+
 
     while(!gameOver && !win){
         roundOver = false;

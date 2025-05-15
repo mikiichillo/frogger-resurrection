@@ -1,6 +1,7 @@
 #ifndef RANA_H
 #define RANA_H
 #include "entities.h"
+#include <string.h>
 
 
 /*
