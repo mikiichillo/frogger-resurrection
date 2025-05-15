@@ -8,10 +8,12 @@ void movGranata(){
     if(read(pipegranata[0], &spawn, sizeof(spawn)) > 0){
         granata.xLeft = spawn.xLeft;
         granata.xRight = spawn.xRight;
-        granata.yDown = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
         granata.yUp = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
+        granata.yDown = granata.yUp;;
+
         granata.corsia = (granata.yDown - H_STATS_WD - 1) / 2;
         dir = spawn.corsia;
+        
         if(dir == 1){
             granata.xLeft = granata.xRight;
         } else if(dir == -1){
@@ -23,7 +25,10 @@ void movGranata(){
     while(1){
         granata.xLeft += dir;
         granata.xRight += dir;
-        write(pipefd[1], &granata, sizeof(granata));
+        
+        if(write(pipefd[1], &granata, sizeof(granata)) == -1){
+            perror("Errore scrittura pipe granata");
+        }
         usleep(75000);
     }
 }

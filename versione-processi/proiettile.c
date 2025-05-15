@@ -8,10 +8,12 @@ void movProiettile(){
     if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
         proiettile.xLeft = spawn.xLeft;
         proiettile.xRight = spawn.xRight;
-        proiettile.yDown = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
         proiettile.yUp = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
+        proiettile.yDown = proiettile.yUp;
+
         proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
         dir = spawn.corsia;
+
         if(dir == 1){
             proiettile.xLeft = proiettile.xRight;
         } else if(dir == -1){
@@ -22,7 +24,11 @@ void movProiettile(){
     while(1){
         proiettile.xLeft += dir;
         proiettile.xRight += dir;
-        write(pipefd[1], &proiettile, sizeof(proiettile));
+
+        if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
+            perror("Errore scrittura pipe proiettile");
+        }
+        
         usleep(75000);
     }
 };

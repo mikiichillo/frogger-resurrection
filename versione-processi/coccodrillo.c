@@ -12,9 +12,7 @@ void funCoccodrillo(int indiceFiglio){
     Start info;
     
     int dir = 1, speed = 1, posIniziale = 0;
-    bool check = true;
 
-    FILE *filex;
 
     //Riceve un informazione che gli indica in che posizione della corsia spawnare
     while(read(pipestart[indiceFiglio][0], &info, sizeof(info)) > 0){
@@ -23,11 +21,6 @@ void funCoccodrillo(int indiceFiglio){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
             croc.yUp = info.y;
             croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-
-
-            filex = fopen("file.txt", "a");
-            fprintf(filex, "Crocodile %d, x:%d, y:%d\n", croc.id, croc.xLeft, croc.yUp);
-            fclose(filex);
         }
     }
 
@@ -36,10 +29,6 @@ void funCoccodrillo(int indiceFiglio){
     while (1){
         croc.input = None;
 
-        // filex = fopen("file.txt", "a");
-        // fprintf(filex, "Crocodile %d, x:%d, y:%d\n", croc.id, croc.xLeft, croc.yUp);
-        // fclose(filex);
-
         while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
                 dir = corsia.dir;
@@ -47,14 +36,6 @@ void funCoccodrillo(int indiceFiglio){
                 croc.corsia = corsia.nCorsia;
             }
         }
-        
-        // if(check){  //Imposta il coccodrillo nella corsia giusta solo una volta
-        //     croc.yUp -= 2 * (croc.corsia+1);
-        //     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-        //     check = false;
-        // }
-
-        
         
         //Sposto il coccodrillo
         if(dir == 1 || dir == -1){
@@ -100,5 +81,4 @@ void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsi
             wattroff(finestra, COLOR_PAIR(CoccodrilloColor));
         }
     }
-    // mvwprintw(finestra, croc.yUp - (4), croc.xLeft, ">%d, %d, %d<", croc.yUp, croc.yDown, croc.corsia);
 }

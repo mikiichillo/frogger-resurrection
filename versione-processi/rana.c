@@ -48,9 +48,9 @@ void movRana(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    fcntl(piperana[0], F_SETFL, O_NONBLOCK);
-    
-    write(pipefd[1], &rana, sizeof(rana));
+    if(write(pipefd[1], &rana, sizeof(rana))== -1){
+        perror("Errore scrittura pipe rana");
+    }
 
     while(1) {
         rana.input = None;
@@ -71,7 +71,7 @@ void movRana(){
             case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA; rana.input = Movimento;} break;
             case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA < COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
-            case ' ': rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
+            case SPARO: rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
             case PAUSA:  // oppure 'P'
                 // Chiamata alla funzione di pausa
                 pausa();
@@ -80,9 +80,12 @@ void movRana(){
                 rana.input = Movimento; 
                 break;
         }
+
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
-        write(pipefd[1], &rana, sizeof(rana));
+        if(write(pipefd[1], &rana, sizeof(rana))== -1){
+            perror("Errore scrittura pipe rana");
+        }
         
     }
 

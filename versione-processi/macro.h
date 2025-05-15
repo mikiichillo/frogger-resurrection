@@ -37,6 +37,7 @@
 #define LOSS_POINTS (-300)
 #define VITE_RIMANENTI_MULTIPLIER 500
 
+#define SPARO ' '
 #define PAUSA 'p'
 
 
