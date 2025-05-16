@@ -605,8 +605,8 @@ void gioco(){
     WINDOW *endWnd = newwin(LINES, COLS, 0, 0);
 
     init_pair(EndBkgd, COLOR_YELLOW, COLOR_BLACK);
-    init_pair(100, COLOR_RED, COLOR_BLACK);    // Rosso su nero per "perso"
-    init_pair(101, COLOR_GREEN, COLOR_BLACK);  // Verde su nero per "vinto"
+    init_pair(LoseColor, COLOR_RED, COLOR_BLACK);    // Rosso su nero per "perso"
+    init_pair(WinColor, COLOR_GREEN, COLOR_BLACK);  // Verde su nero per "vinto"
 
     wbkgd(endWnd, COLOR_PAIR(EndBkgd));
     werase(endWnd);
@@ -616,10 +616,10 @@ void gioco(){
     int color_pair = 0;
     if(gameOver){
         string = "perso";
-        color_pair = 100;
+        color_pair = LoseColor;
     } else if(win){
         string = "vinto";
-        color_pair = 101;
+        color_pair = WinColor;
     } else {
         string = "errore";
         color_pair = 0;
