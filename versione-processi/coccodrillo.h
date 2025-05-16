@@ -16,10 +16,10 @@
         ____/ o \
 
 */
-#define SPRITE_COCCODRILLO_UPPER_DX "     __  "
-#define SPRITE_COCCODRILLO_LOWER_DX "____/ o \\"
-#define SPRITE_COCCODRILLO_UPPER_SX "  __     "
-#define SPRITE_COCCODRILLO_LOWER_SX "/ o \\____"
+#define SPRITE_COCCODRILLO_UPPER_DX "/o\\______"
+#define SPRITE_COCCODRILLO_LOWER_DX "|_________"
+#define SPRITE_COCCODRILLO_UPPER_SX "______/o\\"
+#define SPRITE_COCCODRILLO_LOWER_SX "________|"
 
 void funCoccodrillo(int indiceFiglio);
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);

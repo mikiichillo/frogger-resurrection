@@ -66,7 +66,7 @@ void gioco(){
     init_pair(Stats, COLOR_WHITE, COLOR_BLACK);
 
     init_color(CoccodrilloLine, 4, 196, 90);
-    init_pair(CoccodrilloColor, COLOR_CYAN, CoccodrilloLine);
+    init_pair(CoccodrilloColor, COLOR_GREEN, CoccodrilloLine);
 
     init_color(RanaBkgd, 431, 678, 101);
     init_pair(RanaColor, COLOR_WHITE, RanaBkgd);
