@@ -626,21 +626,10 @@ void gioco(){
     }
 
     // Stampa messaggio finale con colore in base al risultato
-    switch (color_pair) {
-        case 100: // perso
-            wattron(endWnd, COLOR_PAIR(100));
-            mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
-            wattroff(endWnd, COLOR_PAIR(100));
-            break;
-        case 101: // vinto
-            wattron(endWnd, COLOR_PAIR(101));
-            mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
-            wattroff(endWnd, COLOR_PAIR(101));
-            break;
-        default:
-            mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
-            break;
-    }
+
+    wattron(endWnd, COLOR_PAIR(color_pair));
+    mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
+    wattroff(endWnd, COLOR_PAIR(color_pair));
     wrefresh(endWnd);
     
     wbkgd(endWnd, COLOR_PAIR(EndBkgd));
@@ -667,5 +656,5 @@ void gioco(){
     
     
 
-    usleep(1000000);
+    usleep(100000);
 }
