@@ -22,6 +22,7 @@ void movGranata(){
     }
     
     
+    
     while(1){
         granata.xLeft += dir;
         granata.xRight += dir;

@@ -21,6 +21,10 @@ void movProiettile(){
         }
     }
 
+    // FILE *filex;
+    // filex = fopen("proiettili.txt", "a");
+    // fprintf(filex, "Proiettile: %d %d %d %d %d %d\n", proiettile.xLeft, proiettile.xRight, proiettile.yUp, proiettile.yDown, proiettile.corsia, proiettile.id);
+    // fclose(filex);
     
 
     while(1){
@@ -33,7 +37,7 @@ void movProiettile(){
         
         usleep(75000);
     }
-};
+}
 
 void printProiettile(Entity proiettile, WINDOW *finestra){
     wattron(finestra, COLOR_PAIR(ProiettileColor));
