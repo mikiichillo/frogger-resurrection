@@ -605,21 +605,42 @@ void gioco(){
     WINDOW *endWnd = newwin(LINES, COLS, 0, 0);
 
     init_pair(EndBkgd, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(100, COLOR_RED, COLOR_BLACK);    // Rosso su nero per "perso"
+    init_pair(101, COLOR_GREEN, COLOR_BLACK);  // Verde su nero per "vinto"
+
     wbkgd(endWnd, COLOR_PAIR(EndBkgd));
     werase(endWnd);
     
     //Controllo se il gioco è finito
     char *string;
+    int color_pair = 0;
     if(gameOver){
         string = "perso";
+        color_pair = 100;
     } else if(win){
         string = "vinto";
+        color_pair = 101;
     } else {
         string = "errore";
+        color_pair = 0;
     }
 
-    mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
-
+    // Stampa messaggio finale con colore in base al risultato
+    switch (color_pair) {
+        case 100: // perso
+            wattron(endWnd, COLOR_PAIR(100));
+            mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
+            wattroff(endWnd, COLOR_PAIR(100));
+            break;
+        case 101: // vinto
+            wattron(endWnd, COLOR_PAIR(101));
+            mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
+            wattroff(endWnd, COLOR_PAIR(101));
+            break;
+        default:
+            mvwprintw(endWnd, LINES/2-1, 25, "Hai %s! Punteggio finale: %d", string, points);
+            break;
+    }
     wrefresh(endWnd);
     
     wbkgd(endWnd, COLOR_PAIR(EndBkgd));
