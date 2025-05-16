@@ -626,13 +626,18 @@ void gioco(){
     
     usleep(1000000);
 
-    //Attesa di un tasto per chiudere il gioco
+   /// Mostra il messaggio finale una sola volta e attende il tasto 'e'
     werase(endWnd);
+    wbkgd(endWnd, COLOR_PAIR(EndBkgd)); // Imposta lo sfondo
     mvwprintw(endWnd, LINES/2-1, 25, "Grazie per aver giocato!");
-    
-    mvwprintw(endWnd, LINES/2+1, 25, "Premi un tasto per uscire...");
+    mvwprintw(endWnd, LINES/2+1, 25, "Premi 'e' per uscire...");
     wrefresh(endWnd);
-    wbkgd(endWnd, COLOR_PAIR(EndBkgd));
+    noecho();
+
+    int ch;
+    do {
+        ch = wgetch(endWnd); // Aspetta input utente sulla finestra corretta
+    } while(ch != 'e');
 
 
     // Attesa di un tasto per chiudere il gioco ma funziona male perché scompare il messaggio e il colore
