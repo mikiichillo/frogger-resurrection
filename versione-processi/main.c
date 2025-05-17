@@ -5,6 +5,7 @@
 #include "tane.h"
 #include "granata.h"
 #include "proiettile.h"
+#include "menu.h"
 
 void gioco();
 
@@ -35,8 +36,10 @@ int main(){
     // noecho(); 
     curs_set(0); 
 
+    int scelta = menu();
 
-    gioco();
+    if(scelta == Play)
+        gioco();
 
     endwin();
 
@@ -658,3 +661,4 @@ void gioco(){
 
     usleep(100000);
 }
+
