@@ -15,6 +15,27 @@ int menu(){
         werase(stdscr);
         box(stdscr, ACS_VLINE, ACS_HLINE);
 
+        const char *ascii[] = {
+        " ___                                               ",
+        "(  _`\\                                              ",
+        "| (_(__ __  _     __    __    __  _ __             ",
+        "|  _)( '__/'_`\\ /'_ `\\/'_ `\\/'__`( '__)            ",
+        "| |  | | ( (_) ( (_) ( (_) (  ___| |               ",
+        "(_)  (_) `\\___/`\\__  `\\__  `\\____(_)               ",
+        " ___            ( )_) ( )_) |                _     ",
+        "|  _`\\           \\___/'\\___/'               ( )_ _ ",
+        "| (_) )  __   ___ _   _ _ __ _ __  __    ___| ,_(_)  _    ___  ",
+        "| ,  / /'__`/',__( ) ( ( '__( '__/'__`\\/'___| | | |/'_`\\/' _ `\\",
+        "| |\\ \\(  ___\\__, | (_) | |  | | (  ___( (___| |_| ( (_) | ( ) |",
+        "(_) (_`\\____(____`\\___/(_)  (_) `\\____`\\____`\\__(_`\\___/(_) (_)"
+    };
+
+    int righe = sizeof(ascii) / sizeof(ascii[0]);
+
+    for (int i = 0; i < righe; i++) {
+        mvprintw(i + 2, 10, "%s", ascii[i]);  // Riga + colonna per padding
+    }
+
 
 
         c = (int)getch();
@@ -40,9 +61,9 @@ int menu(){
                     break;
             }
             if(scelta == i){
-                mvwprintw(stdscr, LINES/2 + 2*i, 25, "> %s <", string);
+                mvwprintw(stdscr, LINES/2 + 5 + 2*i, 25, "> %s <", string);
             }else{
-                mvwprintw(stdscr, LINES/2 + 2*i, 25, "%s", string);
+                mvwprintw(stdscr, LINES/2 + 5 + 2*i, 25, "%s", string);
             }
         }
         

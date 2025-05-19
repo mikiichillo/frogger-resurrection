@@ -208,7 +208,7 @@ void gioco(){
             // Proiettili
             pid_t pidProiettili[MAX_PROIETTILI];
             Entity proiettili[MAX_PROIETTILI];
-            bool proiettiliKilled[MAX_PROIETTILI] = {true};
+            bool proiettiliKilled[MAX_PROIETTILI] = {true, true, true, true, true, true, true, true, true, true};
             int nProiettili = 0;
 
             
@@ -250,8 +250,7 @@ void gioco(){
 
                                     //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire alle due granate di doversi 
                                     //spostare in due direzioni diverse
-                                    for (int i = 0; i < N_GRANATE; i++)
-                                    {
+                                    for (int i = 0; i < N_GRANATE; i++){
                                         pidGranate[i] = fork();
                                         if(pidGranate[i] == 0){
                                             movGranata();
@@ -328,34 +327,34 @@ void gioco(){
                                 coccodrilli[i] = temp;
                             }
                             if(coccodrilli[i].input == Sparo){
-                                // bool sparo = false;
-                                // int aux = coccodrilli[i].corsia;
-                                // coccodrilli[i].corsia = dirCorsie[(coccodrilli[i].yUp/2)];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
-                                // if(nProiettili < MAX_PROIETTILI){
-                                //     for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
-                                //         if(proiettiliKilled[j]){
-                                //             nProiettili++;
-                                //             sparo = true;
-
-                                //             pidProiettili[j] = fork();
-                                //             if(pidProiettili[j] == 0){
-                                //                 movProiettile();
-                                //                 exit(0);
-                                //             } else if(pidProiettili[j] < 0){
-                                //                 perror("Errore generazione processo Proiettile.\n");
-                                //                 exit(1);
-                                //             }
+                                if(nProiettili < MAX_PROIETTILI){
+                                    bool sparo = false;
+                                    int aux = coccodrilli[i].corsia;
+                                    coccodrilli[i].corsia = dirCorsie[(coccodrilli[i].yUp/2)];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
+                                    for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
+                                        if(proiettiliKilled[j]){
+                                            sparo = true;
+                                            nProiettili++;
                                             
-                                //             proiettili[j].id = pidProiettili[j];
-                                //             proiettiliKilled[j] = false;
+                                            pidProiettili[j] = fork();
+                                            if(pidProiettili[j] == 0){
+                                                movProiettile();
+                                                exit(0);
+                                            } else if(pidProiettili[j] < 0){
+                                                perror("Errore generazione processo Proiettile.\n");
+                                                exit(1);
+                                            }
                                             
-                                //             if(write(pipeproiettile[1], &coccodrilli[i], sizeof(coccodrilli[i])) == -1){
-                                //                 perror("Errore scrittura pipe proiettile");
-                                //             }
-                                //         }
-                                //     }
-                                // }
-                                // coccodrilli[i].corsia = aux;
+                                            proiettili[j].id = pidProiettili[j];
+                                            if(write(pipeproiettile[1], &coccodrilli[i], sizeof(coccodrilli[i])) == -1){
+                                                perror("Errore scrittura pipe proiettile");
+                                            }
+                                            
+                                            proiettiliKilled[j] = false;
+                                        }
+                                    }
+                                    coccodrilli[i].corsia = aux;
+                                }
                             }
                         }
                     } else if(temp.type == Granata){
@@ -446,7 +445,7 @@ void gioco(){
 
                 // Controllo morte proiettile per uscita dallo schermo
                 if(nProiettili > 0){
-                    for (int i = 0; i < MAX_PROIETTILI; i++){
+                    for (int i = 0; i < nProiettili; i++){
                         if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
                             kill(pidProiettili[i], SIGKILL);
                             waitpid(pidProiettili[i], NULL, 0);
@@ -518,7 +517,8 @@ void gioco(){
                 //Stampa statistiche
                 time(&actual);
                 t = MAX_DUR_MANCHE - (int)difftime(actual, start);
-                mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
+                // mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
+                mvwprintw(stats, 1, 1, "nProiettili: %d, slot1:%d", nProiettili, proiettiliKilled[0]);
 
 
                 // Controllo morte rana

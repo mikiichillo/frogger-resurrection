@@ -1,4 +1,5 @@
 #include "coccodrillo.h"
+#include <time.h>
 
 void funCoccodrillo(int indiceFiglio){
     //usleep(10000);
@@ -27,7 +28,7 @@ void funCoccodrillo(int indiceFiglio){
         }
     }
 
-    srand(croc.id);
+    srand(time(NULL) ^ getpid());
     
     while (1){
         croc.input = None;
