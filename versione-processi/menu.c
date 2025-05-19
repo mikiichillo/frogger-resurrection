@@ -21,7 +21,7 @@ int menu(){
         switch(c) {
             case KEY_UP:  if(scelta - 1 >= Play){scelta--;} break;         
             case KEY_DOWN: if(scelta + 1 <= Exit){scelta++;} break;
-            case 'e': if(scelta >= Play && scelta <= Exit){check = false;} break;
+            case '\n': if(scelta >= Play && scelta <= Exit){check = false;} break;
             default: break;
         }
 
