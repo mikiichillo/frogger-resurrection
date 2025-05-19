@@ -275,46 +275,6 @@ void gioco(){
                                     granataSparata = true;
 
                                 }
-
-                                // filex = fopen("proiettili.txt", "a");
-                                
-                                // bool sparo = false;
-                                // int aux = rana.corsia;
-                                // fprintf(filex, "1\n");
-                                // rana.corsia = dirCorsie[(rana.yUp/2)];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
-                                // if(nProiettili < MAX_PROIETTILI){
-                                //     for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
-                                //         if(proiettiliKilled[j]){
-                                //             nProiettili++;
-                                //             sparo = true;
-                                            
-                                //             fprintf(filex, "2\n");
-                                //             pidProiettili[j] = fork();
-                                //             fprintf(filex, "3\n");
-                                //             if(pidProiettili[j] == 0){
-                                //                 fprintf(filex, "4\n");
-                                //                 fclose(filex);
-                                //                 movProiettile();
-                                //                 exit(0);
-                                //             } else if(pidProiettili[j] < 0){
-                                //                 fprintf(filex, "5\n");
-                                //                 perror("Errore generazione processo Proiettile.\n");
-                                //                 exit(1);
-                                //             }
-                                //             fprintf(filex, "6\n");
-                                //             proiettili[j].id = pidProiettili[j];
-                                //             proiettiliKilled[j] = false;
-                                            
-                                //             fprintf(filex, "7\n");
-                                //             if(write(pipeproiettile[1], &rana, sizeof(rana)) == -1){
-                                //                 perror("Errore scrittura pipe proiettile");
-                                //             }
-                                //             fprintf(filex, "8\n");
-                                //         }
-                                //     }
-                                // }
-                                // rana.corsia = aux;
-                                // fclose(filex);
                                 break;
                             }
                             default:
@@ -445,7 +405,7 @@ void gioco(){
 
                 // Controllo morte proiettile per uscita dallo schermo
                 if(nProiettili > 0){
-                    for (int i = 0; i < nProiettili; i++){
+                    for (int i = 0; i < MAX_PROIETTILI; i++){
                         if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
                             kill(pidProiettili[i], SIGKILL);
                             waitpid(pidProiettili[i], NULL, 0);
@@ -502,7 +462,7 @@ void gioco(){
                     }
                 }            
 
-                for (int i = 0; i < nProiettili; i++){
+                for (int i = 0; i < MAX_PROIETTILI; i++){
                     if(!proiettiliKilled[i]){
                         printProiettile(proiettili[i], fiume);
                     }

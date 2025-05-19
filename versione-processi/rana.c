@@ -87,6 +87,7 @@ void movRana(){
             perror("Errore scrittura pipe rana");
         }
         
+        usleep(1);
     }
 
 }
