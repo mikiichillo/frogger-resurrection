@@ -587,6 +587,9 @@ void gioco(){
             
         }
 
+        kill(pidRana, SIGKILL);
+        waitpid(pidRana, NULL, 0);
+
         //Pulizia di tutto lo schermo
         werase(taneWnd);
         werase(spondaInferiore);
