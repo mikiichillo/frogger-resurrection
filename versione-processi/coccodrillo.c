@@ -36,10 +36,11 @@ void funCoccodrillo(int indiceFiglio){
 
         while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
             if(corsia.id == croc.id){
-                if(corsia.dir == -5)
+                if(corsia.dir == Pausa){
                     pausa = true;
-            } else if(corsia.dir == -6){
-                pausa = false;
+                } else if(corsia.dir != Pausa){
+                    pausa = false;
+                }
             }
         }
         if(!pausa){

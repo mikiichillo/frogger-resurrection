@@ -4,6 +4,8 @@ void movProiettile(){
     Entity proiettile = {0, 0, 0, 0, 0, getpid(), None, Proiettile};
     int dir = 1;
     Entity spawn;
+    bool pausa;
+    Corsia msg;
 
     if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
         proiettile.xLeft = spawn.xLeft;
@@ -28,13 +30,26 @@ void movProiettile(){
     
 
     while(1){
-        proiettile.xLeft += dir;
-        proiettile.xRight += dir;
 
-        if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
-            perror("Errore scrittura pipe proiettile");
+        while(read(pipeproiettile[0], &msg, sizeof(msg)) > 0){
+            if(msg.id == proiettile.id){
+                if(msg.dir == Pausa){
+                    pausa = true;
+                } else if(msg.dir != Pausa){
+                    pausa = false;
+                }
+            }
         }
-        
+
+        if(!pausa){
+            proiettile.xLeft += dir;
+            proiettile.xRight += dir;
+    
+            if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
+                perror("Errore scrittura pipe proiettile");
+            }
+        }
+    
         usleep(75000);
     }
 }

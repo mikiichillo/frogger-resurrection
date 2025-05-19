@@ -215,6 +215,8 @@ void gioco(){
             time(&start);   //Tempo inizio manche
 
             FILE *filex;
+            Corsia msg;
+
 
             while(!roundOver){
 
@@ -232,8 +234,7 @@ void gioco(){
                 collisioneCoccodrilli = false;
 
 
-                Corsia msg;
-                msg.dir = -6;
+                msg.dir = None;
         
                 //Lettura dalla pipe di tutto il suo contenuto e aggiornamento di ogni entità presente
                 while(read(pipefd[0], &temp, sizeof(temp)) > 0){
@@ -241,13 +242,11 @@ void gioco(){
                         rana = temp;
                         switch (rana.input){
                             case Movimento: {
-                                msg.dir = -6;
                                 idCoccodrillo = -1;  //Imposta l'id su cui la rana si trova su -1, controllerà successivamente se si trova ancora su un coccodrillo (e su quale)
                                 break;
                             }
                             case Sparo: {
                                 if(!granataSparata){
-                                    msg.dir = -6;
                                     int aux = rana.corsia;
                                     rana.corsia = 1;    
 
@@ -281,7 +280,7 @@ void gioco(){
                                 break;
                             }
                             case Pausa:
-                                msg.dir = -5;   //Utilizzo il dato "dir" per indicare ai processi di fermarsi    
+                                msg.dir = rana.input;   //Utilizzo il dato "dir" per indicare ai processi di fermarsi    
                                 break;
                             default:
                                 break;
@@ -340,26 +339,26 @@ void gioco(){
 
 
                 //Gestione della pausa
-                // for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                //     msg.id = coccodrilli[i].id;
-                //     if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
-                //         perror("Errore scrittura pipe corsia");
-                //     }
-                // }
-                // if(granataSparata){
-                //     for (int i = 0; i < N_GRANATE; i++){
-                //         if(!granataKilled[i]){
-                //             msg.id = granate[i].id;
-                //             if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
-                //                 perror("Errore scrittura pipe corsia");
-                //             } 
-                //         }
-                //     }
-                // }            
+                for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+                    msg.id = coccodrilli[i].id;
+                    if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
+                        perror("Errore scrittura pipe corsia");
+                    }
+                }
+                if(granataSparata){
+                    for (int i = 0; i < N_GRANATE; i++){
+                        if(!granataKilled[i]){
+                            msg.id = granate[i].id;
+                            if(write(pipegranata[1], &msg, sizeof(msg)) == -1){
+                                perror("Errore scrittura pipe granata");
+                            } 
+                        }
+                    }
+                }            
                 // for (int i = 0; i < MAX_PROIETTILI; i++){
                 //     if(!proiettiliKilled[i]){
                 //         msg.id = coccodrilli[i].id;
-                //         if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
+                //             if(write(pipeproiettile[1], &msg, sizeof(msg)) == -1){
                 //             perror("Errore scrittura pipe corsia");
                 //         }
                 //     }

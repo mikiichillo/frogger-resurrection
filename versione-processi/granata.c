@@ -4,6 +4,7 @@ void movGranata(){
     Entity granata = {-1, -1, -1, -1, 0, getpid(), None, Granata};
     int dir = 1;
     Entity spawn;
+    bool pausa = false;
 
     if(read(pipegranata[0], &spawn, sizeof(spawn)) > 0){
         granata.xLeft = spawn.xLeft;
@@ -21,14 +22,26 @@ void movGranata(){
         }
     }
     
-    
+    Corsia msg;
     
     while(1){
-        granata.xLeft += dir;
-        granata.xRight += dir;
-        
-        if(write(pipefd[1], &granata, sizeof(granata)) == -1){
-            perror("Errore scrittura pipe granata");
+        while(read(pipegranata[0], &msg, sizeof(msg)) > 0){
+            if(msg.id == granata.id){
+                if(msg.dir == Pausa){
+                    pausa = true;
+                } else if(msg.dir != Pausa){
+                    pausa = false;
+                }
+            }
+        }
+
+        if(!pausa){
+            granata.xLeft += dir;
+            granata.xRight += dir;
+            
+            if(write(pipefd[1], &granata, sizeof(granata)) == -1){
+                perror("Errore scrittura pipe granata");
+            }
         }
         usleep(75000);
     }
