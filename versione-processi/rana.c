@@ -53,8 +53,7 @@ void movRana(){
     }
 
     while(1) {
-        if(rana.input != Pausa)
-            rana.input = None;
+        rana.input = None;
         
         // Lettura eventuale aggiornamento posizione dal padre
         Entity nuovaRana;
@@ -68,20 +67,17 @@ void movRana(){
         
         c = (int)getch();
         switch(c) {
-            case KEY_UP:  if(rana.input!=Pausa && rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA; rana.input = Movimento;} break;         //La rana salta in avanti e indietro di 2 caselle
-            case KEY_DOWN: if(rana.input!=Pausa && rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA; rana.input = Movimento;} break;
-            case KEY_LEFT:  if(rana.input!=Pausa && rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
-            case KEY_RIGHT:  if(rana.input!=Pausa && rana.xRight+MOVIMENTO_LATERALE_RANA < COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
+            case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA; rana.input = Movimento;} break;         //La rana salta in avanti e indietro di 2 caselle
+            case KEY_DOWN: if(rana.yDown+ALTEZZA_RANA < LINES - H_STATS_WD){rana.yUp += ALTEZZA_RANA; rana.yDown += ALTEZZA_RANA; rana.input = Movimento;} break;
+            case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
+            case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA < COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
             case SPARO: rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
             case PAUSA:  // oppure 'P'
                 // Chiamata alla funzione di pausa
-                // pausa();
+                pausa();
                 // Dopo la pausa, puoi decidere se riprendere su Movimento oppure
                 // gestire diversamente l'input della rana
-                if(rana.input != Pausa)
-                    rana.input = Pausa;
-                else
-                    rana.input = None; 
+                rana.input = Movimento; 
                 break;
         }
 
@@ -91,7 +87,6 @@ void movRana(){
             perror("Errore scrittura pipe rana");
         }
         
-        usleep(1);
     }
 
 }

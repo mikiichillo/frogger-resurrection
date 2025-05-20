@@ -12,7 +12,6 @@ void funCoccodrillo(int indiceFiglio){
     Corsia corsia;
     
     int dir, speed;
-    bool pausa = false;
 
 
     
@@ -33,40 +32,29 @@ void funCoccodrillo(int indiceFiglio){
     
     while (1){
         croc.input = None;
-
-        while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
-            if(corsia.id == croc.id){
-                if(corsia.dir == Pausa){
-                    pausa = true;
-                } else if(corsia.dir != Pausa){
-                    pausa = false;
-                }
-            }
+        
+        //Sposto il coccodrillo
+        if(dir == 1 || dir == -1){
+            croc.xLeft += dir;
+            croc.xRight += dir;
         }
-        if(!pausa){
-            //Sposto il coccodrillo
-            if(dir == 1 || dir == -1){
-                croc.xLeft += dir;
-                croc.xRight += dir;
-            }
-            
-            //Controllo se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
-            if(croc.xLeft > COLS){
-                croc.xRight = 0;
-                croc.xLeft = croc.xRight-(LUNGHEZZA_COCCODRILLO-1);
-            } else if(croc.xRight < 0){
-                croc.xLeft = COLS;
-                croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-            }
-    
-            if(rand()%PROB_SPARO_PROIETTILE == 0){
-                croc.input = Sparo;
-            }
-    
-            if(write(pipefd[1], &croc, sizeof(croc)) == -1){
-                perror("Errore scrittura pipe coccodrillo.\n");
-                exit(1);
-            }
+        
+        //Controllo se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
+        if(croc.xLeft > COLS){
+            croc.xRight = 0;
+            croc.xLeft = croc.xRight-(LUNGHEZZA_COCCODRILLO-1);
+        } else if(croc.xRight < 0){
+            croc.xLeft = COLS;
+            croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+        }
+
+        if(rand()%PROB_SPARO_PROIETTILE == 0){
+            croc.input = Sparo;
+        }
+
+        if(write(pipefd[1], &croc, sizeof(croc)) == -1){
+            perror("Errore scrittura pipe coccodrillo.\n");
+            exit(1);
         }
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
     }
