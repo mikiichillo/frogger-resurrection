@@ -72,13 +72,8 @@ void movRana(){
             case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA < COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
             case SPARO: rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
-            case PAUSA:  // oppure 'P'
-                // Chiamata alla funzione di pausa
-                pausa();
-                // Dopo la pausa, puoi decidere se riprendere su Movimento oppure
-                // gestire diversamente l'input della rana
-                rana.input = Movimento; 
-                break;
+            case PAUSA: pausa(); rana.input = Movimento; break; // Chiamata alla funzione di pausa
+            case ESCAPE: rana.input = Escape; break;
         }
 
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;

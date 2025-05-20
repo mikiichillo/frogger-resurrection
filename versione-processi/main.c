@@ -101,7 +101,7 @@ void gioco(){
         Entity temp, rana;
         int dirCorsie[N_CORSIE];
         int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
-        bool roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
+        bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
         int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
         time_t actual, start;
         
@@ -141,7 +141,7 @@ void gioco(){
         rana.id = pidRana;
         
         
-        while(!gameOver && !win){
+        while(!gameOver && !win && !quit){
             roundOver = false;
 
             ///Creazione personaggi
@@ -216,7 +216,7 @@ void gioco(){
 
             FILE *filex;
 
-            while(!roundOver){
+            while(!roundOver && !quit){
 
                 //Pulizia di tutto lo schermo
                 werase(taneWnd);
@@ -317,6 +317,7 @@ void gioco(){
                                 // fclose(filex);
                                 break;
                             }
+                            case Escape: quit = true; endGame = true; gameOver = true; roundOver = true; break;
                             default:
                                 break;
                         }
@@ -609,7 +610,8 @@ void gioco(){
         delwin(fiume);
         delwin(stats);
 
-        WINDOW *endWnd = newwin(LINES, COLS, 0, 0);
+        if(!quit){
+            WINDOW *endWnd = newwin(LINES, COLS, 0, 0);
 
         init_pair(EndBkgd, COLOR_YELLOW, COLOR_BLACK);
         init_pair(LoseColor, COLOR_RED, COLOR_BLACK);    // Rosso su nero per "perso"
@@ -662,6 +664,9 @@ void gioco(){
             }
             
             } while(ch != 'q' && ch != 'r'); // Se preme 'q', GameOver resta true (fine del gioco)
+        }
+
+        
 }
 
 
