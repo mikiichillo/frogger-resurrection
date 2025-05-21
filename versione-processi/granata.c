@@ -9,7 +9,7 @@ void movGranata(){
         granata.xLeft = spawn.xLeft;
         granata.xRight = spawn.xRight;
         granata.yUp = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
-        granata.yDown = granata.yUp;;
+        granata.yDown = granata.yUp;
 
         granata.corsia = (granata.yDown - H_STATS_WD - 1) / 2;
         dir = spawn.corsia;
