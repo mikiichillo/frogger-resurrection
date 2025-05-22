@@ -13,22 +13,11 @@ int main(){
     
     //Inizializzo le pipe
     pipe(pipefd); 
-    for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-        pipe(pipecorsia[i]); 
-    }
     pipe(piperana);
-    pipe(pipegranata);
-    pipe(pipeproiettile);
 
     // Imposto le pipe in modalità non bloccante
     fcntl(pipefd[0], F_SETFL, O_NONBLOCK); 
-    for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-        fcntl(pipecorsia[i][0], F_SETFL, O_NONBLOCK);
-    } 
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); 
-    fcntl(pipegranata[0], F_SETFL, O_NONBLOCK); 
-    fcntl(pipeproiettile[0], F_SETFL, O_NONBLOCK); 
-
 
     system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
     usleep(20000);
@@ -166,35 +155,31 @@ void gioco(){
 
             for(int i = 0; i < N_COCCODRILLI_MAX; i++){
                 
-                pidCoccodrilli[i] = fork();
-                
-                if(pidCoccodrilli[i] == 0){
-                    funCoccodrillo(i);
-                    exit(0);
-                } else if(pidCoccodrilli[i] < 0){
-                    perror("Errore generazione processo Croc.\n");
-                    exit(1);
-                }
-                coccodrilli[i].id = pidCoccodrilli[i];
                 
                 //Invio al coccodrillo informazioni sulla corsia in cui si trova
                 Corsia msg;
-
-                msg.id = coccodrilli[i].id;
+                
                 msg.nCorsia = i%N_CORSIE;
                 msg.dir = dirCorsie[msg.nCorsia];
                 msg.speed = velCorsie[msg.nCorsia];
-
+                
                 if (msg.dir == 1){
                     msg.xStart = 0 + (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
                 } else {
                     msg.xStart = COLS - LUNGHEZZA_COCCODRILLO - (COLS/3)*nCoccodrilliCorsia[i%N_CORSIE];
                 }
                 msg.yStart = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
+
+                pidCoccodrilli[i] = fork();
                 
-                if(write(pipecorsia[i][1], &msg, sizeof(msg)) == -1){
-                    perror("Errore scrittura pipe corsia");
+                if(pidCoccodrilli[i] == 0){
+                    funCoccodrillo(msg);
+                    exit(0);
+                } else if(pidCoccodrilli[i] < 0){
+                    perror("Errore generazione processo Croc.\n");
+                    exit(1);
                 }
+                coccodrilli[i].id = pidCoccodrilli[i];
                 nCoccodrilliCorsia[i%N_CORSIE]++;
             }
 
@@ -238,7 +223,10 @@ void gioco(){
                 collisioneCoccodrilli = false;
 
 
-
+                //Controllo se si possono sparare altre granate
+                if(nGranate == 0){
+                    granataSparata = false;
+                }  
         
                 //Lettura dalla pipe di tutto il suo contenuto e aggiornamento di ogni entità presente
                 while(read(pipefd[0], &temp, sizeof(temp)) > 0){
@@ -259,7 +247,7 @@ void gioco(){
                                     for (int i = 0; i < N_GRANATE; i++){
                                         pidGranate[i] = fork();
                                         if(pidGranate[i] == 0){
-                                            movGranata();
+                                            movGranata(rana);
                                             exit(0);
                                         } else if(pidGranate[i] < 0){
                                             perror("Errore generazione processo Granata.\n");
@@ -267,9 +255,6 @@ void gioco(){
                                         }
                                         granate[i].id = pidGranate[i];
 
-                                        if(write(pipegranata[1], &rana, sizeof(rana)) == -1){
-                                            perror("Errore scrittura pipe granata");
-                                        }
                                         if(rana.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
                                             rana.corsia = -1;
                                         }
@@ -315,10 +300,6 @@ void gioco(){
                                                     nProiettili++;
                                                     sparo = true;
                                                     
-                                                    if(write(pipeproiettile[1], &coccodrilli[i], sizeof(coccodrilli[i])) == -1){
-                                                        perror("Errore scrittura pipe proiettile");
-                                                    }
-
                                                     pidProiettili[j] = fork();
                                                     if(pidProiettili[j] == 0){
                                                         movProiettile(coccodrilli[i]);
@@ -443,11 +424,7 @@ void gioco(){
                                 nProiettili--;
                             }
                         }
-                    }  
-                    //Controllo se si possono sparare altre granate
-                    if(nGranate == 0){
-                        granataSparata = false;
-                    }    
+                    }     
                 }
                 
                 // Controllo morte granata per uscita dallo schermo
@@ -465,11 +442,7 @@ void gioco(){
                             nGranate--;
                             granataKilled[i] = true;
                         }
-                    }
-                    //Controllo se si possono sparare altre granate
-                    if(nGranate == 0){
-                        granataSparata = false;
-                    }    
+                    }  
                 }
 
                 // Controllo morte proiettile per uscita dallo schermo
@@ -618,6 +591,7 @@ void gioco(){
                             exit(1);
                         }
                         granataKilled[i] = true;
+                        nGranate--;
                     }
                 }
                 granataSparata = false;

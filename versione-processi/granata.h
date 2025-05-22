@@ -12,7 +12,7 @@
 #define SPRITE_GRANATA "@"
 
 
-void movGranata();
+void movGranata(Entity spawn);
 
 void printGranata(Entity granata, WINDOW *finestra);
 

@@ -3,20 +3,17 @@
 void movProiettile(Entity spawn){
     Entity proiettile = {0, 0, 0, 0, 0, getpid(), None, Proiettile};
     int dir = 1;
-    // Entity spawn;
 
-    // if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
-        proiettile.yDown = proiettile.yUp = spawn.yUp - (H_SPONDA_SUPERIORE + H_TANE);
+    proiettile.yDown = proiettile.yUp = spawn.yUp - (H_SPONDA_SUPERIORE + H_TANE);
 
-        proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
-        dir = spawn.corsia;
+    proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
+    dir = spawn.corsia;
 
-        if(dir == 1){
-            proiettile.xLeft = proiettile.xRight = spawn.xRight;
-        } else if(dir == -1){
-            proiettile.xRight = proiettile.xLeft = spawn.xLeft;
-        }
-    // }
+    if(dir == 1){
+        proiettile.xLeft = proiettile.xRight = spawn.xRight;
+    } else if(dir == -1){
+        proiettile.xRight = proiettile.xLeft = spawn.xLeft;
+    }
 
     if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
         perror("Errore scrittura pipe proiettile");

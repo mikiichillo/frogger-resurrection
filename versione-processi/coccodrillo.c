@@ -2,32 +2,22 @@
 #include "proiettile.h"
 #include <time.h>
 
-void funCoccodrillo(int indiceFiglio){
-    //usleep(10000);
-
-
+void funCoccodrillo(Corsia corsia){
     Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-
-    Corsia corsia;
     
     int dir, speed;
+  
+    croc.xLeft = corsia.xStart;
+    croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
+    croc.yUp = corsia.yStart;
+    croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
 
+    dir = corsia.dir;
+    speed = corsia.speed;
+    croc.corsia = corsia.nCorsia;
 
-    
-    while(read(pipecorsia[indiceFiglio][0], &corsia, sizeof(corsia)) > 0){
-        if(corsia.id == croc.id){
-            croc.xLeft = corsia.xStart;
-            croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
-            croc.yUp = corsia.yStart;
-            croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-
-            dir = corsia.dir;
-            speed = corsia.speed;
-            croc.corsia = corsia.nCorsia;
-        }
-    }
 
     srand(time(NULL) ^ getpid());
     
