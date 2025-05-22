@@ -21,6 +21,13 @@ void movProiettile(){
         }
     }
 
+    proiettile.input = SparoCroc;
+
+    if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
+        perror("Errore scrittura pipe proiettile");
+    }
+    
+    proiettile.input = Movimento;
     // FILE *filex;
     // filex = fopen("proiettili.txt", "a");
     // fprintf(filex, "Proiettile: %d %d %d %d %d %d\n", proiettile.xLeft, proiettile.xRight, proiettile.yUp, proiettile.yDown, proiettile.corsia, proiettile.id);
@@ -35,7 +42,7 @@ void movProiettile(){
             perror("Errore scrittura pipe proiettile");
         }
         
-        usleep(75000);
+        usleep(55000);
     }
 }
 

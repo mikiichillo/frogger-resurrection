@@ -6,7 +6,7 @@ entities.o: entities.h entities.c
 	gcc -c entities.c
 rana.o: entities.h rana.h rana.c
 	gcc -c rana.c
-coccodrillo.o: entities.h coccodrillo.h coccodrillo.c
+coccodrillo.o: entities.h coccodrillo.h proiettile.h coccodrillo.c
 	gcc -c coccodrillo.c
 tane.o: entities.h tane.h tane.c
 	gcc -c tane.c

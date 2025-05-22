@@ -30,7 +30,7 @@ void movGranata(){
         if(write(pipefd[1], &granata, sizeof(granata)) == -1){
             perror("Errore scrittura pipe granata");
         }
-        usleep(75000);
+        usleep(55000);
     }
 }
 

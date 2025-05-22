@@ -14,7 +14,7 @@
 
 #define N_VITE 5
 #define N_TANE 5
-#define MAX_DUR_MANCHE 180 //durata massima manche in secondi
+#define MAX_DUR_MANCHE 1280 //durata massima manche in secondi
 
 #define H_TANE 2
 #define H_SPONDA_SUPERIORE 2
