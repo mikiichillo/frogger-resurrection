@@ -15,7 +15,7 @@ void movGranata(){
         dir = spawn.corsia;
         
         if(dir == 1){
-            granata.xLeft = granata.xRight;
+            granata.xLeft = granata.xRight ;
         } else if(dir == -1){
             granata.xRight = granata.xLeft;
         }
@@ -30,7 +30,7 @@ void movGranata(){
         if(write(pipefd[1], &granata, sizeof(granata)) == -1){
             perror("Errore scrittura pipe granata");
         }
-        usleep(100000);
+        usleep(65000);
     }
 }
 

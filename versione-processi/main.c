@@ -428,11 +428,11 @@ void gioco(){
                                     perror("Errore waitpid granata");
                                     exit(1);
                                 }
-                                if(kill(pidProiettili[i], SIGKILL) == -1){
+                                if(kill(pidProiettili[j], SIGKILL) == -1){
                                     perror("Errore uccisione proiettile in partita");
                                     exit(1);
                                 }
-                                if(waitpid(pidProiettili[i], NULL, 0) == -1){
+                                if(waitpid(pidProiettili[j], NULL, 0) == -1){
                                     perror("Errore waitpid proiettile");
                                     exit(1);
                                 }
@@ -497,10 +497,11 @@ void gioco(){
                 //Controllo collisione tra rana e proiettili
                 for (int i = 0; i < MAX_PROIETTILI; i++){
                     if(!proiettiliKilled[i] &&
-                        (proiettili[i].xLeft == rana.xLeft || proiettili[i].xRight == rana.xRight) && 
-                        (proiettili[i].yUp == rana.yUp || proiettili[i].yDown == rana.yDown)){
+                        (proiettili[i].xLeft >= rana.xLeft && proiettili[i].xRight <= rana.xRight) && 
+                        (proiettili[i].yUp >= rana.yUp && proiettili[i].yDown <= rana.yDown)){
                         dead = true;
                         roundOver = true;
+                        idCoccodrillo = -1;
                     }
                 }
                 

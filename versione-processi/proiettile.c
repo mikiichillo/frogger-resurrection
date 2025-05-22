@@ -6,34 +6,28 @@ void movProiettile(){
     Entity spawn;
 
     if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
-        proiettile.xLeft = spawn.xLeft;
-        proiettile.xRight = spawn.xRight;
-        proiettile.yUp = spawn.yUp;
+        // proiettile.xLeft = spawn.xLeft;
+        // proiettile.xRight = spawn.xRight;
+        // proiettile.yUp = spawn.yUp;
         //  - (H_TANE + H_SPONDA_SUPERIORE);
-        proiettile.yDown = proiettile.yUp;
+        proiettile.yDown = proiettile.yUp = spawn.yUp;
 
         proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
         dir = spawn.corsia;
 
         if(dir == 1){
-            proiettile.xLeft = proiettile.xRight;
+            proiettile.xLeft = proiettile.xRight = spawn.xRight;
         } else if(dir == -1){
-            proiettile.xRight = proiettile.xLeft;
+            proiettile.xRight = proiettile.xLeft = spawn.xLeft;
         }
     }
-
-    proiettile.input = SparoCroc;
+    
 
     if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
         perror("Errore scrittura pipe proiettile");
     }
     
     proiettile.input = Movimento;
-    // FILE *filex;
-    // filex = fopen("proiettili.txt", "a");
-    // fprintf(filex, "Proiettile: %d %d %d %d %d %d\n", proiettile.xLeft, proiettile.xRight, proiettile.yUp, proiettile.yDown, proiettile.corsia, proiettile.id);
-    // fclose(filex);
-    
 
     while(1){
         proiettile.xLeft += dir;
@@ -43,7 +37,7 @@ void movProiettile(){
             perror("Errore scrittura pipe proiettile");
         }
         
-        usleep(100000);
+        usleep(65000);
     }
 }
 

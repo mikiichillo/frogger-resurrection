@@ -51,22 +51,6 @@ void funCoccodrillo(int indiceFiglio){
 
         if(rand()%PROB_SPARO_PROIETTILE == 0){
             croc.input = Sparo;
-
-            // Entity proiettile;
-            // proiettile.id = fork();
-            // if(proiettile.id == 0){
-            //     if(write(pipeproiettile[1], &proiettile, sizeof(proiettile)) == -1){
-            //         perror("Errore scrittura pipe proiettile");
-            //     }
-            //     movProiettile();
-            //     exit(0);
-            // } else if(proiettile.id < 0){
-            //     perror("Errore generazione processo Proiettile.\n");
-            //     exit(1);
-            // }
-            // if(write(pipeproiettile[1], &croc, sizeof(croc)) == -1){
-            //     perror("Errore scrittura pipe proiettile");
-            // }
         }
 
         if(write(pipefd[1], &croc, sizeof(croc)) == -1){
