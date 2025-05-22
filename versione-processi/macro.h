@@ -14,7 +14,7 @@
 
 #define N_VITE 5
 #define N_TANE 5
-#define MAX_DUR_MANCHE 1280 //durata massima manche in secondi
+#define MAX_DUR_MANCHE 180 //durata massima manche in secondi
 
 #define H_TANE 2
 #define H_SPONDA_SUPERIORE 2
@@ -41,7 +41,7 @@
 #define PAUSA 'p'
 #define ESCAPE 27
 
-#define PROB_SPARO_PROIETTILE 100 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
+#define PROB_SPARO_PROIETTILE 50 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
 
 
 typedef enum {Sponda = 8, TaneBkgd, Tane, TaneClosedBkgd, TaneClosed, Fiume, EndBkgd, WinColor, LoseColor, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataBkgd, GranataColor, ProiettileBkgd, ProiettileColor, Stats} Colori;

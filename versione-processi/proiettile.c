@@ -8,7 +8,8 @@ void movProiettile(){
     if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
         proiettile.xLeft = spawn.xLeft;
         proiettile.xRight = spawn.xRight;
-        proiettile.yUp = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
+        proiettile.yUp = spawn.yUp;
+        //  - (H_TANE + H_SPONDA_SUPERIORE);
         proiettile.yDown = proiettile.yUp;
 
         proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
@@ -42,7 +43,7 @@ void movProiettile(){
             perror("Errore scrittura pipe proiettile");
         }
         
-        usleep(55000);
+        usleep(100000);
     }
 }
 

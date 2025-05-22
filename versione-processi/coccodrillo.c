@@ -49,7 +49,7 @@ void funCoccodrillo(int indiceFiglio){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
         }
 
-        if(rand()%150 == 0){
+        if(rand()%PROB_SPARO_PROIETTILE == 0){
             croc.input = Sparo;
 
             // Entity proiettile;

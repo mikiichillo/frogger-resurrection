@@ -320,7 +320,7 @@ void gioco(){
                                                     if(write(pipeproiettile[1], &coccodrilli[i], sizeof(coccodrilli[i])) == -1){
                                                         perror("Errore scrittura pipe proiettile");
                                                     }
-                                                    
+
                                                     pidProiettili[j] = fork();
                                                     if(pidProiettili[j] == 0){
                                                         movProiettile();
@@ -412,29 +412,80 @@ void gioco(){
                     roundOver = true;
                 }
 
+                //Controllo collisione tra granate e proiettili
+                if(nProiettili > 0 && nGranate > 0){
+                    for (int i = 0; i < N_GRANATE; i++){
+                        for (int j = 0; j < MAX_PROIETTILI; j++){
+                            if(granataSparata && 
+                                !granataKilled[i] && !proiettiliKilled[j] &&
+                                granate[i].xLeft == proiettili[j].xLeft && granate[i].xRight == proiettili[j].xRight && 
+                                granate[i].yUp == proiettili[j].yUp && granate[i].yDown == proiettili[j].yDown){
+                                if(kill(pidGranate[i], SIGKILL) == -1){
+                                    perror("Errore uccisione granata in partita");
+                                    exit(1);
+                                }
+                                if(waitpid(pidGranate[i], NULL, 0) == -1){
+                                    perror("Errore waitpid granata");
+                                    exit(1);
+                                }
+                                if(kill(pidProiettili[i], SIGKILL) == -1){
+                                    perror("Errore uccisione proiettile in partita");
+                                    exit(1);
+                                }
+                                if(waitpid(pidProiettili[i], NULL, 0) == -1){
+                                    perror("Errore waitpid proiettile");
+                                    exit(1);
+                                }
 
+                                granataKilled[i] = true;
+                                proiettiliKilled[j] = true;
+
+                                points += EXPLOSION_POINTS;
+                                nGranate--;
+                                nProiettili--;
+                            }
+                        }
+                    }  
+                    //Controllo se si possono sparare altre granate
+                    if(nGranate == 0){
+                        granataSparata = false;
+                    }    
+                }
                 
                 // Controllo morte granata per uscita dallo schermo
                 if(granataSparata){
                     for (int i = 0; i < N_GRANATE; i++){
                         if((granate[i].xLeft < 0 || granate[i].xRight > COLS) && !granataKilled[i]){
-                            kill(pidGranate[i], SIGKILL);
-                            waitpid(pidGranate[i], NULL, 0);
+                            if(kill(pidGranate[i], SIGKILL) == -1){
+                                perror("Errore uccisione granata bordo");
+                                exit(1);
+                            }
+                            if(waitpid(pidGranate[i], NULL, 0) == -1){
+                                perror("Errore waitpid granata");
+                                exit(1);
+                            }
                             nGranate--;
                             granataKilled[i] = true;
                         }
-                        if(nGranate == 0){
-                            granataSparata = false;
-                        }
                     }
+                    //Controllo se si possono sparare altre granate
+                    if(nGranate == 0){
+                        granataSparata = false;
+                    }    
                 }
 
                 // Controllo morte proiettile per uscita dallo schermo
                 if(nProiettili > 0){
                     for (int i = 0; i < MAX_PROIETTILI; i++){
                         if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
-                            kill(pidProiettili[i], SIGKILL);
-                            waitpid(pidProiettili[i], NULL, 0);
+                            if(kill(pidProiettili[i], SIGKILL) == -1){
+                                perror("Errore uccisione proiettile bordo");
+                                exit(1);
+                            }
+                            if(waitpid(pidProiettili[i], NULL, 0) == -1){
+                                perror("Errore waitpid proiettile");
+                                exit(1);
+                            }
                             nProiettili--;
                             proiettiliKilled[i] = true;
                         }
@@ -442,22 +493,17 @@ void gioco(){
                 }
                     
 
-                //Controllo collisione tra granate e proiettili
-                // if(nProiettili > 0 && nGranate > 0){
-                //     for (int i = 0; i < N_GRANATE; i++){
-                //         for (int j = 0; j < MAX_PROIETTILI; j++){
-                //             if(granate[i].xLeft >= proiettili[j].xLeft && granate[i].xRight <= proiettili[j].xRight && granate[i].yUp == proiettili[j].yUp && granate[i].yDown == proiettili[j].yDown){
-                //                 kill(pidGranate[i], SIGKILL);
-                //                 waitpid(pidGranate[i], NULL, 0);
-                //                 kill(pidProiettili[j], SIGKILL);
-                //                 waitpid(pidProiettili[j], NULL, 0);
-                //                 points += EXPLOSION_POINTS;
-                //                 nGranate--;
-                //                 nProiettili--;
-                //             }
-                //         }
-                //     }
-                // }
+
+                //Controllo collisione tra rana e proiettili
+                for (int i = 0; i < MAX_PROIETTILI; i++){
+                    if(!proiettiliKilled[i] &&
+                        (proiettili[i].xLeft == rana.xLeft || proiettili[i].xRight == rana.xRight) && 
+                        (proiettili[i].yUp == rana.yUp || proiettili[i].yDown == rana.yDown)){
+                        dead = true;
+                        roundOver = true;
+                    }
+                }
+                
                 
                 
                 //Stampa dei coccodrilli nella direzione corretta
@@ -483,12 +529,12 @@ void gioco(){
 
                 //Stampa delle granate
                 for (int i = 0; i < N_GRANATE; i++){
-                    if(granataSparata){
+                    if(!granataKilled[i] && granataSparata){
                         printGranata(granate[i], fiume);
                     }
                 }            
 
-                for (int i = 0; i < nProiettili; i++){
+                for (int i = 0; i < MAX_PROIETTILI; i++){
                     if(!proiettiliKilled[i]){
                         printProiettile(proiettili[i], fiume);
                     }
@@ -503,8 +549,8 @@ void gioco(){
                 //Stampa statistiche
                 time(&actual);
                 t = MAX_DUR_MANCHE - (int)difftime(actual, start);
-                // mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
-                mvwprintw(stats, 1, 1, "nProiettili: %d, slot1:%d", nProiettili, proiettiliKilled[0]);
+                mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
+                // mvwprintw(stats, 1, 1, "nProiettili: %d, slot1:%d", nProiettili, proiettiliKilled[0]);
 
 
                 // Controllo morte rana
@@ -550,17 +596,43 @@ void gioco(){
 
 
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                kill(pidCoccodrilli[i], SIGKILL);
-                waitpid(pidCoccodrilli[i], NULL, 0);
+                if(kill(pidCoccodrilli[i], SIGKILL) == -1){
+                    perror("Errore uccisione coccodrillo post round");
+                    exit(1);
+                }
+                if(waitpid(pidCoccodrilli[i], NULL, 0) == -1){
+                    perror("Errore waitpid coccodrillo");
+                    exit(1);
+                }
             }
             if(granataSparata){
                 for (int i = 0; i < N_GRANATE; i++){
-                    if(!granataKilled[i]){
-                        kill(pidGranate[i], SIGKILL);
-                        waitpid(pidGranate[i], NULL, 0);
+                    if(granataKilled[i] == false){
+                        if(kill(pidGranate[i], SIGKILL) == -1){
+                            perror("Errore uccisione granata post round");
+                            exit(1);
+                        }
+                        if(waitpid(pidGranate[i], NULL, 0) == -1){
+                            perror("Errore waitpid granata");
+                            exit(1);
+                        }
+                        granataKilled[i] = true;
                     }
                 }
                 granataSparata = false;
+            }
+            for (int i = 0; i < MAX_PROIETTILI; i++){
+                if(!proiettiliKilled[i]){
+                    if(kill(pidProiettili[i], SIGKILL) == -1){
+                        perror("Errore uccisione proiettile post round");
+                        exit(1);
+                    }
+                    if(waitpid(pidProiettili[i], NULL, 0) == -1){
+                        perror("Errore waitpid proiettile");
+                        exit(1);
+                    }
+                    proiettiliKilled[i] = true;
+                }
             }
             
             
@@ -573,8 +645,14 @@ void gioco(){
             
         }
 
-        kill(pidRana, SIGKILL);
-        waitpid(pidRana, NULL, 0);
+        if(kill(pidRana, SIGKILL) == -1){
+            perror("Errore uccisione rana");
+            exit(1);
+        }
+        if(waitpid(pidRana, NULL, 0) == -1){
+            perror("Errore waitpid rana");
+            exit(1);
+        }
 
         //Pulizia di tutto lo schermo
         werase(taneWnd);
