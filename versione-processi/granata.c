@@ -6,22 +6,23 @@ void movGranata(){
     Entity spawn;
 
     if(read(pipegranata[0], &spawn, sizeof(spawn)) > 0){
-        granata.xLeft = spawn.xLeft;
-        granata.xRight = spawn.xRight;
-        granata.yUp = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
-        granata.yDown = granata.yUp;
+        granata.yUp = granata.yDown = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);
 
         granata.corsia = (granata.yDown - H_STATS_WD - 1) / 2;
         dir = spawn.corsia;
         
         if(dir == 1){
-            granata.xLeft = granata.xRight ;
+            granata.xLeft = granata.xRight = spawn.xRight;
         } else if(dir == -1){
-            granata.xRight = granata.xLeft;
+            granata.xRight = granata.xLeft = spawn.xLeft;
         }
     }
+
+    if(write(pipefd[1], &granata, sizeof(granata)) == -1){
+        perror("Errore scrittura pipe granata");
+    }
     
-    
+    granata.input = Movimento;
     
     while(1){
         granata.xLeft += dir;

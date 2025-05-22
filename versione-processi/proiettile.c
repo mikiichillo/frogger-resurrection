@@ -1,15 +1,11 @@
 #include "proiettile.h"
 
-void movProiettile(){
+void movProiettile(Entity spawn){
     Entity proiettile = {0, 0, 0, 0, 0, getpid(), None, Proiettile};
     int dir = 1;
-    Entity spawn;
+    // Entity spawn;
 
-    if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
-        // proiettile.xLeft = spawn.xLeft;
-        // proiettile.xRight = spawn.xRight;
-        // proiettile.yUp = spawn.yUp;
-        //  - (H_TANE + H_SPONDA_SUPERIORE);
+    // if(read(pipeproiettile[0], &spawn, sizeof(spawn)) > 0){
         proiettile.yDown = proiettile.yUp = spawn.yUp - (H_SPONDA_SUPERIORE + H_TANE);
 
         proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
@@ -20,8 +16,7 @@ void movProiettile(){
         } else if(dir == -1){
             proiettile.xRight = proiettile.xLeft = spawn.xLeft;
         }
-    }
-
+    // }
 
     if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
         perror("Errore scrittura pipe proiettile");
@@ -36,7 +31,6 @@ void movProiettile(){
         if(write(pipefd[1], &proiettile, sizeof(proiettile)) == -1){
             perror("Errore scrittura pipe proiettile");
         }
-        
         usleep(75000);
     }
 }

@@ -321,7 +321,7 @@ void gioco(){
 
                                                     pidProiettili[j] = fork();
                                                     if(pidProiettili[j] == 0){
-                                                        movProiettile();
+                                                        movProiettile(coccodrilli[i]);
                                                         exit(0);
                                                     } else if(pidProiettili[j] < 0){
                                                         perror("Errore generazione processo Proiettile.\n");

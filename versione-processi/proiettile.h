@@ -11,7 +11,7 @@
 */
 #define SPRITE_PROIETTILE "*"
 
-void movProiettile();
+void movProiettile(Entity spawn);
 
 void printProiettile(Entity proiettile, WINDOW *finestra);
 
