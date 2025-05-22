@@ -78,10 +78,11 @@ void movRana(){
 
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
-        if(write(pipefd[1], &rana, sizeof(rana))== -1){
-            perror("Errore scrittura pipe rana");
+        if(rana.input == None){
+            if(write(pipefd[1], &rana, sizeof(rana))== -1){
+                perror("Errore scrittura pipe rana");
+            }
         }
-        
     }
 
 }
