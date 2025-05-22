@@ -222,8 +222,6 @@ void gioco(){
             
             time(&start);   //Tempo inizio manche
 
-            FILE *filex;
-
             while(!roundOver && !quit){
 
                 //Pulizia di tutto lo schermo
@@ -497,8 +495,9 @@ void gioco(){
                 //Controllo collisione tra rana e proiettili
                 for (int i = 0; i < MAX_PROIETTILI; i++){
                     if(!proiettiliKilled[i] &&
-                        (proiettili[i].xLeft >= rana.xLeft && proiettili[i].xRight <= rana.xRight) && 
-                        (proiettili[i].yUp >= rana.yUp && proiettili[i].yDown <= rana.yDown)){
+                        (proiettili[i].xLeft >= rana.xLeft && proiettili[i].xLeft <= rana.xRight) && 
+                        (proiettili[i].yUp  >= rana.yUp - (H_SPONDA_SUPERIORE+H_TANE) && proiettili[i].yUp <= rana.yDown - (H_SPONDA_SUPERIORE+H_TANE)))
+                        {
                         dead = true;
                         roundOver = true;
                         idCoccodrillo = -1;
@@ -551,7 +550,8 @@ void gioco(){
                 time(&actual);
                 t = MAX_DUR_MANCHE - (int)difftime(actual, start);
                 mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
-                // mvwprintw(stats, 1, 1, "nProiettili: %d, slot1:%d", nProiettili, proiettiliKilled[0]);
+
+                
 
 
                 // Controllo morte rana

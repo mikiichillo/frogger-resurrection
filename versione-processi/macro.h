@@ -10,7 +10,7 @@
 
 #define N_GRANATE 2
 
-#define MAX_PROIETTILI 10
+#define MAX_PROIETTILI 15
 
 #define N_VITE 5
 #define N_TANE 5
@@ -41,7 +41,7 @@
 #define PAUSA 'p'
 #define ESCAPE 27
 
-#define PROB_SPARO_PROIETTILE 250 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
+#define PROB_SPARO_PROIETTILE 150 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
 
 
 typedef enum {Sponda = 8, TaneBkgd, Tane, TaneClosedBkgd, TaneClosed, Fiume, EndBkgd, WinColor, LoseColor, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataBkgd, GranataColor, ProiettileBkgd, ProiettileColor, Stats} Colori;
