@@ -325,7 +325,71 @@ void gioco(){
                 }
 
                 //Gestione della pausa
-                // if(rana.input == Pausa){}
+                if(rana.input == Pausa){
+                    while(read(pipefd[0], &temp, sizeof(temp)) > 0);
+                    for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+                        if(kill(pidCoccodrilli[i], SIGSTOP) == -1){
+                            perror("Errore pausa coccodrillo");
+                            exit(1);
+                        }
+                    }
+                    if(granataSparata){
+                        for (int i = 0; i < N_GRANATE; i++){
+                            if(granataKilled[i] == false){
+                                if(kill(pidGranate[i], SIGSTOP) == -1){
+                                    perror("Errore pausa granata");
+                                    exit(1);
+                                }
+                            }
+                        }
+                    }
+                    for (int i = 0; i < MAX_PROIETTILI; i++){
+                        if(!proiettiliKilled[i]){
+                            if(kill(pidProiettili[i], SIGSTOP) == -1){
+                                perror("Errore pausa proiettile");
+                                exit(1);
+                            }
+                        }
+                    }
+                    if(kill(pidRana, SIGSTOP) == -1){
+                        perror("Errore pausa rana");
+                        exit(1);
+                    }
+
+                    if (pausa() == ESCAPE){
+                        quit = true; endGame = true; gameOver = true; roundOver = true;
+                    }
+
+                    for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+                        if(kill(pidCoccodrilli[i], SIGCONT) == -1){
+                            perror("Errore ripartenza coccodrillo");
+                            exit(1);
+                        }
+                    }
+                    if(granataSparata){
+                        for (int i = 0; i < N_GRANATE; i++){
+                            if(granataKilled[i] == false){
+                                if(kill(pidGranate[i], SIGCONT) == -1){
+                                    perror("Errore ripartenza granata");
+                                    exit(1);
+                                }
+                            }
+                        }
+                    }
+                    for (int i = 0; i < MAX_PROIETTILI; i++){
+                        if(!proiettiliKilled[i]){
+                            if(kill(pidProiettili[i], SIGCONT) == -1){
+                                perror("Errore ripartenza proiettile");
+                                exit(1);
+                            }
+                        }
+                    }
+                    if(kill(pidRana, SIGCONT) == -1){
+                        perror("Errore ripartenza rana");
+                        exit(1);
+                    }
+                    rana.input = None;
+                }
 
                 //Gestione collisione tra rana e coccodrilli
                 if(idCoccodrillo == -1){

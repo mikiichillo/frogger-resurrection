@@ -85,3 +85,29 @@ int menu(){
     
     return scelta;
 }
+
+int pausa(){
+    const char *msg[N_RIGHE] = {"Gioco in pausa. Premi 'P' per continuare...\n",
+        "Premi 'ESC' per uscire..."};
+    int msg_len = strlen(msg[0]);
+
+    // Crea una nuova finestra larga quanto il messaggio, posizionata al centro
+    WINDOW *pause_win = newwin(2, msg_len, LINES / 2, 20);
+
+    // Visualizza il messaggio in grassetto nella finestra
+    wattron(pause_win, A_BOLD);
+    for (int i = 0; i < N_RIGHE; i++)
+    {
+        mvwprintw(pause_win, i, 0, "%s", msg[i]);
+    }
+    wattroff(pause_win, A_BOLD);
+    wrefresh(pause_win);
+
+    int c;
+    do{
+        c = getch();
+    } while(c != PAUSA && c != ESCAPE);
+
+    delwin(pause_win);
+    return c;
+}
