@@ -6,6 +6,7 @@ void funCoccodrillo(Corsia corsia){
     Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
+    pid_t pidProiettile;
     
     int dir, speed;
   
@@ -22,7 +23,7 @@ void funCoccodrillo(Corsia corsia){
     srand(time(NULL) ^ getpid());
     
     while (1){
-        croc.input = None;
+        croc.input = Movimento;
         
         //Sposto il coccodrillo
         if(dir == 1 || dir == -1){
@@ -42,6 +43,7 @@ void funCoccodrillo(Corsia corsia){
         if(rand()%PROB_SPARO_PROIETTILE == 0){
             croc.input = Sparo;
         }
+
 
         if(write(pipefd[1], &croc, sizeof(croc)) == -1){
             perror("Errore scrittura pipe coccodrillo.\n");

@@ -24,4 +24,5 @@ typedef struct{
     int id, x, y;
 } Start;
 
+
 #endif

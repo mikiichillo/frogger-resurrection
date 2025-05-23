@@ -41,17 +41,14 @@
 #define PAUSA 'p'
 #define ESCAPE 27
 
-#define PROB_SPARO_PROIETTILE 150 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
+#define PROB_SPARO_PROIETTILE 7 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
 
 
 typedef enum {Sponda = 8, TaneBkgd, Tane, TaneClosedBkgd, TaneClosed, Fiume, EndBkgd, WinColor, LoseColor, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataBkgd, GranataColor, ProiettileBkgd, ProiettileColor, Stats} Colori;
 typedef enum {None, Movimento, Sparo, SparoCroc, Pausa, Escape} tipoInput;
 
 extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo padre
-extern int pipecorsia[N_COCCODRILLI_MAX][2];   //Pipe inversa che comunica da processo padre a processi coccodrilli
 extern int piperana[2];     //Pipe inversa che comunica da processo padre a processo rana
-extern int pipegranata[2];
-extern int pipeproiettile[2];
 
 
 #endif
