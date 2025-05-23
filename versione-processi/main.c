@@ -576,9 +576,7 @@ void gioco(){
                 //Stampa statistiche
                 time(&actual);
                 t = MAX_DUR_MANCHE - (int)difftime(actual, start);
-                // mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
-
-                mvwprintw(stats, 1, 1, "nG: %d - nP: %d", nGranate, nProiettili);
+                mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
 
 
