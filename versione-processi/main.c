@@ -89,14 +89,11 @@ void gioco(){
         //Variabili utili al funzionamento del gioco
         Entity temp, rana;
         int dirCorsie[N_CORSIE];
-        int velCorsie[N_CORSIE] = {3, 2, 1, 4, 7, 4, 3, 1, 2, 3, 2};
+        int velCorsie[N_CORSIE] = {VEL_CORSIE};
+        
         bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
         int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
         time_t actual, start;
-        
-
-        //VARIABILI TEMPORANEE PER LAVORARE A CASO CHE POTREBBERO SERVIRE IN QUALCHE MODO, EVENTUALMENTE LE SPOSTIAMO DOPO
-        int x = 0, p = 0, spari = 0;
 
 
         //Inizializzazione direzione corsie
