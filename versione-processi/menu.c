@@ -153,7 +153,7 @@ void crediti(){
             "Sviluppato da:",
             "",
             "- Chillotti Michele (60/61/66441)",
-            "- Serra Diego (60/61/66...)",
+            "- Serra Diego (60/61/66505)",
             "",
             "Il progetto è stato realizzato per il corso di Sistemi Operativi",
             "per l'Università degli Studi di Cagliari",
