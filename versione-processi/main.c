@@ -102,8 +102,8 @@ void gioco(){
         int velCorsie[N_CORSIE] = {VEL_CORSIE};
         
         bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
-        int vite = N_VITE, points = 0, taneChiuse = 0, t, movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
-        time_t actual, start;
+        int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
+        time_t actual, start, pauseStart, pauseEnd;
 
 
         //Inizializzazione direzione corsie
@@ -209,6 +209,7 @@ void gioco(){
             }
                         
             time(&start);   //Tempo inizio manche
+            tP = MAX_DUR_MANCHE;
 
             while(!roundOver && !quit){
 
@@ -336,6 +337,7 @@ void gioco(){
                 //Gestione della pausa
                 if(rana.input == Pausa){
                     while(read(pipefd[0], &temp, sizeof(temp)) > 0);
+                    time(&pauseStart);
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                         if(kill(pidCoccodrilli[i], SIGSTOP) == -1){
                             perror("Errore pausa coccodrillo");
@@ -397,6 +399,9 @@ void gioco(){
                         perror("Errore ripartenza rana");
                         exit(1);
                     }
+                    time(&pauseEnd);
+                    start += pauseEnd - pauseStart;
+
                     rana.input = None;
                 }
 
@@ -527,7 +532,7 @@ void gioco(){
                         }
                     }
                 }
-                    
+
 
 
                 //Controllo collisione tra rana e proiettili
@@ -586,7 +591,8 @@ void gioco(){
 
                 //Stampa statistiche
                 time(&actual);
-                t = MAX_DUR_MANCHE - (int)difftime(actual, start);
+                t = MAX_DUR_MANCHE + totalPause - (int)difftime(actual, start);
+
                 mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
 

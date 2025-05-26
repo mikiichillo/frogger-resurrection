@@ -1,4 +1,4 @@
-a.out: clean main.o entities.o macro.o rana.o coccodrillo.o tane.o granata.o proiettile.o menu.o
+a.out: main.o entities.o macro.o rana.o coccodrillo.o tane.o granata.o proiettile.o menu.o
 	gcc main.o entities.o rana.o coccodrillo.o tane.o granata.o macro.o proiettile.o menu.o -lncurses -lpthread
 main.o: macro.h main.c
 	gcc -c main.c 
