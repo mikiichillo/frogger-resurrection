@@ -37,6 +37,7 @@ int menu(){
 
         int righe = sizeof(ascii) / sizeof(ascii[0]);
 
+        //Stampa del titolo
         wattron(stdscr, COLOR_PAIR(26));
         for (int i = 0; i < righe; i++) {
             mvwprintw(stdscr, i + 2, 10, "%s", ascii[i]);  // Riga + colonna per padding
@@ -47,13 +48,12 @@ int menu(){
 
         c = (int)getch();
         switch(c) {
-            case KEY_UP:  if(scelta - 1 >= Play){scelta--;} break;         
-            case KEY_DOWN: if(scelta + 1 <= Exit){scelta++;} break;
+            case KEY_UP:  if(scelta - 1 >= Play){scelta--;} else {scelta = Exit;} break;         
+            case KEY_DOWN: if(scelta + 1 <= Exit){scelta++;} else {scelta = Play;} break;
             case '\n': if(scelta >= Play && scelta <= Exit){check = false;} break;
             default: break;
         }
 
-        //Stampa del titolo
 
         //Stampa del menu
         char *string;
@@ -62,6 +62,12 @@ int menu(){
             switch(i){
                 case Play:
                     string = "Gioca";
+                    break;
+                case Comandi:
+                    string = "Comandi";
+                    break;
+                case Crediti:
+                    string = "Crediti";
                     break;
                 case Exit:
                     string = "Esci";
@@ -85,6 +91,96 @@ int menu(){
     
     return scelta;
 }
+
+void comandi(){
+    start_color();
+
+    werase(stdscr);
+    wrefresh(stdscr);
+
+    box(stdscr, ACS_VLINE, ACS_HLINE);
+
+        const char *ascii[] = {
+            "Comandi:",
+            "- Movimento: Frecce direzionali",
+            "- Sparo granate: Barra spaziatrice",
+            "- Pausa: Tasto P",
+            "- Fine partita: Tasto ESC",
+            "",
+            "Regole del gioco:",
+            "",
+            "L'obiettivo del gioco consiste nel condurre la rana",
+            "all'interno delle cinque tane.",
+            "Per farlo, la rana deve attraversare un fiume pieno",
+            "di insidie, evitando di far scadere il tempo.",
+            "La rana dovrà utilizzare i coccodrilli che si spostano",
+            "nel fiume come \"zattere\", stando attenta a non",
+            "annegare in acqua.",
+            "I coccodrilli, di tanto in tanto, spareranno dalla loro",
+            "bocca dei proiettili, che possono uccidere la rana.",
+            "Tuttavia, la rana può difendersi utilizzando delle granate",
+            "che, scontrandosi con i proiettili, li distruggeranno."
+        };
+
+        int righe = sizeof(ascii) / sizeof(ascii[0]);
+
+        //Stampa del titolo
+        for (int i = 0; i < righe; i++) {
+            mvwprintw(stdscr, i + 4, 11, "%s", ascii[i]);  // Riga + colonna per padding
+        }
+
+        mvwprintw(stdscr, LINES - 5, COLS/2 - 13, "> Premi ENTER per uscire <");
+
+
+    wrefresh(stdscr);
+    int c;
+    do
+    {
+        c = (int)getch();
+    } while (c != '\n');
+    
+}
+
+void crediti(){
+    start_color();
+
+    werase(stdscr);
+    wrefresh(stdscr);
+
+    box(stdscr, ACS_VLINE, ACS_HLINE);
+
+        const char *ascii[] = {
+            "Sviluppato da:",
+            "",
+            "- Chillotti Michele (60/61/66441)",
+            "- Serra Diego (60/61/66...)",
+            "",
+            "Il progetto è stato realizzato per il corso di Sistemi Operativi",
+            "per l'Università degli Studi di Cagliari",
+            "",
+            "",
+            "",
+            "Frogger Resurrection - v.1.0.0"
+        };
+
+        int righe = sizeof(ascii) / sizeof(ascii[0]);
+
+        //Stampa del titolo
+        for (int i = 0; i < righe; i++) {
+            mvwprintw(stdscr, i + 4, 11, "%s", ascii[i]);  // Riga + colonna per padding
+        }
+
+        mvwprintw(stdscr, LINES - 5, COLS/2 - 13, "> Premi ENTER per uscire <");
+
+
+    wrefresh(stdscr);
+    int c;
+    do
+    {
+        c = (int)getch();
+    } while (c != '\n');
+}
+
 
 int pausa(){
     const char *msg[N_RIGHE] = {"Gioco in pausa. Premi 'P' per continuare...\n",

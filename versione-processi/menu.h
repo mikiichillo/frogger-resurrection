@@ -6,9 +6,11 @@
 
 #define N_RIGHE 2
 
-typedef enum {Play, Exit} Scelte;
+typedef enum {Play, Comandi, Crediti, Exit} Scelte;
 
 int menu();
+void comandi();
+void crediti();
 int pausa();
 
 #endif

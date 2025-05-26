@@ -25,7 +25,17 @@ int main(){
     // noecho(); 
     curs_set(0); 
 
-    int scelta = menu();
+    int scelta;
+    
+    do{
+        scelta = menu();
+        if(scelta == Comandi)
+            comandi();
+        if(scelta == Crediti)
+            crediti();
+
+    } while (scelta != Play && scelta != Exit);
+    
 
     if(scelta == Play)
         gioco();
@@ -263,7 +273,9 @@ void gioco(){
                                 }
                                 break;
                             }
-                            case Escape: quit = true; endGame = true; gameOver = true; roundOver = true; break;
+                            case Escape: 
+                                quit = true; endGame = true; gameOver = true; roundOver = true; 
+                                break;
                             default:
                                 break;
                         }
@@ -330,13 +342,11 @@ void gioco(){
                             exit(1);
                         }
                     }
-                    if(granataSparata){
-                        for (int i = 0; i < N_GRANATE; i++){
-                            if(granataKilled[i] == false){
-                                if(kill(pidGranate[i], SIGSTOP) == -1){
-                                    perror("Errore pausa granata");
-                                    exit(1);
-                                }
+                    for (int i = 0; i < N_GRANATE; i++){
+                        if(!granataKilled[i]){
+                            if(kill(pidGranate[i], SIGSTOP) == -1){
+                                perror("Errore pausa granata");
+                                exit(1);
                             }
                         }
                     }
@@ -363,13 +373,11 @@ void gioco(){
                             exit(1);
                         }
                     }
-                    if(granataSparata){
-                        for (int i = 0; i < N_GRANATE; i++){
-                            if(granataKilled[i] == false){
-                                if(kill(pidGranate[i], SIGCONT) == -1){
-                                    perror("Errore ripartenza granata");
-                                    exit(1);
-                                }
+                    for (int i = 0; i < N_GRANATE; i++){
+                        if(!granataKilled[i]){
+                            if(kill(pidGranate[i], SIGCONT) == -1){
+                                perror("Errore ripartenza granata");
+                                exit(1);
                             }
                         }
                     }
@@ -465,6 +473,8 @@ void gioco(){
                                     perror("Errore waitpid proiettile");
                                     exit(1);
                                 }
+
+                                beep();
 
                                 granataKilled[i] = true;
                                 proiettiliKilled[j] = true;
