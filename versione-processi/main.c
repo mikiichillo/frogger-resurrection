@@ -178,7 +178,7 @@ void gioco(){
                 pidCoccodrilli[i] = fork();
                 
                 if(pidCoccodrilli[i] == 0){
-                    funCoccodrillo(msg);
+                    movCoccodrillo(msg);
                     exit(0);
                 } else if(pidCoccodrilli[i] < 0){
                     perror("Errore generazione processo Croc.\n");

@@ -21,7 +21,7 @@
 #define SPRITE_COCCODRILLO_UPPER_SX "______/o\\"
 #define SPRITE_COCCODRILLO_LOWER_SX "________|"
 
-void funCoccodrillo(Corsia corsia);
+void movCoccodrillo(Corsia corsia);
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);
 
 #endif
