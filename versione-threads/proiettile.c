@@ -1,0 +1,33 @@
+#include "proiettile.h"
+
+void movProiettile(Entity spawn){
+    Entity proiettile = {0, 0, 0, 0, 0, getpid(), None, Proiettile};
+    int dir = 1;
+
+    proiettile.yDown = proiettile.yUp = spawn.yUp - (H_SPONDA_SUPERIORE + H_TANE);
+
+    proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
+    dir = spawn.corsia;
+
+    if(dir == 1){
+        proiettile.xLeft = proiettile.xRight = spawn.xRight;
+    } else if(dir == -1){
+        proiettile.xRight = proiettile.xLeft = spawn.xLeft;
+    }
+    
+    proiettile.input = Movimento;
+
+    while(1){
+        proiettile.xLeft += dir;
+        proiettile.xRight += dir;
+
+        usleep(75000);
+        bufferIn(proiettile); //Inserisco il proiettile nel buffer per la stampa
+    }
+}
+
+void printProiettile(Entity proiettile, WINDOW *finestra){
+    wattron(finestra, COLOR_PAIR(ProiettileColor));
+    mvwprintw(finestra, proiettile.yUp, proiettile.xLeft, SPRITE_PROIETTILE);
+    wattroff(finestra, COLOR_PAIR(ProiettileColor));
+}
