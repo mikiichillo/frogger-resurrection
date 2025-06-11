@@ -3,10 +3,9 @@
 #include <time.h>
 
 void* movCoccodrillo(void* c){
-    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
+    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, (uintptr_t)pthread_self(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-    pid_t pidProiettile;
 
     Corsia* corsia = (Corsia*)c;
     
@@ -22,7 +21,7 @@ void* movCoccodrillo(void* c){
     croc.corsia = corsia->nCorsia;
 
 
-    srand(time(NULL) ^ getpid());
+    srand(time(NULL) ^ (uintptr_t)pthread_self());
     
     while (1){
         croc.input = Movimento;
