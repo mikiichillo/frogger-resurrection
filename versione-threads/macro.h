@@ -56,13 +56,20 @@
 typedef enum {Sponda = 8, TaneBkgd, Tane, TaneClosedBkgd, TaneClosed, Fiume, EndBkgd, WinColor, LoseColor, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataBkgd, GranataColor, ProiettileBkgd, ProiettileColor, Stats} Colori;
 
 
-sem_t semLiberi, semOccupati;
+extern sem_t semLiberi, semOccupati, semRanaLibero, semRanaOccupato;
 
-Entity buffer[N_THREADS];
-int in, out;
-pthread_mutex_t mutex;
+extern Entity buffer[N_THREADS];
+extern int in, out;
+extern pthread_mutex_t mutex, mutexRana;
 
-void bufferIn(Entity aux);
-Entity bufferOut();
+extern void bufferIn(Entity aux);
+extern Entity bufferOut();
+
+extern void ranaIn(Entity rana);
+extern Entity ranaOut();
+
+extern Entity ranaOnCroc;
+extern bool ranaOnCrocBool;
+extern bool killRana;
 
 #endif

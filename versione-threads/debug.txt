@@ -1,0 +1,6282 @@
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y
+ranaIn
+ranaIn 2
+x
+ranaOut
+ranaOut 2
+y

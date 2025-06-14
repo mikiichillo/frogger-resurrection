@@ -1,7 +1,7 @@
 #include "granata.h"
 
 void movGranata(Entity spawn){
-    Entity granata = {-1, -1, -1, -1, 0, getpid(), None, Granata};
+    Entity granata = {-1, -1, -1, -1, 0, pthread_self(), None, Granata};
     int dir = 1;
 
     granata.yUp = granata.yDown = spawn.yUp - (H_TANE + H_SPONDA_SUPERIORE);

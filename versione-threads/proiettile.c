@@ -1,7 +1,7 @@
 #include "proiettile.h"
 
 void movProiettile(Entity spawn){
-    Entity proiettile = {0, 0, 0, 0, 0, getpid(), None, Proiettile};
+    Entity proiettile = {0, 0, 0, 0, 0, pthread_self(), None, Proiettile};
     int dir = 1;
 
     proiettile.yDown = proiettile.yUp = spawn.yUp - (H_SPONDA_SUPERIORE + H_TANE);

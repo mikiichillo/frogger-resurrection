@@ -1,7 +1,7 @@
 #include "rana.h"
 
 void* movRana(){
-    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, 0, getpid(), None, Rana}, temp;
+    Entity rana = {(COLS/2 - LUNGHEZZA_RANA/2), rana.xLeft+LUNGHEZZA_RANA-1, LINES - 5, rana.yUp+ALTEZZA_RANA-1, 0, pthread_self(), None, Rana}, temp;
     int c, dir = 0, speed = 0;
     int x, y;
 
@@ -14,7 +14,18 @@ void* movRana(){
         rana.input = None;
         
         // Lettura eventuale aggiornamento posizione dal padre
-        Entity nuovaRana;
+        if(ranaOnCrocBool){
+            Entity nuovaRana;
+
+            nuovaRana = ranaOut();
+            
+            rana.xLeft = nuovaRana.xLeft;
+            rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+            rana.yUp = nuovaRana.yUp;
+            rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
+
+            ranaOnCrocBool = false;
+        }
         
         c = (int)getch();
         switch(c) {
@@ -30,6 +41,10 @@ void* movRana(){
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
         bufferIn(rana); //Inserisco la rana nel buffer per la stampa
+
+        if(killRana){
+            exit(0);
+        }
     }
 
 }

@@ -17,7 +17,8 @@ typedef struct{
 } Corsia;
 
 typedef struct {
-    int xLeft, xRight, yUp, yDown, corsia, id;
+    int xLeft, xRight, yUp, yDown, corsia;
+    pthread_t id;
     tipoInput input;
     entityType type;
 } Entity;
@@ -26,5 +27,9 @@ typedef struct{
     int id, x, y;
 } Start;
 
+typedef struct {
+    pthread_t id;
+    bool kill;
+} KillInput;
 
 #endif

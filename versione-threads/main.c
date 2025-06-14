@@ -6,6 +6,7 @@
 #include "granata.h"
 #include "proiettile.h"
 #include "menu.h"
+#include "macro.h"
 
 void gioco();
 
@@ -94,9 +95,11 @@ void gioco(){
         int velCorsie[N_CORSIE] = {VEL_CORSIE};
         
         bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
-        int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, idCoccodrillo = -1, nGranate = 0;
+        int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, nGranate = 0;
+        pthread_t idCoccodrillo = -1;
         time_t actual, start, pauseStart, pauseEnd;
 
+        int x = 0;
 
         //Inizializzazione direzione corsie
         dirCorsie[0] = rand()%2; // 0 corrisponde ad andare verso sinistra (verrà poi modificato in -1), 1 verso destra
@@ -119,15 +122,18 @@ void gioco(){
 
         //Inizializzazione semafori
         pthread_mutex_init(&mutex, NULL);
+        pthread_mutex_init(&mutexRana, NULL);
         sem_init(&semLiberi, 0, N_THREADS);
         sem_init(&semOccupati, 0, 0);
+        sem_init(&semRanaLibero, 0, 1);
+        sem_init(&semRanaOccupato, 0, 0);
 
         pthread_t id[N_THREADS] = {0};
 
         //Inizializzazione processo rana
         // pthread_t threadRana;
         int idRana;
-        pthread_create(&id[0], NULL, &movRana, NULL);
+        pthread_create(&id[0], NULL, movRana, NULL);
         
         while(!gameOver && !win && !quit){
             roundOver = false;
@@ -139,6 +145,11 @@ void gioco(){
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
             rana.yUp = LINES - 5;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
+
+            ranaOnCroc = rana;
+
+            
+            killRana = false;
             
             
 
@@ -165,9 +176,13 @@ void gioco(){
                 msg[i].yStart = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
 
                 
-                pthread_create(&id[i+1], NULL, &movCoccodrillo, &msg[i]);
+                pthread_create(&id[i+1], NULL, movCoccodrillo, &msg[i]);
+                coccodrilli[i].id = id[i+1];
                 
                 nCoccodrilliCorsia[i%N_CORSIE]++;
+
+                killCoccodrillo[i].id = coccodrilli[i].id;
+                killCoccodrillo[i].kill = false;
             }
 
 
@@ -184,7 +199,7 @@ void gioco(){
             int nProiettili = 0;
 
             for (int i = 0; i < MAX_PROIETTILI; i++){
-                proiettili[i].id = -1;
+                // proiettili[i].id = -1;
             }
             for (int i = 0; i < MAX_PROIETTILI; i++) {
                 proiettiliKilled[i] = true;
@@ -266,7 +281,7 @@ void gioco(){
                     }
                 } else if(temp.type == Coccodrillo){
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                        if(temp.id == coccodrilli[i].id || coccodrilli[i].id == 0){
+                        if(pthread_equal(temp.id, coccodrilli[i].id)){
                             coccodrilli[i] = temp;
                             // switch (coccodrilli[i].input){
                             //     case Sparo: {
@@ -403,9 +418,13 @@ void gioco(){
                     }
                 }
 
-                if(idCoccodrillo != -1){
+                if(idCoccodrillo != -1 && !ranaOnCrocBool){
+                    
                     rana.xLeft = coccodrilli[idCoccodrillo].xLeft + movOnCoccodrillo;
                     rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+                    rana.yUp = coccodrilli[idCoccodrillo].yUp;
+                    rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
+
 
                     if(rana.xLeft < 0 || rana.xRight > COLS){
                         dead = true;
@@ -413,9 +432,8 @@ void gioco(){
                         idCoccodrillo = -1;
                     }
 
-                    // if(write(piperana[1], &rana, sizeof(rana)) == -1){
-                    //     perror("Errore scrittura pipe rana");
-                    // }
+                    ranaIn(rana);
+                    ranaOnCrocBool = true;
                 }
 
                 
@@ -577,8 +595,9 @@ void gioco(){
                 time(&actual);
                 t = MAX_DUR_MANCHE + totalPause - (int)difftime(actual, start);
 
-                mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
+                if(rana.input == Movimento) x = t;
 
+                mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
 
                 // Controllo morte rana
@@ -623,16 +642,9 @@ void gioco(){
             roundOver = false;
 
 
-            // for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-            //     if(kill(pidCoccodrilli[i], SIGKILL) == -1){
-            //         perror("Errore uccisione coccodrillo post round");
-            //         exit(1);
-            //     }
-            //     if(waitpid(pidCoccodrilli[i], NULL, 0) == -1){
-            //         perror("Errore waitpid coccodrillo");
-            //         exit(1);
-            //     }
-            // }
+            for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+                killCoccodrillo[i].kill = true;
+            }
             // if(granataSparata){
             //     for (int i = 0; i < N_GRANATE; i++){
             //         if(granataKilled[i] == false){
@@ -674,10 +686,7 @@ void gioco(){
             
         }
 
-        // if(kill(pidRana, SIGKILL) == -1){
-        //     perror("Errore uccisione rana");
-        //     exit(1);
-        // }
+        killRana = true;
         // if(waitpid(pidRana, NULL, 0) == -1){
         //     perror("Errore waitpid rana");
         //     exit(1);

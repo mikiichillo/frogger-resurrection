@@ -1,10 +1,13 @@
 #include "macro.h"
 
-sem_t semLiberi, semOccupati;
+sem_t semLiberi, semOccupati, semRanaLibero, semRanaOccupato;
 
 Entity buffer[N_THREADS];
 int in = 0, out = 0;
-pthread_mutex_t mutex;
+pthread_mutex_t mutex, mutexRana;
+
+Entity ranaOnCroc;
+bool ranaOnCrocBool = false;
 
 void bufferIn(Entity aux) {
     sem_wait(&semLiberi);        // Aspetta che ci sia spazio nel buffer
@@ -25,5 +28,26 @@ Entity bufferOut() {
 
     pthread_mutex_unlock(&mutex); // Rilascia il mutex
     sem_post(&semLiberi);        // Incrementa il contatore di slot liberi
+    return item;
+}
+
+void ranaIn(Entity rana) {
+    sem_wait(&semRanaLibero);        // Aspetta che ci sia spazio nel buffer
+    pthread_mutex_lock(&mutexRana);  // Accesso esclusivo al buffer
+    
+    ranaOnCroc = rana;
+    
+    pthread_mutex_unlock(&mutexRana); // Rilascia il mutex
+    sem_post(&semRanaOccupato);      // Incrementa il contatore di elementi occupati
+}
+Entity ranaOut() {
+    sem_wait(&semRanaOccupato);      // Aspetta che ci sia almeno un elemento nel buffer
+    pthread_mutex_lock(&mutexRana);  // Accesso esclusivo al buffer
+
+    Entity item = ranaOnCroc;
+
+    pthread_mutex_unlock(&mutexRana); // Rilascia il mutex
+    sem_post(&semRanaLibero);        // Incrementa il contatore di slot liberi
+
     return item;
 }

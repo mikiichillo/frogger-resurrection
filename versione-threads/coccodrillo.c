@@ -3,7 +3,7 @@
 #include <time.h>
 
 void* movCoccodrillo(void* c){
-    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, (uintptr_t)pthread_self(), None, Coccodrillo};
+    Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, pthread_self(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
 
@@ -47,6 +47,13 @@ void* movCoccodrillo(void* c){
 
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
         bufferIn(croc); //Inserisco il coccodrillo nel buffer per la stampa
+
+        for (int i = 0; i < N_COCCODRILLI_MAX; i++){
+            if(pthread_equal(killCoccodrillo[i].id, croc.id) && killCoccodrillo[i].kill){
+                exit(0);
+            }
+        }
+        
     }
     
 }

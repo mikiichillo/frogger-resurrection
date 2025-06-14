@@ -17,4 +17,6 @@
 void* movRana();
 void printRana(Entity rana, WINDOW *finestra, int distance);
 
+
+
 #endif
