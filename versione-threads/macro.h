@@ -69,7 +69,6 @@ extern void ranaIn(Entity rana);
 extern Entity ranaOut();
 
 extern Entity ranaOnCroc;
-extern bool ranaOnCrocBool;
-extern bool killRana;
+extern bool ranaOnCrocBool, startManche;
 
 #endif

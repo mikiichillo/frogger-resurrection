@@ -24,6 +24,4 @@
 void* movCoccodrillo(void* corsia);
 void printCoccodrillo(Entity croc, WINDOW *finestra, int numCorsie, int dirCorsie[numCorsie]);
 
-extern KillInput killCoccodrillo[N_COCCODRILLI_MAX];
-
 #endif

@@ -7,7 +7,8 @@ int in = 0, out = 0;
 pthread_mutex_t mutex, mutexRana;
 
 Entity ranaOnCroc;
-bool ranaOnCrocBool = false;
+bool ranaOnCrocBool = false, startManche = false;
+
 
 void bufferIn(Entity aux) {
     sem_wait(&semLiberi);        // Aspetta che ci sia spazio nel buffer

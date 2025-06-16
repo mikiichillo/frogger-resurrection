@@ -14,17 +14,19 @@ void* movRana(){
         rana.input = None;
         
         // Lettura eventuale aggiornamento posizione dal padre
-        if(ranaOnCrocBool){
+        if(startManche || (ranaOnCrocBool && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE))){
             Entity nuovaRana;
 
             nuovaRana = ranaOut();
-            
+
             rana.xLeft = nuovaRana.xLeft;
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
             rana.yUp = nuovaRana.yUp;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
 
             ranaOnCrocBool = false;
+            startManche = false;
+            
         }
         
         c = (int)getch();
@@ -41,10 +43,6 @@ void* movRana(){
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
         bufferIn(rana); //Inserisco la rana nel buffer per la stampa
-
-        if(killRana){
-            exit(0);
-        }
     }
 
 }

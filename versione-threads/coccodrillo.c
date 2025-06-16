@@ -48,12 +48,6 @@ void* movCoccodrillo(void* c){
         usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
         bufferIn(croc); //Inserisco il coccodrillo nel buffer per la stampa
 
-        for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-            if(pthread_equal(killCoccodrillo[i].id, croc.id) && killCoccodrillo[i].kill){
-                exit(0);
-            }
-        }
-        
     }
     
 }
