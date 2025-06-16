@@ -1,10 +1,10 @@
 #include "granata.h"
 
-void* movGranata(void* s){
+void* movGranata(void* aux){
     Entity granata = {-1, -1, -1, -1, 0, pthread_self(), None, Granata};
     int dir = 1;
 
-    Entity* spawn = (Entity*)s;
+    Entity* spawn = (Entity*) aux;
 
     granata.yUp = granata.yDown = spawn->yUp - (H_TANE + H_SPONDA_SUPERIORE);
 
@@ -20,14 +20,7 @@ void* movGranata(void* s){
     granata.input = Movimento;
 
     while(1){
-
-        pthread_mutex_lock(&mutex);
-        while(pausaOn){
-            // Attende che venga segnalata la ripresa
-            pthread_cond_wait(&cond, &mutex);
-        }
-        pthread_mutex_unlock(&mutex);
-
+        
         granata.xLeft += dir;
         granata.xRight += dir;
         

@@ -133,7 +133,10 @@ void gioco(){
         // //Inizializzazione processo rana
         pthread_t threadRana;
         killRana = false;
-        pthread_create(&threadRana, NULL, movRana, NULL);
+        if(pthread_create(&threadRana, NULL, movRana, NULL) != 0){
+            perror("Errore generazione thread Rana.\n");
+            exit(1);
+        }
         rana.id = threadRana;
         
         while(!gameOver && !win && !quit){
@@ -174,8 +177,12 @@ void gioco(){
                 }
                 msg[i].yStart = (H_TANE + H_SPONDA_SUPERIORE) + (i%N_CORSIE)*2;
 
+
+                if(pthread_create(&threadCoccodrilli[i], NULL, movCoccodrillo, &msg[i]) != 0){
+                    perror("Errore generazione thread Croc.\n");
+                    exit(1);
+                }
                 
-                pthread_create(&threadCoccodrilli[i], NULL, movCoccodrillo, &msg[i]);
                 coccodrilli[i].id = threadCoccodrilli[i];
                 
                 nCoccodrilliCorsia[i%N_CORSIE]++;
@@ -190,9 +197,9 @@ void gioco(){
             bool granataKilled[N_GRANATE] = {true};
 
             // Proiettili
-            pthread_t threadProiettili[MAX_PROIETTILI] = {0};
+            pthread_t threadProiettili[MAX_PROIETTILI];
             Entity proiettili[MAX_PROIETTILI];
-            bool proiettiliKilled[MAX_PROIETTILI] = {true, true, true, true, true, true, true, true, true, true};
+            bool proiettiliKilled[MAX_PROIETTILI] = {true};
             int nProiettili = 0;
 
             for (int i = 0; i < MAX_PROIETTILI; i++){
@@ -239,21 +246,22 @@ void gioco(){
                         }
                         case Sparo: {
                             if(!granataSparata){
-                                Entity aux = rana;
-                                aux.corsia = 1;   
+                                Entity aux[N_GRANATE];
+                                for(int i = 0; i < N_GRANATE; i++){
+                                    aux[i] = rana;
+                                }
+                                aux[0].corsia = 1;   
+                                aux[1].corsia = -1;
 
                                 //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire alle due granate di doversi 
                                 //spostare in due direzioni diverse
                                 for (int i = 0; i < N_GRANATE; i++){
-                                    if(pthread_create(threadGranate[i], NULL, movGranata, &aux) != 0){
+                                    if(pthread_create(&threadGranate[i], NULL, movGranata, &aux[i]) != 0){
                                         perror("Errore generazione processo Granata.\n");
                                         exit(1);
                                     }
                                     granate[i].id = threadGranate[i];
 
-                                    if(aux.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
-                                        aux.corsia = -1;
-                                    }
                                     nGranate++;
                                     granataKilled[i] = false;
 
@@ -274,49 +282,45 @@ void gioco(){
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                         if(pthread_equal(temp.id, coccodrilli[i].id)){
                             coccodrilli[i] = temp;
-                            // switch (coccodrilli[i].input){
-                            //     case Sparo: {
-                            //         //Controllo se il coccodrillo ha sparato un proiettile
-                            //         bool sparo = false;
-                            //         if(nProiettili < MAX_PROIETTILI){
-                            //             for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
-                            //                 if(proiettiliKilled[j]){
+                            switch (coccodrilli[i].input){
+                                // case Sparo: {
+                                //     //Controllo se il coccodrillo ha sparato un proiettile
+                                //     bool sparo = false;
+                                //     if(nProiettili < MAX_PROIETTILI){
+                                //         for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
+                                //             if(proiettiliKilled[j]){
 
-                            //                     int aux = coccodrilli[i].corsia;
-                            //                     coccodrilli[i].corsia = dirCorsie[coccodrilli[i].corsia];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
-                            //                     nProiettili++;
-                            //                     sparo = true;
+                                //                 int aux = coccodrilli[i].corsia;
+                                //                 coccodrilli[i].corsia = dirCorsie[coccodrilli[i].corsia];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
+                                //                 nProiettili++;
+                                //                 sparo = true;
                                                 
-                            //                     pidProiettili[j] = fork();
-                            //                     if(pidProiettili[j] == 0){
-                            //                         movProiettile(coccodrilli[i]);
-                            //                         exit(0);
-                            //                     } else if(pidProiettili[j] < 0){
-                            //                         perror("Errore generazione processo Proiettile.\n");
-                            //                         exit(1);
-                            //                     }
-                            //                     proiettili[j].id = pidProiettili[j];
-                            //                     proiettiliKilled[j] = false;
-                            //                     coccodrilli[i].corsia = aux;
-                            //                 }
-                            //             }
-                            //         }
-                            //         break;
-                            //     }
-                            //     default:
-                            //         break;
-                            // }
+                                //                 if(pthread_create(&threadProiettili[j], NULL, movGranata, &coccodrilli[i]) != 0){
+                                //                     perror("Errore generazione thread Proiettile.\n");
+                                //                     exit(1);
+                                //                 }
+                                //                 proiettili[j].id = threadProiettili[j];
+                                //                 proiettiliKilled[j] = false;
+                                //                 coccodrilli[i].corsia = aux;
+                                //             }
+                                //         }
+                                //     }
+                                //     break;
+                                // }
+                                default:
+                                    break;
+                            }
                         }
                     }
                 } else if(temp.type == Granata){
                     for (int i = 0; i < N_GRANATE; i++){
-                        if(temp.id == granate[i].id || granate[i].id == 0){
+                        if(pthread_equal(temp.id, granate[i].id)){
                             granate[i] = temp;
                         }
                     }
                 } else if(temp.type == Proiettile){
                     for (int i = 0; i < MAX_PROIETTILI; i++){
-                        if(temp.id == proiettili[i].id && !proiettiliKilled[i]){
+                        if(pthread_equal(temp.id, proiettili[i].id)){
                             proiettili[i] = temp;
                         }
                     }
@@ -326,16 +330,16 @@ void gioco(){
                 //Gestione della pausa
                 if(rana.input == Pausa){
                     //Inizio pausa
-                    rana.input = None;
                     time(&pauseStart);
-
+                    
                     pthread_mutex_lock(&mutex);
                     pausaOn = true;
                     pthread_mutex_unlock(&mutex);
-
+                    
                     if (pausa() == ESCAPE){
                         quit = true; endGame = true; gameOver = true; roundOver = true;
                     }
+                    rana.input = None;
                     
                     //Fine pausa
                     pthread_mutex_lock(&mutex);
@@ -406,79 +410,80 @@ void gioco(){
                 }
 
                 //Controllo collisione tra granate e proiettili
-                // if(nProiettili > 0 && nGranate > 0){
-                //     for (int i = 0; i < N_GRANATE; i++){
-                //         for (int j = 0; j < MAX_PROIETTILI; j++){
-                //             if(granataSparata && 
-                //                 !granataKilled[i] && !proiettiliKilled[j] &&
-                //                 granate[i].xLeft == proiettili[j].xLeft && granate[i].xRight == proiettili[j].xRight && 
-                //                 granate[i].yUp == proiettili[j].yUp && granate[i].yDown == proiettili[j].yDown){
-                //                 if(kill(pidGranate[i], SIGKILL) == -1){
-                //                     perror("Errore uccisione granata in partita");
-                //                     exit(1);
-                //                 }
-                //                 if(waitpid(pidGranate[i], NULL, 0) == -1){
-                //                     perror("Errore waitpid granata");
-                //                     exit(1);
-                //                 }
-                //                 if(kill(pidProiettili[j], SIGKILL) == -1){
-                //                     perror("Errore uccisione proiettile in partita");
-                //                     exit(1);
-                //                 }
-                //                 if(waitpid(pidProiettili[j], NULL, 0) == -1){
-                //                     perror("Errore waitpid proiettile");
-                //                     exit(1);
-                //                 }
+                if(nProiettili > 0 && nGranate > 0){
+                    for (int i = 0; i < N_GRANATE; i++){
+                        for (int j = 0; j < MAX_PROIETTILI; j++){
+                            if(granataSparata && 
+                                !granataKilled[i] && !proiettiliKilled[j] &&
+                                granate[i].xLeft == proiettili[j].xLeft && granate[i].xRight == proiettili[j].xRight && 
+                                granate[i].yUp == proiettili[j].yUp && granate[i].yDown == proiettili[j].yDown){
+                                
+                                if(pthread_cancel(threadGranate[i]) != 0){
+                                    perror("Errore uccisione granata in partita");
+                                    exit(1);
+                                }
+                                if(pthread_join(threadGranate[i], NULL) != 0){
+                                    perror("Errore join granata");
+                                    exit(1);
+                                }
+                                if(pthread_cancel(threadProiettili[i])!= 0){
+                                    perror("Errore uccisione proiettile in partita");
+                                    exit(1);
+                                }
+                                if(pthread_join(threadProiettili[i], NULL)!= 0){
+                                    perror("Errore join proiettile bordo");
+                                    exit(1);
+                                }
 
-                //                 beep();
+                                beep();
 
-                //                 granataKilled[i] = true;
-                //                 proiettiliKilled[j] = true;
+                                granataKilled[i] = true;
+                                proiettiliKilled[j] = true;
 
-                //                 points += EXPLOSION_POINTS;
-                //                 nGranate--;
-                //                 nProiettili--;
-                //             }
-                //         }
-                //     }     
-                // }
+                                points += EXPLOSION_POINTS;
+                                nGranate--;
+                                nProiettili--;
+                            }
+                        }
+                    }     
+                }
                 
                 // Controllo morte granata per uscita dallo schermo
-                // if(granataSparata){
-                //     for (int i = 0; i < N_GRANATE; i++){
-                //         if((granate[i].xLeft < 0 || granate[i].xRight > COLS) && !granataKilled[i] && granate[i].xLeft != -3){
-                //             if(kill(pidGranate[i], SIGKILL) == -1){
-                //                 perror("Errore uccisione granata bordo");
-                //                 exit(1);
-                //             }
-                //             if(waitpid(pidGranate[i], NULL, 0) == -1){
-                //                 perror("Errore waitpid granata");
-                //                 exit(1);
-                //             }
-                //             nGranate--;
-                //             granataKilled[i] = true;
-                //             granate[i].xLeft = granate[i].xRight = -3;
-                //         }
-                //     }  
-                // }
+                if(granataSparata){
+                    for (int i = 0; i < N_GRANATE; i++){
+                        if((granate[i].xLeft < 0 || granate[i].xRight > COLS) && !granataKilled[i] && granate[i].xLeft != -3){
+                            if(pthread_cancel(threadGranate[i]) != 0){
+                                perror("Errore uccisione granata bordo");
+                                exit(1);
+                            }
+                            if(pthread_join(threadGranate[i], NULL) != 0){
+                                perror("Errore join granata");
+                                exit(1);
+                            }
+                            nGranate--;
+                            granataKilled[i] = true;
+                            granate[i].xLeft = granate[i].xRight = -3;
+                        }
+                    }
+                }
 
                 // Controllo morte proiettile per uscita dallo schermo
-                // if(nProiettili > 0){
-                //     for (int i = 0; i < MAX_PROIETTILI; i++){
-                //         if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
-                //             if(kill(pidProiettili[i], SIGKILL) == -1){
-                //                 perror("Errore uccisione proiettile bordo");
-                //                 exit(1);
-                //             }
-                //             if(waitpid(pidProiettili[i], NULL, 0) == -1){
-                //                 perror("Errore waitpid proiettile bordo");
-                //                 exit(1);
-                //             }
-                //             nProiettili--;
-                //             proiettiliKilled[i] = true;
-                //         }
-                //     }
-                // }
+                if(nProiettili > 0){
+                    for (int i = 0; i < MAX_PROIETTILI; i++){
+                        if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
+                            if(pthread_cancel(threadProiettili[i])!= 0){
+                                perror("Errore uccisione proiettile bordo");
+                                exit(1);
+                            }
+                            if(pthread_join(threadProiettili[i], NULL)!= 0){
+                                perror("Errore join proiettile bordo");
+                                exit(1);
+                            }
+                            nProiettili--;
+                            proiettiliKilled[i] = true;
+                        }
+                    }
+                }
 
 
 
@@ -577,40 +582,46 @@ void gioco(){
             
 
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                pthread_cancel(coccodrilli[i].id);
-                pthread_join(coccodrilli[i].id, NULL);
+                if(pthread_cancel(coccodrilli[i].id) != 0){
+                    perror("Errore uccisione coccodrillo");
+                    exit(1);
+                }
+                if(pthread_join(coccodrilli[i].id, NULL) != 0){
+                    perror("Errore join coccodrillo");
+                    exit(1);
+                }
             }
             
-            // if(granataSparata){
-            //     for (int i = 0; i < N_GRANATE; i++){
-            //         if(granataKilled[i] == false){
-            //             if(kill(pidGranate[i], SIGKILL) == -1){
-            //                 perror("Errore uccisione granata post round");
-            //                 exit(1);
-            //             }
-            //             if(waitpid(pidGranate[i], NULL, 0) == -1){
-            //                 perror("Errore waitpid granata");
-            //                 exit(1);
-            //             }
-            //             granataKilled[i] = true;
-            //             nGranate--;
-            //         }
-            //     }
-            //     granataSparata = false;
-            // }
-            // for (int i = 0; i < MAX_PROIETTILI; i++){
-            //     if(!proiettiliKilled[i]){
-            //         if(kill(pidProiettili[i], SIGKILL) == -1){
-            //             perror("Errore uccisione proiettile post round");
-            //             exit(1);
-            //         }
-            //         if(waitpid(pidProiettili[i], NULL, 0) == -1){
-            //             perror("Errore waitpid proiettile");
-            //             exit(1);
-            //         }
-            //         proiettiliKilled[i] = true;
-            //     }
-            // }
+            if(granataSparata){
+                for (int i = 0; i < N_GRANATE; i++){
+                    if(granataKilled[i] == false){
+                        if(pthread_cancel(threadGranate[i]) != 0){
+                            perror("Errore uccisione granata in partita");
+                            exit(1);
+                        }
+                        if(pthread_join(threadGranate[i], NULL) != 0){
+                            perror("Errore join granata");
+                            exit(1);
+                        }
+                        granataKilled[i] = true;
+                        nGranate--;
+                    }
+                }
+                granataSparata = false;
+            }
+            for (int i = 0; i < MAX_PROIETTILI; i++){
+                if(!proiettiliKilled[i]){
+                    if(pthread_cancel(threadProiettili[i])!= 0){
+                        perror("Errore uccisione proiettile in partita");
+                        exit(1);
+                    }
+                    if(pthread_join(threadProiettili[i], NULL)!= 0){
+                        perror("Errore join proiettile bordo");
+                        exit(1);
+                    }
+                    proiettiliKilled[i] = true;
+                }
+            }
             
             ranaIsDead = true;
 
@@ -634,13 +645,16 @@ void gioco(){
                 win = true;
                 killRana = true;
             }
-            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
         }
-        
-        // pthread_cancel(rana.id);
-        
-        //pthread_join(threadRana, NULL);
+        if(pthread_cancel(rana.id) != 0){
+            perror("Errore uccisione rana");
+            exit(1);
+        }
+        if(pthread_join(threadRana, NULL) != 0){
+            perror("Errore join rana");
+            exit(1);
+        }
         
 
         //Pulizia di tutto lo schermo

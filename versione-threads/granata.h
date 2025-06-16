@@ -12,7 +12,7 @@
 #define SPRITE_GRANATA "@"
 
 
-void* movGranata(void* s);
+void* movGranata(void* aux);
 
 void printGranata(Entity granata, WINDOW *finestra);
 

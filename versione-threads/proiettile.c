@@ -1,18 +1,19 @@
 #include "proiettile.h"
 
-void movProiettile(Entity spawn){
+void* movProiettile(void* aux){
     Entity proiettile = {0, 0, 0, 0, 0, pthread_self(), None, Proiettile};
     int dir = 1;
 
-    proiettile.yDown = proiettile.yUp = spawn.yUp - (H_SPONDA_SUPERIORE + H_TANE);
+    Entity* spawn = (Entity*)aux;
+    proiettile.yDown = proiettile.yUp = spawn->yUp - (H_SPONDA_SUPERIORE + H_TANE);
 
     proiettile.corsia = (proiettile.yDown - H_STATS_WD - 1) / 2;
-    dir = spawn.corsia;
+    dir = spawn->corsia;
 
     if(dir == 1){
-        proiettile.xLeft = proiettile.xRight = spawn.xRight;
+        proiettile.xLeft = proiettile.xRight = spawn->xRight;
     } else if(dir == -1){
-        proiettile.xRight = proiettile.xLeft = spawn.xLeft;
+        proiettile.xRight = proiettile.xLeft = spawn->xLeft;
     }
     
     proiettile.input = Movimento;
