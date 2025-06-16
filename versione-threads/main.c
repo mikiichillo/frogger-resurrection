@@ -147,6 +147,9 @@ void gioco(){
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
             rana.yUp = LINES - 5;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
+            
+            startManche = true;
+            ranaIn(rana);
 
             
 
@@ -327,6 +330,7 @@ void gioco(){
                 //Gestione della pausa
                 if(rana.input == Pausa){
                     //Inizio pausa
+                    rana.input = None;
                     time(&pauseStart);
 
                     pthread_mutex_lock(&mutex);
@@ -347,7 +351,7 @@ void gioco(){
                     time(&pauseEnd);
                     start += pauseEnd - pauseStart;
 
-                    rana.input = None;
+                    
                 }
 
                 //Gestione collisione tra rana e coccodrilli
@@ -570,6 +574,7 @@ void gioco(){
                     wbkgd(stats, COLOR_PAIR(Stats));
                     box(stats, ACS_VLINE, ACS_HLINE);
                 }
+                
 
             }
 
@@ -628,8 +633,10 @@ void gioco(){
             //Controllo delle condizioni di fine gioco
             if(vite == 0){
                 gameOver = true;
+                killRana = true;
             } else if(taneChiuse == N_TANE){
                 win = true;
+                killRana = true;
             }
             mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
@@ -637,7 +644,7 @@ void gioco(){
         
         // pthread_cancel(rana.id);
         
-        pthread_join(threadRana, NULL);
+        //pthread_join(threadRana, NULL);
         
 
         //Pulizia di tutto lo schermo

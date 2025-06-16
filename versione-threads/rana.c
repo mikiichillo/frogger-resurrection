@@ -14,14 +14,14 @@ void* movRana(){
 
     while(!killRana) {
         rana.input = None;
-        if(ranaIsDead){
+        /*if(ranaIsDead){
             //Set posizione rana a inizio manche
             rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
             rana.yUp = LINES - 5;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
             ranaIsDead = false;
-        }
+        }*/
         
         // Lettura eventuale aggiornamento posizione dal padre
         if(startManche || (ranaOnCrocBool && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE))){
@@ -46,16 +46,17 @@ void* movRana(){
             case KEY_LEFT:  if(rana.xLeft-MOVIMENTO_LATERALE_RANA >= 0){rana.xLeft -= MOVIMENTO_LATERALE_RANA; rana.xRight -= MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;       //Si sposta di lato di una sola casella
             case KEY_RIGHT:  if(rana.xRight+MOVIMENTO_LATERALE_RANA < COLS){rana.xLeft += MOVIMENTO_LATERALE_RANA; rana.xRight += MOVIMENTO_LATERALE_RANA; rana.input = Movimento;} break;
             case SPARO: if(rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE)) rana.input = Sparo; break; //Caso con la barra spaziatrice, per sparare le bombe
-            case PAUSA: rana.input = Pausa; break; // Chiamata alla funzione di pausa
+            case PAUSA: if(!pausaOn) rana.input = Pausa; break; // Chiamata alla funzione di pausa
             case ESCAPE: rana.input = Escape; break;
         }
 
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
-        bufferIn(rana); //Inserisco la rana nel buffer per la stampa
+        if(rana.input != None)
+        	bufferIn(rana); //Inserisco la rana nel buffer per la stampa
         usleep(100);
     }
-    killRana = false;
+    //killRana = false;
     pthread_exit(NULL);
 }
 
