@@ -244,26 +244,22 @@ void gioco(){
 
                                 //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire alle due granate di doversi 
                                 //spostare in due direzioni diverse
-                                // for (int i = 0; i < N_GRANATE; i++){
-                                //     pidGranate[i] = fork();
-                                //     if(pidGranate[i] == 0){
-                                //         movGranata(aux);
-                                //         exit(0);
-                                //     } else if(pidGranate[i] < 0){
-                                //         perror("Errore generazione processo Granata.\n");
-                                //         exit(1);
-                                //     }
-                                //     granate[i].id = pidGranate[i];
+                                for (int i = 0; i < N_GRANATE; i++){
+                                    if(pthread_create(threadGranate[i], NULL, movGranata, &aux) != 0){
+                                        perror("Errore generazione processo Granata.\n");
+                                        exit(1);
+                                    }
+                                    granate[i].id = threadGranate[i];
 
-                                //     if(aux.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
-                                //         aux.corsia = -1;
-                                //     }
-                                //     nGranate++;
-                                //     granataKilled[i] = false;
+                                    if(aux.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
+                                        aux.corsia = -1;
+                                    }
+                                    nGranate++;
+                                    granataKilled[i] = false;
 
                                     
-                                // }
-                                // granataSparata = true;
+                                }
+                                granataSparata = true;
 
                             }
                             break;
