@@ -10,8 +10,18 @@ void* movRana(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    while(1) {
+    FILE *fp;
+
+    while(!killRana) {
         rana.input = None;
+        if(ranaIsDead){
+            //Set posizione rana a inizio manche
+            rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
+            rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
+            rana.yUp = LINES - 5;
+            rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
+            ranaIsDead = false;
+        }
         
         // Lettura eventuale aggiornamento posizione dal padre
         if(startManche || (ranaOnCrocBool && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE))){
@@ -43,8 +53,10 @@ void* movRana(){
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
         bufferIn(rana); //Inserisco la rana nel buffer per la stampa
+        usleep(100);
     }
-
+    killRana = false;
+    pthread_exit(NULL);
 }
 
 void printRana(Entity rana, WINDOW *finestra, int distance){

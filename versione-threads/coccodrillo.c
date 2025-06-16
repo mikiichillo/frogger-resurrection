@@ -25,6 +25,13 @@ void* movCoccodrillo(void* c){
     
     while (1){
         croc.input = Movimento;
+
+        pthread_mutex_lock(&mutex);
+        while(pausaOn){
+            // Attende che venga segnalata la ripresa
+            pthread_cond_wait(&cond, &mutex);
+        }
+        pthread_mutex_unlock(&mutex);
         
         //Sposto il coccodrillo
         if(dir == 1 || dir == -1){

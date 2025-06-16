@@ -6,8 +6,11 @@ Entity buffer[N_THREADS];
 int in = 0, out = 0;
 pthread_mutex_t mutex, mutexRana;
 
+pthread_cond_t cond;
+
 Entity ranaOnCroc;
-bool ranaOnCrocBool = false, startManche = false;
+bool ranaOnCrocBool = false, startManche = false, pausaOn = false, killRana = false, ranaIsDead = false;
+
 
 
 void bufferIn(Entity aux) {

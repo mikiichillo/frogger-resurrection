@@ -62,6 +62,8 @@ extern Entity buffer[N_THREADS];
 extern int in, out;
 extern pthread_mutex_t mutex, mutexRana;
 
+extern pthread_cond_t cond;
+
 extern void bufferIn(Entity aux);
 extern Entity bufferOut();
 
@@ -69,6 +71,8 @@ extern void ranaIn(Entity rana);
 extern Entity ranaOut();
 
 extern Entity ranaOnCroc;
-extern bool ranaOnCrocBool, startManche;
+extern bool ranaOnCrocBool, startManche, pausaOn;
+
+extern bool killRana, ranaIsDead;
 
 #endif

@@ -123,6 +123,7 @@ void gioco(){
         //Inizializzazione semafori
         pthread_mutex_init(&mutex, NULL);
         pthread_mutex_init(&mutexRana, NULL);
+        pthread_cond_init(&cond, NULL);
         sem_init(&semLiberi, 0, N_THREADS);
         sem_init(&semOccupati, 0, 0);
         sem_init(&semRanaLibero, 0, 1);
@@ -131,14 +132,15 @@ void gioco(){
 
         // //Inizializzazione processo rana
         pthread_t threadRana;
+        killRana = false;
         pthread_create(&threadRana, NULL, movRana, NULL);
         rana.id = threadRana;
         
         while(!gameOver && !win && !quit){
             roundOver = false;
-
-            ///Creazione personaggi
             
+            ///Creazione personaggi
+            ranaIsDead = false;
         
             //Set posizione rana a inizio manche
             rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
@@ -146,13 +148,6 @@ void gioco(){
             rana.yUp = LINES - 5;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
 
-            ranaIn(rana);
-            startManche = true;
-            ranaOnCrocBool = true;
-                       
-            fp = fopen("debug.txt", "a");
-            fprintf(fp, "Nuove coordinate: %d - x: %d, y:%d - x:%d, y:%d\n", vite, rana.xLeft, rana.yUp, ranaOnCroc.xLeft, ranaOnCroc.yUp);
-            fclose(fp);
             
 
             //Inizializzazione processi coccodrillo
@@ -328,78 +323,32 @@ void gioco(){
                     }
                 }
                 
-                
 
                 //Gestione della pausa
-                // if(rana.input == Pausa){
-                //     while(read(pipefd[0], &temp, sizeof(temp)) > 0);
-                //     time(&pauseStart);
-                //     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                //         if(kill(pidCoccodrilli[i], SIGSTOP) == -1){
-                //             perror("Errore pausa coccodrillo");
-                //             exit(1);
-                //         }
-                //     }
-                //     if(granataSparata){
-                //         for (int i = 0; i < N_GRANATE; i++){
-                //             if(!granataKilled[i]){
-                //                 if(kill(pidGranate[i], SIGSTOP) == -1){
-                //                     perror("Errore pausa granata");
-                //                     exit(1);
-                //                 }
-                //             }
-                //         }
-                //     }
-                //     for (int i = 0; i < MAX_PROIETTILI; i++){
-                //         if(!proiettiliKilled[i]){
-                //             if(kill(pidProiettili[i], SIGSTOP) == -1){
-                //                 perror("Errore pausa proiettile");
-                //                 exit(1);
-                //             }
-                //         }
-                //     }
-                //     if(kill(pidRana, SIGSTOP) == -1){
-                //         perror("Errore pausa rana");
-                //         exit(1);
-                //     }
+                if(rana.input == Pausa){
+                    //Inizio pausa
+                    time(&pauseStart);
 
-                //     if (pausa() == ESCAPE){
-                //         quit = true; endGame = true; gameOver = true; roundOver = true;
-                //     }
+                    pthread_mutex_lock(&mutex);
+                    pausaOn = true;
+                    pthread_mutex_unlock(&mutex);
 
-                //     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
-                //         if(kill(pidCoccodrilli[i], SIGCONT) == -1){
-                //             perror("Errore ripartenza coccodrillo");
-                //             exit(1);
-                //         }
-                //     }
-                //     if(granataSparata){
-                //         for (int i = 0; i < N_GRANATE; i++){
-                //             if(!granataKilled[i]){
-                //                 if(kill(pidGranate[i], SIGCONT) == -1){
-                //                     perror("Errore ripartenza granata");
-                //                     exit(1);
-                //                 }
-                //             }
-                //         }
-                //     }
-                //     for (int i = 0; i < MAX_PROIETTILI; i++){
-                //         if(!proiettiliKilled[i]){
-                //             if(kill(pidProiettili[i], SIGCONT) == -1){
-                //                 perror("Errore ripartenza proiettile");
-                //                 exit(1);
-                //             }
-                //         }
-                //     }
-                //     if(kill(pidRana, SIGCONT) == -1){
-                //         perror("Errore ripartenza rana");
-                //         exit(1);
-                //     }
-                //     time(&pauseEnd);
-                //     start += pauseEnd - pauseStart;
+                    if (pausa() == ESCAPE){
+                        quit = true; endGame = true; gameOver = true; roundOver = true;
+                    }
+                    
+                    //Fine pausa
+                    pthread_mutex_lock(&mutex);
+                    pausaOn = false;
 
-                //     rana.input = None;
-                // }
+                    pthread_cond_broadcast(&cond);
+                    pthread_mutex_unlock(&mutex);
+
+                    time(&pauseEnd);
+                    start += pauseEnd - pauseStart;
+
+                    rana.input = None;
+                }
 
                 //Gestione collisione tra rana e coccodrilli
                 if(idCoccodrillo == -1){
@@ -600,13 +549,7 @@ void gioco(){
                     dead = true;    // Linea aggiunta per il caso in cui il tempo si esaurisca ma la rana non sia morta
                     roundOver = true;
                     ranaOnCrocBool = false;
-
-                    fp = fopen("debug.txt", "a");
-                    fprintf(fp, "Vite: %d - x: %d, y:%d\n", vite, rana.xLeft, rana.yUp);
-                    fclose(fp);
                 }
-
-
 
 
                 //Aggiornamento di tutte le finestre
@@ -627,20 +570,10 @@ void gioco(){
                     wbkgd(stats, COLOR_PAIR(Stats));
                     box(stats, ACS_VLINE, ACS_HLINE);
                 }
-        
+
             }
 
-            //Aggiornamento dati partita
-            if(dead){
-                vite--;
-                points += LOSS_POINTS;
-            } else {
-                points += WIN_MANCHE_POINTS;
-                points += t*TEMPO_RESTANTE_MULTIPLIER;
-            }
-
-            roundOver = false;
-
+            
 
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 pthread_cancel(coccodrilli[i].id);
@@ -678,18 +611,33 @@ void gioco(){
             //     }
             // }
             
-            
+            ranaIsDead = true;
+
+
+            //Aggiornamento dati partita
+            if(dead){
+                vite--;
+                points += LOSS_POINTS;
+            } else {
+                points += WIN_MANCHE_POINTS;
+                points += t*TEMPO_RESTANTE_MULTIPLIER;
+            }
+
+            roundOver = false;
+
             //Controllo delle condizioni di fine gioco
             if(vite == 0){
                 gameOver = true;
             } else if(taneChiuse == N_TANE){
                 win = true;
             }
+            mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
         }
-
-        pthread_cancel(rana.id);
-        pthread_join(rana.id, NULL);
+        
+        // pthread_cancel(rana.id);
+        
+        pthread_join(threadRana, NULL);
         
 
         //Pulizia di tutto lo schermo
