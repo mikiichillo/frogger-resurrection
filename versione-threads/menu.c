@@ -12,7 +12,7 @@ int menu(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    init_pair(26, COLOR_GREEN, COLOR_BLACK);
+    init_pair(TitleColor, COLOR_GREEN, COLOR_BLACK);
 
 
 
@@ -38,12 +38,11 @@ int menu(){
         int righe = sizeof(ascii) / sizeof(ascii[0]);
 
         //Stampa del titolo
-        wattron(stdscr, COLOR_PAIR(26));
+        wattron(stdscr, COLOR_PAIR(TitleColor));
         for (int i = 0; i < righe; i++) {
             mvwprintw(stdscr, i + 2, 10, "%s", ascii[i]);  // Riga + colonna per padding
         }
-        wattroff(stdscr, COLOR_PAIR(26));
-
+        wattroff(stdscr, COLOR_PAIR(TitleColor));
 
 
         c = (int)getch();
@@ -165,7 +164,7 @@ void crediti(){
 
         int righe = sizeof(ascii) / sizeof(ascii[0]);
 
-        //Stampa del titolo
+        // Stampa del titolo
         for (int i = 0; i < righe; i++) {
             mvwprintw(stdscr, i + 4, 11, "%s", ascii[i]);  // Riga + colonna per padding
         }
@@ -183,6 +182,8 @@ void crediti(){
 
 
 int pausa(){
+    start_color();
+
     const char *msg[N_RIGHE] = {"Gioco in pausa. Premi 'P' per continuare...\n",
         "Premi 'ESC' per uscire..."};
     int msg_len = strlen(msg[0]);
@@ -197,6 +198,8 @@ int pausa(){
         mvwprintw(pause_win, i, 0, "%s", msg[i]);
     }
     wattroff(pause_win, A_BOLD);
+
+    // wbkgd(pause_win, COLOR_PAIR(EndBkgd)); // Imposta lo sfondo della finestra di pausa
     wrefresh(pause_win);
 
     int c;

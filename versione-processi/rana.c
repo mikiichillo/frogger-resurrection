@@ -26,7 +26,7 @@ void movRana(){
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
         }
         
-        
+        // Rileva l'input dell'utente
         c = (int)getch();
         switch(c) {
             case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA; rana.input = Movimento;} break;         //La rana salta in avanti e indietro di 2 caselle
@@ -40,6 +40,7 @@ void movRana(){
 
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
+        // Inserisce la rana nella pipe
         if(rana.input != None){
             if(write(pipefd[1], &rana, sizeof(rana))== -1){
                 perror("Errore scrittura pipe rana");

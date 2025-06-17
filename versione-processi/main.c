@@ -11,7 +11,7 @@ void gioco();
 
 int main(){
     
-    //Inizializzo le pipe
+    // Inizializzo le pipe
     pipe(pipefd); 
     pipe(piperana);
 
@@ -19,7 +19,7 @@ int main(){
     fcntl(pipefd[0], F_SETFL, O_NONBLOCK); 
     fcntl(piperana[0], F_SETFL, O_NONBLOCK); 
 
-    system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
+    system("printf '\\e[8;31;84t'"); // Comando per forzare le dimensioni del terminale
     usleep(20000);
     initscr(); 
     // noecho(); 
@@ -27,6 +27,7 @@ int main(){
 
     int scelta;
     
+    // Attivazione menu iniziale
     do{
         scelta = menu();
         if(scelta == Comandi)
@@ -36,7 +37,7 @@ int main(){
 
     } while (scelta != Play && scelta != Exit);
     
-
+    // Inizio gioco
     if(scelta == Play)
         gioco();
 
@@ -48,21 +49,22 @@ int main(){
 void gioco(){
     bool endGame = false;
 
-    ///Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
+    // Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
     while(!endGame){
+        // Attivazione dei colori nel terminale
         start_color(); 
         use_default_colors(); 
         srand(time(NULL));
 
 
-        ///Creazione finestre
+        // Creazione finestre
         WINDOW *taneWnd = newwin(H_TANE, COLS, 0, 0);
         WINDOW *spondaSuperiore = newwin(H_SPONDA_SUPERIORE, COLS, H_TANE, 0);
         WINDOW *fiume = newwin(LINES - (H_TANE + H_SPONDA_SUPERIORE + H_SPONDA_INFERIORE + H_STATS_WD), COLS, H_TANE + H_SPONDA_SUPERIORE, 0);
         WINDOW *spondaInferiore = newwin(H_SPONDA_INFERIORE, COLS, H_TANE + H_SPONDA_SUPERIORE + LINES - (H_TANE + H_SPONDA_SUPERIORE + H_SPONDA_INFERIORE + H_STATS_WD), 0);
         WINDOW *stats = newwin(H_STATS_WD, COLS, LINES - H_STATS_WD, 0);
 
-        ///Inizializzazione colori
+        // Inizializzazione colori
         init_pair(Sponda, COLOR_YELLOW, COLOR_YELLOW);
         init_pair(TaneBkgd, COLOR_BLACK, COLOR_GREEN);
         init_pair(Fiume, COLOR_GREEN, COLOR_CYAN);
@@ -87,7 +89,7 @@ void gioco(){
         init_pair(ProiettileColor, COLOR_BLACK, ProiettileBkgd);
 
 
-        ///Colorazione finestre
+        // Colorazione finestre
         wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
         wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
         wbkgd(taneWnd, COLOR_PAIR(TaneBkgd));
@@ -96,7 +98,7 @@ void gioco(){
         box(stats, ACS_VLINE, ACS_HLINE);
         
 
-        //Variabili utili al funzionamento del gioco
+        // Variabili utili al funzionamento del gioco
         Entity temp, rana;
         int dirCorsie[N_CORSIE];
         int velCorsie[N_CORSIE] = {VEL_CORSIE};
@@ -106,14 +108,14 @@ void gioco(){
         time_t actual, start, pauseStart, pauseEnd;
 
 
-        //Inizializzazione direzione corsie
+        // Inizializzazione direzione corsie
         dirCorsie[0] = rand()%2; // 0 corrisponde ad andare verso sinistra (verrà poi modificato in -1), 1 verso destra
         if(dirCorsie[0] == 0) dirCorsie[0] = -1;
         for (int i = 1; i < N_CORSIE; i++){
             dirCorsie[i] = dirCorsie[i-1]*(-1);
         }
 
-        //Inizializzazione tane
+        // Inizializzazione tane
         Tana tane[N_TANE] = {0};
         for (int i = 0; i < N_TANE; i++){
             tane[i].yUp = 0;
@@ -125,7 +127,7 @@ void gioco(){
         }
         
 
-        //Inizializzazione processo rana
+        // Inizializzazione processo rana
         pid_t pidRana = fork();
         if(pidRana == 0){
             movRana();
@@ -140,28 +142,31 @@ void gioco(){
         while(!gameOver && !win && !quit){
             roundOver = false;
 
-            ///Creazione personaggi
+            // Creazione personaggi
         
-            //Set posizione rana a inizio manche
+            // Set posizione rana a inizio manche
             rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
             rana.yUp = LINES - 5;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
+
+            // Aggiornamento del processo rana
             if(write(piperana[1], &rana, sizeof(rana)) == -1){
                 perror("Errore scrittura pipe rana");
             }
             
 
-            //Inizializzazione processi coccodrillo
+            // Inizializzazione processi coccodrillo
             pid_t pidCoccodrilli[N_COCCODRILLI_MAX] = {};
             Entity coccodrilli[N_COCCODRILLI_MAX] = {};
             int nCoccodrilliCorsia[N_CORSIE] = {};
+            for(int i = 0; i < N_CORSIE; i++){
+                nCoccodrilliCorsia[i] = 0; // Inizializzo il numero di coccodrilli per corsia a 0
+            }
             
 
             for(int i = 0; i < N_COCCODRILLI_MAX; i++){
-                
-                
-                //Invio al coccodrillo informazioni sulla corsia in cui si trova
+                // Invio al coccodrillo informazioni sulla corsia in cui si trova
                 Corsia msg;
                 
                 msg.nCorsia = i%N_CORSIE;
@@ -190,33 +195,31 @@ void gioco(){
 
 
 
-            //Granate
+            // Granate
             pid_t pidGranate[N_GRANATE];
             Entity granate[N_GRANATE];
             bool granataKilled[N_GRANATE];
             for(int i = 0; i < N_GRANATE; i++){
-                granataKilled[i] = true;
+                granataKilled[i] = true; // Aiuta a gestire la creazione e distruzione delle granate
             }
 
             // Proiettili
             pid_t pidProiettili[MAX_PROIETTILI] = {0};
             Entity proiettili[MAX_PROIETTILI];
-            bool proiettiliKilled[MAX_PROIETTILI];
+            bool proiettiliKilled[MAX_PROIETTILI];  // Aiuta a gestire la creazione e distruzione dei proiettili
             int nProiettili = 0;
 
-            for (int i = 0; i < MAX_PROIETTILI; i++){
-                proiettili[i].id = -1;
-            }
             for (int i = 0; i < MAX_PROIETTILI; i++) {
-                proiettiliKilled[i] = true;
+                proiettiliKilled[i] = true; // Inizializzo lo stato dei proiettili come "liberi" (non attivi)
             }
                         
-            time(&start);   //Tempo inizio manche
+            time(&start);   // Tempo inizio manche
             tP = MAX_DUR_MANCHE;
 
+            // Ciclo principale del gioco
             while(!roundOver && !quit){
 
-                //Pulizia di tutto lo schermo
+                // Pulizia di tutto lo schermo
                 werase(taneWnd);
                 werase(spondaInferiore);
                 werase(spondaSuperiore);
@@ -225,17 +228,17 @@ void gioco(){
                 box(stats, ACS_VLINE, ACS_HLINE);
 
 
-                //Aggiornamento variabili
-                dead = true;    //Fino a prova contraria, la rana è morta
-                collisioneCoccodrilli = false;
+                // Aggiornamento variabili
+                dead = true;    // Fino a prova contraria, la rana è morta, verrà valutato successivamente se è ancora viva o meno
+                collisioneCoccodrilli = false; // Fino a prova contraria, la rana non è su un coccodrillo, verrà valutato successivamente se è su un coccodrillo o meno
 
 
-                //Controllo se si possono sparare altre granate
+                // Controllo se si possono sparare altre granate
                 if(nGranate == 0){
                     granataSparata = false;
                 }  
         
-                //Lettura dalla pipe di tutto il suo contenuto e aggiornamento di ogni entità presente
+                // Lettura dalla pipe di tutto il suo contenuto e aggiornamento di ogni entità presente
                 while(read(pipefd[0], &temp, sizeof(temp)) > 0){
                     if(temp.type == Rana){
                         rana = temp;
@@ -243,7 +246,7 @@ void gioco(){
                             case None:
                                 break;
                             case Movimento: {
-                                idCoccodrillo = -1;  //Imposta l'id su cui la rana si trova su -1, controllerà successivamente se si trova ancora su un coccodrillo (e su quale)
+                                idCoccodrillo = -1;  // Imposta l'id su cui la rana si trova su -1, controllerà successivamente se si trova ancora su un coccodrillo (e su quale)
                                 break;
                             }
                             case Sparo: {
@@ -251,8 +254,7 @@ void gioco(){
                                     Entity aux = rana;
                                     aux.corsia = 1;   
 
-                                    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire alle due granate di doversi 
-                                    //spostare in due direzioni diverse
+                                    // Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire alle due granate di doversi spostare in due direzioni diverse
                                     for (int i = 0; i < N_GRANATE; i++){
                                         pidGranate[i] = fork();
                                         if(pidGranate[i] == 0){
@@ -263,15 +265,16 @@ void gioco(){
                                             exit(1);
                                         }
                                         granate[i].id = pidGranate[i];
-
-                                        if(aux.corsia == 1){   //Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
+                                        nGranate++;
+                                        
+                                        // Dopo che una granata ha preso la direzione 1 (verso destra) cambio la direzione per la seconda granata in -1
+                                        if(aux.corsia == 1){   
                                             aux.corsia = -1;
                                         }
-                                        nGranate++;
-                                        granataKilled[i] = false;
-
                                         
+                                        granataKilled[i] = false;
                                     }
+                                    // Non posso sparare altre granate fino a quando non sono state tutte uccise
                                     granataSparata = true;
 
                                 }
@@ -289,7 +292,7 @@ void gioco(){
                                 coccodrilli[i] = temp;
                                 switch (coccodrilli[i].input){
                                     case Sparo: {
-                                        //Controllo se il coccodrillo ha sparato un proiettile
+                                        // Controllo se il coccodrillo ha sparato un proiettile
                                         bool sparo = false;
                                         if(nProiettili < MAX_PROIETTILI){
                                             for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
@@ -337,10 +340,15 @@ void gioco(){
                     
                 }
 
-                //Gestione della pausa
+                // Gestione della pausa
                 if(rana.input == Pausa){
+                    // La pipe viene completamente svuotata
                     while(read(pipefd[0], &temp, sizeof(temp)) > 0);
+
+                    // Inizio pausa
                     time(&pauseStart);
+
+                    // Messa in pausa di tutti i processi
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                         if(kill(pidCoccodrilli[i], SIGSTOP) == -1){
                             perror("Errore pausa coccodrillo");
@@ -370,10 +378,12 @@ void gioco(){
                         exit(1);
                     }
 
+                    // Attesa della ripresa della pausa
                     if (pausa() == ESCAPE){
                         quit = true; endGame = true; gameOver = true; roundOver = true;
                     }
 
+                    // Riattivazione di tutti i processi
                     for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                         if(kill(pidCoccodrilli[i], SIGCONT) == -1){
                             perror("Errore ripartenza coccodrillo");
@@ -402,36 +412,40 @@ void gioco(){
                         perror("Errore ripartenza rana");
                         exit(1);
                     }
+
+                    // Fine pausa
                     time(&pauseEnd);
-                    start += pauseEnd - pauseStart;
+                    start += pauseEnd - pauseStart; // Aggiorno il tempo di inizio manche con il tempo trascorso in pausa
 
                     rana.input = None;
                 }
 
-                //Gestione collisione tra rana e coccodrilli
+                // Gestione collisione tra rana e coccodrilli
                 if(idCoccodrillo == -1){
                     for (int i = 0; i < N_COCCODRILLI_MAX && !collisioneCoccodrilli; i++){
                         if(rana.xLeft >= coccodrilli[i].xLeft && rana.xRight <= coccodrilli[i].xRight && rana.yUp == coccodrilli[i].yUp && rana.yDown == coccodrilli[i].yDown){
                             collisioneCoccodrilli = true;
-                            dead = false;
-                            idCoccodrillo = i;
-                            movOnCoccodrillo = rana.xLeft - coccodrilli[i].xLeft;
-                        } else{
-                            idCoccodrillo = -1;
+                            dead = false;   // La rana non è morta, è su un coccodrillo
+                            idCoccodrillo = i;  // Salvo l'id del coccodrillo su cui si trova la rana
+                            movOnCoccodrillo = rana.xLeft - coccodrilli[i].xLeft;   // Salvo la posizione della rana rispetto al coccodrillo, per poterla ripristinare successivamente
+
                         }
                     }
                 }
 
+                // Se la rana è su un coccodrillo, aggiorno la sua posizione
                 if(idCoccodrillo != -1){
+                    // La rana è su un coccodrillo, aggiorno la sua posizione
                     rana.xLeft = coccodrilli[idCoccodrillo].xLeft + movOnCoccodrillo;
                     rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
 
-                    if(rana.xLeft < 0 || rana.xRight > COLS){
+                    if(rana.xLeft < 0 || rana.xRight > COLS){   // Se la rana esce dallo schermo, muore
                         dead = true;
                         roundOver = true;
                         idCoccodrillo = -1;
                     }
 
+                    // Aggiornamento del processo rana
                     if(write(piperana[1], &rana, sizeof(rana)) == -1){
                         perror("Errore scrittura pipe rana");
                     }
@@ -439,17 +453,18 @@ void gioco(){
 
                 
 
-                //Gestione del funzionamento delle tane
+                // Gestione del funzionamento delle tane
                 bool inTana = false;
                 for (int i = 0; i < N_TANE; i++){
                     if(rana.xLeft >= tane[i].xLeft && rana.xRight <= tane[i].xRight && rana.yUp == tane[i].yUp && rana.yDown == tane[i].yDown){
-                        taneChiuse++;
+                        // Il round è finito, la rana entra nella tana
                         roundOver = true;
                         dead = false;
                         if(tane[i].chiusa){
-                            dead = true;        //Se la tana era già chiusa, la rana muore
+                            dead = true;        // Se la tana era già chiusa, la rana muore
                         } else {
                             tane[i].chiusa = true;
+                            taneChiuse++;
                             inTana = true;
                         }
                     }
@@ -461,26 +476,33 @@ void gioco(){
                     roundOver = true;
                 }
 
-                //Controllo collisione tra granate e proiettili
+                // Controllo collisione tra granate e proiettili
                 if(nProiettili > 0 && nGranate > 0){
                     for (int i = 0; i < N_GRANATE; i++){
                         for (int j = 0; j < MAX_PROIETTILI; j++){
+                            // Se la granata e il proiettile si sovrappongono, vengono uccisi e rimossi
                             if(granataSparata && 
                                 !granataKilled[i] && !proiettiliKilled[j] &&
                                 granate[i].xLeft == proiettili[j].xLeft && granate[i].xRight == proiettili[j].xRight && 
                                 granate[i].yUp == proiettili[j].yUp && granate[i].yDown == proiettili[j].yDown){
+                                
+                                // Terminazione processo granata
                                 if(kill(pidGranate[i], SIGKILL) == -1){
                                     perror("Errore uccisione granata in partita");
                                     exit(1);
                                 }
+                                // Attesa della terminazione processo granata
                                 if(waitpid(pidGranate[i], NULL, 0) == -1){
                                     perror("Errore waitpid granata");
                                     exit(1);
                                 }
+
+                                // Terminazione processo proiettile
                                 if(kill(pidProiettili[j], SIGKILL) == -1){
                                     perror("Errore uccisione proiettile in partita");
                                     exit(1);
                                 }
+                                // Attesa della terminazione processo proiettile
                                 if(waitpid(pidProiettili[j], NULL, 0) == -1){
                                     perror("Errore waitpid proiettile");
                                     exit(1);
@@ -503,10 +525,12 @@ void gioco(){
                 if(granataSparata){
                     for (int i = 0; i < N_GRANATE; i++){
                         if((granate[i].xLeft < 0 || granate[i].xRight > COLS) && !granataKilled[i] && granate[i].xLeft != -3){
+                            // Se la granata è fuori dallo schermo, viene uccisa e rimossa
                             if(kill(pidGranate[i], SIGKILL) == -1){
                                 perror("Errore uccisione granata bordo");
                                 exit(1);
                             }
+                            // Attesa della terminazione processo granata
                             if(waitpid(pidGranate[i], NULL, 0) == -1){
                                 perror("Errore waitpid granata");
                                 exit(1);
@@ -522,10 +546,12 @@ void gioco(){
                 if(nProiettili > 0){
                     for (int i = 0; i < MAX_PROIETTILI; i++){
                         if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
+                            // Se il proiettile è fuori dallo schermo, viene ucciso e rimosso
                             if(kill(pidProiettili[i], SIGKILL) == -1){
                                 perror("Errore uccisione proiettile bordo");
                                 exit(1);
                             }
+                            // Attesa della terminazione processo proiettile
                             if(waitpid(pidProiettili[i], NULL, 0) == -1){
                                 perror("Errore waitpid proiettile bordo");
                                 exit(1);
@@ -538,7 +564,7 @@ void gioco(){
 
 
 
-                //Controllo collisione tra rana e proiettili
+                // Controllo collisione tra rana e proiettili
                 for (int i = 0; i < MAX_PROIETTILI; i++){
                     if(!proiettiliKilled[i] &&
                         (proiettili[i].xLeft >= rana.xLeft && proiettili[i].xLeft <= rana.xRight) && 
@@ -552,14 +578,14 @@ void gioco(){
                 
                 
                 
-                //Stampa dei coccodrilli nella direzione corretta
+                // Stampa dei coccodrilli nella direzione corretta
                 for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                     if (coccodrilli[i].yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && coccodrilli[i].yUp >= (H_TANE + H_SPONDA_SUPERIORE)){
                         printCoccodrillo(coccodrilli[i], fiume, N_CORSIE, dirCorsie);
                     }
                 }
 
-                //Stampa della rana
+                // Stampa della rana
                 if(rana.yDown<LINES-H_STATS_WD && rana.yUp >= LINES-(H_SPONDA_INFERIORE + H_STATS_WD)){
                     printRana(rana, spondaInferiore, LINES-(H_SPONDA_INFERIORE + H_STATS_WD));
                     
@@ -573,29 +599,29 @@ void gioco(){
                     printRana(rana, taneWnd, 0);
                 }
 
-                //Stampa delle granate
+                // Stampa delle granate
                 for (int i = 0; i < N_GRANATE; i++){
                     if(!granataKilled[i] && granataSparata){
                         printGranata(granate[i], fiume);
                     }
                 }            
 
+                // Stampa dei proiettili
                 for (int i = 0; i < MAX_PROIETTILI; i++){
                     if(!proiettiliKilled[i]){
                         printProiettile(proiettili[i], fiume);
                     }
                 }
                 
-
                 //Stampa delle tane
                 printTane(N_TANE, tane, taneWnd);
                 
         
-
-                //Stampa statistiche
+                // Calcolo del tempo rimanente
                 time(&actual);
                 t = MAX_DUR_MANCHE + totalPause - (int)difftime(actual, start);
-
+                
+                // Stampa delle statistiche
                 mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
 
@@ -609,7 +635,7 @@ void gioco(){
 
 
 
-                //Aggiornamento di tutte le finestre
+                // Aggiornamento di tutte le finestre
                 {
                     wrefresh(taneWnd);
                     wrefresh(spondaSuperiore);
@@ -618,7 +644,7 @@ void gioco(){
                     wrefresh(stats);
                 }
                 
-                //Ricolorazione delle finestre
+                // Ricolorazione delle finestre
                 {
                     wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
                     wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
@@ -630,7 +656,7 @@ void gioco(){
         
             }
 
-            //Aggiornamento dati partita
+            // Aggiornamento dati partita
             if(dead){
                 vite--;
                 points += LOSS_POINTS;
@@ -642,6 +668,7 @@ void gioco(){
             roundOver = false;
 
 
+            // Terminazione processi coccodrillo
             for (int i = 0; i < N_COCCODRILLI_MAX; i++){
                 if(kill(pidCoccodrilli[i], SIGKILL) == -1){
                     perror("Errore uccisione coccodrillo post round");
@@ -652,6 +679,8 @@ void gioco(){
                     exit(1);
                 }
             }
+
+            // Terminazione processi granata
             if(granataSparata){
                 for (int i = 0; i < N_GRANATE; i++){
                     if(granataKilled[i] == false){
@@ -669,6 +698,8 @@ void gioco(){
                 }
                 granataSparata = false;
             }
+
+            // Terminazione processi proiettile
             for (int i = 0; i < MAX_PROIETTILI; i++){
                 if(!proiettiliKilled[i]){
                     if(kill(pidProiettili[i], SIGKILL) == -1){
@@ -684,7 +715,7 @@ void gioco(){
             }
             
             
-            //Controllo delle condizioni di fine gioco
+            // Controllo delle condizioni di fine gioco
             if(vite == 0){
                 gameOver = true;
             } else if(taneChiuse == N_TANE){
@@ -693,6 +724,7 @@ void gioco(){
             
         }
 
+        // Terminazione processo rana
         if(kill(pidRana, SIGKILL) == -1){
             perror("Errore uccisione rana");
             exit(1);
@@ -702,7 +734,7 @@ void gioco(){
             exit(1);
         }
 
-        //Pulizia di tutto lo schermo
+        // Pulizia di tutto lo schermo e eliminazione delle finestre
         werase(taneWnd);
         werase(spondaInferiore);
         werase(spondaSuperiore);
@@ -721,6 +753,7 @@ void gioco(){
         delwin(fiume);
         delwin(stats);
 
+        // Se il giocatore ha deciso di uscire, non mostro il messaggio finale
         if(!quit){
             WINDOW *endWnd = newwin(LINES, COLS, 0, 0);
 
@@ -754,9 +787,9 @@ void gioco(){
         
         wbkgd(endWnd, COLOR_PAIR(EndBkgd));
         
-        usleep(1000000);
+        usleep(1000000); // Breve attesa per mostrare il messaggio finale
 
-        /// Mostra il messaggio finale una sola volta e attende il tasto 'enter'
+        // Mostra il messaggio finale una sola volta e attende il tasto 'q' o 'r
         werase(endWnd);
         wbkgd(endWnd, COLOR_PAIR(EndBkgd)); // Imposta lo sfondo
         mvwprintw(endWnd, LINES/2-1, 25, "Grazie per aver giocato!");
@@ -775,17 +808,12 @@ void gioco(){
             }
             
             } while(ch != 'q' && ch != 'r'); // Se preme 'q', GameOver resta true (fine del gioco)
+            // Pulizia della finestra finale
+            werase(endWnd);
+            delwin(endWnd);
         }
+    } // Fine del ciclo del gioco
 
-        
-}
-
-
-    
-    // getch(); 
-    
-    
-
-    usleep(100000);
+    usleep(1000); // Breve attesa
 }
 

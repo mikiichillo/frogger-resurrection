@@ -4,13 +4,14 @@ void* movGranata(void* aux){
     Entity granata = {-1, -1, -1, -1, 0, pthread_self(), None, Granata};
     int dir = 1;
 
-    Entity* spawn = (Entity*) aux;
+    Entity* spawn = (Entity*) aux;  // Riceve l'entità spawn che contiene le informazioni sulla posizione della rana
 
-    granata.yUp = granata.yDown = spawn->yUp - (H_TANE + H_SPONDA_SUPERIORE);
+    granata.yUp = granata.yDown = spawn->yUp - (H_TANE + H_SPONDA_SUPERIORE); // Imposta la posizione verticale della granata in base alla posizione della rana
 
     granata.corsia = (granata.yDown - H_STATS_WD - 1) / 2;
-    dir = spawn->corsia;
+    dir = spawn->corsia;    // Ottiene la direzione della corsia dalla rana (che viene utilizzata per determinare la direzione della granata)
     
+    // In base alla direzione della corsia, imposta la posizione orizzontale della granata
     if(dir == 1){
         granata.xLeft = granata.xRight = spawn->xRight;
     } else if(dir == -1){

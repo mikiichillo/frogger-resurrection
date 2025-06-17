@@ -6,10 +6,9 @@ void movCoccodrillo(Corsia corsia){
     Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, getpid(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-    pid_t pidProiettile;
-    
     int dir, speed;
   
+    // Inizializza le coordinate del coccodrillo in base alla corsia
     croc.xLeft = corsia.xStart;
     croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
     croc.yUp = corsia.yStart;
@@ -19,19 +18,19 @@ void movCoccodrillo(Corsia corsia){
     speed = corsia.speed;
     croc.corsia = corsia.nCorsia;
 
-
+    // Inizializzazione del seme casuale per la generazione di proiettili utilizzando il pid (per evitare che tutti i coccodrilli generino proiettili nello stesso momento)
     srand(time(NULL) ^ getpid());
     
     while (1){
         croc.input = Movimento;
         
-        //Sposto il coccodrillo
+        // Sposta il coccodrillo in base alla direzione della corsia
         if(dir == 1 || dir == -1){
             croc.xLeft += dir;
             croc.xRight += dir;
         }
         
-        //Controllo se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
+        // Controlla se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
         if(croc.xLeft > COLS){
             croc.xRight = 0;
             croc.xLeft = croc.xRight-(LUNGHEZZA_COCCODRILLO-1);
@@ -40,17 +39,19 @@ void movCoccodrillo(Corsia corsia){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
         }
 
+        // Genera un proiettile con una certa probabilità
         int r = rand()%N_COCCODRILLI_MAX;
         if(r%PROB_SPARO_PROIETTILE == 0){
             croc.input = Sparo;
         }
 
 
+        // Inserisce il coccodrillo nella pipe
         if(write(pipefd[1], &croc, sizeof(croc)) == -1){
             perror("Errore scrittura pipe coccodrillo.\n");
             exit(1);
         }
-        usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
+        usleep(150000 - (12000*speed)); // Delay basato sul valore di velocità assegnato alla corsia
     }
     
 }

@@ -5,8 +5,42 @@ pthread_mutex_t mutex, mutexRana;
 pthread_cond_t cond;
 
 Entity buffer[N_THREADS], ranaOnCroc;
-int in = 0, out = 0;
+int in, out;
 bool ranaOnCrocBool = false, startManche = false, pausaOn = false, killRana = false, ranaIsDead = false;
+
+void initializeSync(){
+    // Inizializzazione mutex
+    pthread_mutex_init(&mutex, NULL);
+    pthread_mutex_init(&mutexRana, NULL);
+    
+    // Inizializzazione semafori
+    sem_init(&semLiberi, 0, N_THREADS);
+    sem_init(&semOccupati, 0, 0);
+    sem_init(&semRanaLibero, 0, 1);
+    sem_init(&semRanaOccupato, 0, 0);
+
+    // Inizializzazione condizione
+    pthread_cond_init(&cond, NULL);
+
+    // Inizializzazione indici del buffer
+    in = 0;
+    out = 0;
+}
+
+void destroySync() {
+    // Distruzione dei mutex
+    pthread_mutex_destroy(&mutex);
+    pthread_mutex_destroy(&mutexRana);
+    
+    // Distruzione dei semafori
+    sem_destroy(&semLiberi);
+    sem_destroy(&semOccupati);
+    sem_destroy(&semRanaLibero);
+    sem_destroy(&semRanaOccupato);
+
+    // Distruzione della condizione
+    pthread_cond_destroy(&cond);
+}
 
 void bufferIn(Entity aux) {
     sem_wait(&semLiberi);        // Aspetta che ci sia spazio nel buffer
@@ -52,10 +86,10 @@ Entity ranaOut() {
 }
 
 void entityPause(){
-    pthread_mutex_lock(&mutex);
+    pthread_mutex_lock(&mutex); // Accesso esclusivo al mutex
     while(pausaOn){
         // Attende che venga segnalata la ripresa
         pthread_cond_wait(&cond, &mutex);
     }
-    pthread_mutex_unlock(&mutex);
+    pthread_mutex_unlock(&mutex);   // Rilascia il mutex
 }

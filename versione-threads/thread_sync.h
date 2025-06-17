@@ -13,6 +13,9 @@ extern Entity buffer[N_THREADS], ranaOnCroc;
 extern int in, out;
 extern bool ranaOnCrocBool, startManche, pausaOn, killRana, ranaIsDead;
 
+void initializeSync();
+void destroySync();
+
 void bufferIn(Entity aux);
 Entity bufferOut();
 

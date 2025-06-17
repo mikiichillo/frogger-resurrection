@@ -6,11 +6,11 @@ void* movCoccodrillo(void* c){
     Entity croc = {-(LUNGHEZZA_COCCODRILLO-1), croc.xLeft + LUNGHEZZA_COCCODRILLO - 1, LINES - (H_STATS_WD + H_SPONDA_INFERIORE), croc.yUp+ALTEZZA_COCCODRILLO-1, 0, pthread_self(), None, Coccodrillo};
     croc.xRight = croc.xLeft + LUNGHEZZA_COCCODRILLO - 1;
     croc.yDown = croc.yUp+ALTEZZA_COCCODRILLO-1;
-
-    Corsia* corsia = (Corsia*)c;
-    
     int dir, speed;
-  
+
+    Corsia* corsia = (Corsia*)c;    // Riceve la corsia in cui si trova il coccodrillo\
+    
+    // Inizializza le coordinate del coccodrillo in base alla corsia
     croc.xLeft = corsia->xStart;
     croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
     croc.yUp = corsia->yStart;
@@ -21,6 +21,7 @@ void* movCoccodrillo(void* c){
     croc.corsia = corsia->nCorsia;
 
 
+    // Inizializzazione del seme casuale per la generazione di proiettili utilizzando il thread id (per evitare che tutti i coccodrilli generino proiettili nello stesso momento)
     srand(time(NULL) ^ (uintptr_t)pthread_self());
     
     while (1){
