@@ -3,6 +3,7 @@
 #include "librerie.h"
 #include "macro.h"
 #include "entities.h"
+#include "thread_sync.h"
 
 /*
     Sprite del proiettile: 

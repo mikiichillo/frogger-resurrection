@@ -193,12 +193,15 @@ void gioco(){
             //Granate
             pid_t pidGranate[N_GRANATE];
             Entity granate[N_GRANATE];
-            bool granataKilled[N_GRANATE] = {true};
+            bool granataKilled[N_GRANATE];
+            for(int i = 0; i < N_GRANATE; i++){
+                granataKilled[i] = true;
+            }
 
             // Proiettili
             pid_t pidProiettili[MAX_PROIETTILI] = {0};
             Entity proiettili[MAX_PROIETTILI];
-            bool proiettiliKilled[MAX_PROIETTILI] = {true, true, true, true, true, true, true, true, true, true};
+            bool proiettiliKilled[MAX_PROIETTILI];
             int nProiettili = 0;
 
             for (int i = 0; i < MAX_PROIETTILI; i++){

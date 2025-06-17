@@ -3,6 +3,7 @@
 #include "entities.h"
 #include "macro.h"
 #include "librerie.h"
+#include "thread_sync.h"
 #include <string.h>
 
 

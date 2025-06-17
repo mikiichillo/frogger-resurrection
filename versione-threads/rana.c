@@ -10,10 +10,10 @@ void* movRana(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    FILE *fp;
-
     while(!killRana) {
         rana.input = None;
+
+        entityPause(); // Controlla se la pausa è attiva, e se lo è, attende la ripresa
         
         // Lettura eventuale aggiornamento posizione dal padre
         if(startManche || (ranaOnCrocBool && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE))){
@@ -31,6 +31,7 @@ void* movRana(){
             
         }
         
+        //Rileva l'input dell'utente
         c = (int)getch();
         switch(c) {
             case KEY_UP:  if(rana.yUp-ALTEZZA_RANA >= 0){rana.yUp -= ALTEZZA_RANA; rana.yDown -= ALTEZZA_RANA; rana.input = Movimento;} break;         //La rana salta in avanti e indietro di 2 caselle
@@ -45,8 +46,8 @@ void* movRana(){
         rana.corsia = (rana.yDown - H_STATS_WD - 1) / 2;
         
         if(rana.input != None)
-        	bufferIn(rana); //Inserisco la rana nel buffer per la stampa
-        usleep(100);
+        	bufferIn(rana); //Inserisce la rana nel buffer se ha effettuato un'azione
+        
     }
     pthread_exit(NULL);
 }

@@ -7,6 +7,7 @@
 #include "proiettile.h"
 #include "menu.h"
 #include "macro.h"
+#include "thread_sync.h"
 
 void gioco();
 
@@ -96,7 +97,7 @@ void gioco(){
         
         bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
         int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, nGranate = 0;
-        pthread_t idCoccodrillo = -1;
+        int idCoccodrillo = -1;
         time_t actual, start, pauseStart, pauseEnd;
 
         FILE *fp;
@@ -179,7 +180,7 @@ void gioco(){
 
 
                 if(pthread_create(&threadCoccodrilli[i], NULL, movCoccodrillo, &msg[i]) != 0){
-                    perror("Errore generazione thread Croc.\n");
+                    perror("Errore generazione thread Coccodrillo.\n");
                     exit(1);
                 }
                 
@@ -194,16 +195,20 @@ void gioco(){
             //Granate
             pthread_t threadGranate[N_GRANATE];
             Entity granate[N_GRANATE];
-            bool granataKilled[N_GRANATE] = {true};
+            bool granataKilled[N_GRANATE];
+            for(int i = 0; i < N_GRANATE; i++){
+                granataKilled[i] = true;
+            }
 
             // Proiettili
             pthread_t threadProiettili[MAX_PROIETTILI];
             Entity proiettili[MAX_PROIETTILI];
-            bool proiettiliKilled[MAX_PROIETTILI] = {true};
+            Entity proiettiliSpawn[MAX_PROIETTILI];
+            bool proiettiliKilled[MAX_PROIETTILI];
             int nProiettili = 0;
 
             for (int i = 0; i < MAX_PROIETTILI; i++){
-                // proiettili[i].id = -1;
+                proiettili[i].id = -1;
             }
             for (int i = 0; i < MAX_PROIETTILI; i++) {
                 proiettiliKilled[i] = true;
@@ -264,7 +269,6 @@ void gioco(){
 
                                     nGranate++;
                                     granataKilled[i] = false;
-
                                     
                                 }
                                 granataSparata = true;
@@ -283,32 +287,38 @@ void gioco(){
                         if(pthread_equal(temp.id, coccodrilli[i].id)){
                             coccodrilli[i] = temp;
                             switch (coccodrilli[i].input){
-                                // case Sparo: {
-                                //     //Controllo se il coccodrillo ha sparato un proiettile
-                                //     bool sparo = false;
-                                //     if(nProiettili < MAX_PROIETTILI){
-                                //         for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
-                                //             if(proiettiliKilled[j]){
+                                case Sparo: {
+                                    //Controllo se il coccodrillo ha sparato un proiettile
+                                    bool sparo = false;
+                                    if(nProiettili < MAX_PROIETTILI){
+                                        for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
+                                            fp = fopen("debug.txt", "a");
+                                            fprintf(fp, "Coccodrillo: %d - Proiettile: %d\n", i, j);
+                                            fclose(fp);
 
-                                //                 int aux = coccodrilli[i].corsia;
-                                //                 coccodrilli[i].corsia = dirCorsie[coccodrilli[i].corsia];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
-                                //                 nProiettili++;
-                                //                 sparo = true;
+                                            if(proiettiliKilled[j]){
+                                                proiettiliSpawn[j] = coccodrilli[i];
+                                                int aux = proiettiliSpawn[j].corsia;
+                                                proiettiliSpawn[j].corsia = dirCorsie[proiettiliSpawn[j].corsia];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
+                                                nProiettili++;
+                                                sparo = true;
                                                 
-                                //                 if(pthread_create(&threadProiettili[j], NULL, movGranata, &coccodrilli[i]) != 0){
-                                //                     perror("Errore generazione thread Proiettile.\n");
-                                //                     exit(1);
-                                //                 }
-                                //                 proiettili[j].id = threadProiettili[j];
-                                //                 proiettiliKilled[j] = false;
-                                //                 coccodrilli[i].corsia = aux;
-                                //             }
-                                //         }
-                                //     }
-                                //     break;
-                                // }
-                                default:
+                                                if(pthread_create(&threadProiettili[j], NULL, movProiettile, &proiettiliSpawn[j]) != 0){
+                                                    perror("Errore generazione thread Proiettile.\n");
+                                                    exit(1);
+                                                }
+
+                                                // fp = fopen("debug.txt", "a");
+                                                // fprintf(fp, "Proiettile fallito %d\n", j);
+                                                // fclose(fp);
+
+                                                proiettili[j].id = threadProiettili[j];
+                                                proiettiliKilled[j] = false;
+                                            }
+                                        }
+                                    }
                                     break;
+                                }
                             }
                         }
                     }
@@ -351,7 +361,6 @@ void gioco(){
                     time(&pauseEnd);
                     start += pauseEnd - pauseStart;
 
-                    
                 }
 
                 //Gestione collisione tra rana e coccodrilli
@@ -440,6 +449,8 @@ void gioco(){
                                 granataKilled[i] = true;
                                 proiettiliKilled[j] = true;
 
+                                proiettili[j].id = -1;
+
                                 points += EXPLOSION_POINTS;
                                 nGranate--;
                                 nProiettili--;
@@ -479,8 +490,9 @@ void gioco(){
                                 perror("Errore join proiettile bordo");
                                 exit(1);
                             }
-                            nProiettili--;
                             proiettiliKilled[i] = true;
+                            proiettili[i].id = -1;
+                            nProiettili--;
                         }
                     }
                 }
@@ -548,6 +560,12 @@ void gioco(){
 
                 mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
 
+                for (int i = 0; i < MAX_PROIETTILI; i++)
+                {
+                    // mvwprintw(stats, 1, 1+i*2, "%d", proiettiliKilled[i]);
+
+                }
+                
 
                 // Controllo morte rana
                 if((dead && rana.yDown < LINES-(H_SPONDA_INFERIORE + H_STATS_WD) && rana.yUp >= (H_TANE + H_SPONDA_SUPERIORE) && idCoccodrillo == -1) || t == 0){
@@ -620,6 +638,8 @@ void gioco(){
                         exit(1);
                     }
                     proiettiliKilled[i] = true;
+                    proiettili[i].id = -1;
+                    nProiettili--;
                 }
             }
             

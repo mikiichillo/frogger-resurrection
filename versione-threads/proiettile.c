@@ -19,11 +19,14 @@ void* movProiettile(void* aux){
     proiettile.input = Movimento;
 
     while(1){
+        entityPause(); // Controlla se la pausa è attiva, e se lo è, attende la ripresa
+
+        //Sposta il proiettile in base alla direzione della corsia
         proiettile.xLeft += dir;
         proiettile.xRight += dir;
 
         usleep(75000);
-        bufferIn(proiettile); //Inserisco il proiettile nel buffer per la stampa
+        bufferIn(proiettile); //Inserisce il proiettile nel buffer
     }
 }
 

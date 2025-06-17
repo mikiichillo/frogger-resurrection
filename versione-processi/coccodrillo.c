@@ -40,7 +40,8 @@ void movCoccodrillo(Corsia corsia){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
         }
 
-        if(rand()%PROB_SPARO_PROIETTILE == 0){
+        int r = rand()%N_COCCODRILLI_MAX;
+        if(r%PROB_SPARO_PROIETTILE == 0){
             croc.input = Sparo;
         }
 
