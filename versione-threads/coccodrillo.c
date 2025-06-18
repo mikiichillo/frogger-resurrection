@@ -29,13 +29,13 @@ void* movCoccodrillo(void* c){
 
         entityPause(); // Controlla se la pausa è attiva, e se lo è, attende la ripresa
         
-        //Sposta il coccodrillo in base alla direzione della corsia
+        // Sposta il coccodrillo in base alla direzione della corsia
         if(dir == 1 || dir == -1){
             croc.xLeft += dir;
             croc.xRight += dir;
         }
         
-        //Controlla se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
+        // Controlla se il coccodrillo è uscito fuori dallo schermo, e eventualmente ripristino la sua posizione all'inizio della corsia
         if(croc.xLeft > COLS){
             croc.xRight = 0;
             croc.xLeft = croc.xRight-(LUNGHEZZA_COCCODRILLO-1);
@@ -44,13 +44,13 @@ void* movCoccodrillo(void* c){
             croc.xRight = croc.xLeft+LUNGHEZZA_COCCODRILLO-1;
         }
 
-        //Genera un proiettile con una certa probabilità
+        // Genera un proiettile con una certa probabilità
         if(rand()%PROB_SPARO_PROIETTILE == 0){
             croc.input = Sparo;
         }
 
-        usleep(150000 - (12000*speed)); //Delay basato sul valore di velocità assegnato alla corsia
-        bufferIn(croc); //Inserisce il coccodrillo nel buffer
+        usleep(150000 - (12000*speed)); // Delay basato sul valore di velocità assegnato alla corsia
+        bufferIn(croc); // Inserisce il coccodrillo nel buffer
 
     }
     

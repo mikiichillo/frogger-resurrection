@@ -298,14 +298,14 @@ void gioco(){
                                             for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
                                                 if(proiettiliKilled[j]){
 
-                                                    int aux = coccodrilli[i].corsia;
-                                                    coccodrilli[i].corsia = dirCorsie[coccodrilli[i].corsia];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
+                                                    Entity aux = coccodrilli[i];
+                                                    aux.corsia = dirCorsie[aux.corsia];    //Imposto temporaneamente il parametro corsia al valore della direzione della corsia corrispondente, in modo da poterlo utilizzare per dire al proiettile in che direzione muoversi
                                                     nProiettili++;
                                                     sparo = true;
                                                     
                                                     pidProiettili[j] = fork();
                                                     if(pidProiettili[j] == 0){
-                                                        movProiettile(coccodrilli[i]);
+                                                        movProiettile(aux);
                                                         exit(0);
                                                     } else if(pidProiettili[j] < 0){
                                                         perror("Errore generazione processo Proiettile.\n");
@@ -313,7 +313,6 @@ void gioco(){
                                                     }
                                                     proiettili[j].id = pidProiettili[j];
                                                     proiettiliKilled[j] = false;
-                                                    coccodrilli[i].corsia = aux;
                                                 }
                                             }
                                         }

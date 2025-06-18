@@ -13,7 +13,7 @@ void gioco();
 
 int main(){
 
-    system("printf '\\e[8;31;84t'"); //Comando per forzare le dimensioni del terminale
+    system("printf '\\e[8;31;84t'"); // Comando per forzare le dimensioni del terminale
     usleep(20000);
     initscr(); 
     // noecho(); 
@@ -21,7 +21,7 @@ int main(){
 
     int scelta;
     
-    //Attivazione menu iniziale
+    // Attivazione menu iniziale
     do{
         scelta = menu();
         if(scelta == Comandi)
@@ -32,7 +32,7 @@ int main(){
     } while (scelta != Play && scelta != Exit);
     
 
-    //Inizio gioco
+    // Inizio gioco
     if(scelta == Play)
         gioco();    
 
@@ -44,22 +44,22 @@ int main(){
 void gioco(){
     bool endGame = false;
 
-    ///Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
+    // Chiamate di sistema per inizializzare le funzioni che serviranno successivamente
     while(!endGame){
-        //Attivazione dei colori nel terminale
+        // Attivazione dei colori nel terminale
         start_color(); 
         use_default_colors(); 
         srand(time(NULL));
 
 
-        ///Creazione finestre
+        // Creazione finestre
         WINDOW *taneWnd = newwin(H_TANE, COLS, 0, 0);
         WINDOW *spondaSuperiore = newwin(H_SPONDA_SUPERIORE, COLS, H_TANE, 0);
         WINDOW *fiume = newwin(LINES - (H_TANE + H_SPONDA_SUPERIORE + H_SPONDA_INFERIORE + H_STATS_WD), COLS, H_TANE + H_SPONDA_SUPERIORE, 0);
         WINDOW *spondaInferiore = newwin(H_SPONDA_INFERIORE, COLS, H_TANE + H_SPONDA_SUPERIORE + LINES - (H_TANE + H_SPONDA_SUPERIORE + H_SPONDA_INFERIORE + H_STATS_WD), 0);
         WINDOW *stats = newwin(H_STATS_WD, COLS, LINES - H_STATS_WD, 0);
 
-        ///Inizializzazione colori
+        // Inizializzazione colori
         init_pair(Sponda, COLOR_YELLOW, COLOR_YELLOW);
         init_pair(TaneBkgd, COLOR_BLACK, COLOR_GREEN);
         init_pair(Fiume, COLOR_GREEN, COLOR_CYAN);
@@ -84,7 +84,7 @@ void gioco(){
         init_pair(ProiettileColor, COLOR_BLACK, ProiettileBkgd);
 
 
-        //Colorazione finestre
+        // Colorazione finestre
         wbkgd(spondaInferiore, COLOR_PAIR(Sponda));
         wbkgd(spondaSuperiore, COLOR_PAIR(Sponda));
         wbkgd(taneWnd, COLOR_PAIR(TaneBkgd));
@@ -93,7 +93,7 @@ void gioco(){
         box(stats, ACS_VLINE, ACS_HLINE);
         
 
-        //Variabili utili al funzionamento del gioco
+        // Variabili utili al funzionamento del gioco
         Entity temp, rana;
         int dirCorsie[N_CORSIE];
         int velCorsie[N_CORSIE] = {VEL_CORSIE};
@@ -105,14 +105,14 @@ void gioco(){
 
         FILE *fp;
 
-        //Inizializzazione direzione corsie
+        // Inizializzazione direzione corsie
         dirCorsie[0] = rand()%2; // 0 corrisponde ad andare verso sinistra (verrà poi modificato in -1), 1 verso destra
         if(dirCorsie[0] == 0) dirCorsie[0] = -1;
         for (int i = 1; i < N_CORSIE; i++){
             dirCorsie[i] = dirCorsie[i-1]*(-1);
         }
 
-        //Inizializzazione tane
+        // Inizializzazione tane
         Tana tane[N_TANE] = {0};
         for (int i = 0; i < N_TANE; i++){
             tane[i].yUp = 0;
@@ -128,10 +128,10 @@ void gioco(){
         }
         
 
-        initializeSync(); //Inizializza i semafori e mutex per la sincronizzazione dei thread
+        initializeSync(); // Inizializza i semafori e mutex per la sincronizzazione dei thread
 
 
-        // //Inizializzazione processo rana
+        // Inizializzazione thread rana
         pthread_t threadRana;
         killRana = false;
         if(pthread_create(&threadRana, NULL, movRana, NULL) != 0){
@@ -143,21 +143,22 @@ void gioco(){
         while(!gameOver && !win && !quit){
             roundOver = false;
             
-            ///Creazione personaggi
+            // Creazione personaggi
             ranaIsDead = false;
         
-            //Set posizione rana a inizio manche
+            // Set posizione rana a inizio manche
             rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
             rana.xRight = rana.xLeft + LUNGHEZZA_RANA - 1;
             rana.yUp = LINES - 5;
             rana.yDown = rana.yUp + ALTEZZA_RANA - 1;
             
+            // Aggiornamento del thread rana
             startManche = true;
             ranaIn(rana);
 
             
 
-            //Inizializzazione processi coccodrillo
+            // Inizializzazione threads coccodrilli
             pthread_t threadCoccodrilli[N_COCCODRILLI_MAX] = {};
             Entity coccodrilli[N_COCCODRILLI_MAX] = {};
             int nCoccodrilliCorsia[N_CORSIE] = {};
@@ -187,11 +188,10 @@ void gioco(){
                 }
                 
                 coccodrilli[i].id = threadCoccodrilli[i];
-
                 nCoccodrilliCorsia[i%N_CORSIE]++;
             }
 
-            //Granate
+            // Granate
             pthread_t threadGranate[N_GRANATE];
             Entity granate[N_GRANATE];
             bool granataKilled[N_GRANATE];
@@ -288,14 +288,11 @@ void gioco(){
                                     bool sparo = false;
                                     if(nProiettili < MAX_PROIETTILI){
                                         for (int j = 0; j < MAX_PROIETTILI && !sparo; j++){
-                                            fp = fopen("debug.txt", "a");
-                                            fprintf(fp, "Coccodrillo: %d - Proiettile: %d\n", i, j);
-                                            fclose(fp);
 
                                             if(proiettiliKilled[j]){
                                                 proiettiliSpawn[j] = coccodrilli[i];
                                                 int aux = proiettiliSpawn[j].corsia;
-                                                proiettiliSpawn[j].corsia = dirCorsie[proiettiliSpawn[j].corsia];    //Imposto temporaneamente il parametro corsia di rana a 1, in modo da poterlo utilizzare per dire al proiettile di doversi
+                                                proiettiliSpawn[j].corsia = dirCorsie[proiettiliSpawn[j].corsia];   //Imposto temporaneamente il parametro corsia al valore della direzione della corsia corrispondente, in modo da poterlo utilizzare per dire al proiettile in che direzione muoversi
                                                 nProiettili++;
                                                 sparo = true;
                                                 
@@ -304,13 +301,12 @@ void gioco(){
                                                     exit(1);
                                                 }
 
-                                                // fp = fopen("debug.txt", "a");
-                                                // fprintf(fp, "Proiettile fallito %d\n", j);
-                                                // fclose(fp);
-
                                                 proiettili[j].id = threadProiettili[j];
+                                                proiettiliSpawn[j].id = -1;
+                                                // L'id di proiettiliSpawn viene impostato a -1 in modo che il thread proiettile non venga subito aggiornato, in quanto il proiettile è stato appena creato e non ha ancora una posizione valida
                                                 proiettiliKilled[j] = false;
                                             }
+
                                         }
                                     }
                                     break;
@@ -328,6 +324,8 @@ void gioco(){
                     for (int i = 0; i < MAX_PROIETTILI; i++){
                         if(pthread_equal(temp.id, proiettili[i].id)){
                             proiettili[i] = temp;
+                            proiettiliSpawn[i].id = 0;
+                            // Una volta che il proiettile è stato aggiornato la prima volta, aggiorno l'id di proiettiliSpawn per far capire al resto del programma che può iniziare a fare i controlli sulla posizione del proiettile
                         }
                     }
                 }
@@ -455,6 +453,8 @@ void gioco(){
                                 granataKilled[i] = true;
                                 proiettiliKilled[j] = true;
 
+                                proiettiliSpawn[j].id = -1; // Imposto l'id del proiettile a -1 per indicare che è stato rimosso
+
                                 points += EXPLOSION_POINTS;
                                 nGranate--;
                                 nProiettili--;
@@ -487,7 +487,7 @@ void gioco(){
                 // Controllo morte proiettile per uscita dallo schermo
                 if(nProiettili > 0){
                     for (int i = 0; i < MAX_PROIETTILI; i++){
-                        if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i]){
+                        if((proiettili[i].xLeft < 0 || proiettili[i].xRight > COLS) && !proiettiliKilled[i] && proiettiliSpawn[i].id != -1){
                             // Se il proiettile è fuori dallo schermo, viene ucciso e rimosso
                             if(pthread_cancel(threadProiettili[i])!= 0){
                                 perror("Errore uccisione proiettile bordo");
@@ -499,6 +499,7 @@ void gioco(){
                                 exit(1);
                             }
                             proiettiliKilled[i] = true;
+                            proiettiliSpawn[i].id = -1; // Imposto l'id del proiettile a -1 per indicare che è stato rimosso
                             nProiettili--;
                         }
                     }
@@ -558,7 +559,6 @@ void gioco(){
                 printTane(N_TANE, tane, taneWnd);
                 
         
-
                 // Calcolo del tempo rimanente
                 time(&actual);
                 t = MAX_DUR_MANCHE + totalPause - (int)difftime(actual, start);
@@ -652,6 +652,7 @@ void gioco(){
                         exit(1);
                     }
                     proiettiliKilled[i] = true;
+                    proiettiliSpawn[i].id = -1; // Imposto l'id del proiettile a -1 per indicare che è stato rimosso
                     nProiettili--;
                 }
             }

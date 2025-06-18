@@ -23,12 +23,12 @@ void* movGranata(void* aux){
     while(1){
         entityPause(); // Controlla se la pausa è attiva, e se lo è, attende la ripresa
         
-        //Sposta la granata in base alla direzione della corsia
+        // Sposta la granata in base alla direzione della corsia
         granata.xLeft += dir;
         granata.xRight += dir;
         
         usleep(65000);
-        bufferIn(granata); //Inserisce la granata nel buffer
+        bufferIn(granata); // Inserisce la granata nel buffer
     }
 }
 
