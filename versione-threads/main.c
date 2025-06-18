@@ -102,7 +102,6 @@ void gioco(){
         int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, nGranate = 0, idCoccodrillo = -1;
         time_t actual, start, pauseStart, pauseEnd;
 
-        FILE *fp;
 
         // Inizializzazione direzione corsie
         dirCorsie[0] = rand()%2; // 0 corrisponde ad andare verso sinistra (verrà poi modificato in -1), 1 verso destra

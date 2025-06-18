@@ -1,5 +1,5 @@
-frogger.out: main.o entities.o macro.o rana.o coccodrillo.o tane.o granata.o proiettile.o menu.o
-	gcc main.o entities.o rana.o coccodrillo.o tane.o granata.o macro.o proiettile.o menu.o -lncurses -lpthread -o frogger.out
+frogger.out: clean main.o entities.o macro.o rana.o coccodrillo.o tane.o granata.o proiettile.o menu.o 
+	gcc main.o entities.o rana.o coccodrillo.o tane.o granata.o macro.o proiettile.o menu.o -lncurses -lpthread -o frogger.out 
 main.o: macro.h main.c
 	gcc -c main.c 
 entities.o: entities.h entities.c
@@ -19,4 +19,4 @@ macro.o: macro.h macro.c
 menu.o: macro.h menu.h menu.c
 	gcc -c menu.c
 clean:
-	rm -f *.o	#Non riesco a farla funzionare
+	rm -f *.o
