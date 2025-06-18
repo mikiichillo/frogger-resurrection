@@ -438,13 +438,13 @@ void gioco(){
                                 }
 
                                 // Terminazione thread proiettile
-                                if(pthread_cancel(threadProiettili[i])!= 0){
+                                if(pthread_cancel(threadProiettili[j])!= 0){
                                     perror("Errore uccisione proiettile in partita");
                                     exit(1);
                                 }
                                 // Attesa della terminazione thread proiettile
-                                if(pthread_join(threadProiettili[i], NULL)!= 0){
-                                    perror("Errore join proiettile bordo");
+                                if(pthread_join(threadProiettili[j], NULL)!= 0){
+                                    perror("Errore join proiettile");
                                     exit(1);
                                 }
 
