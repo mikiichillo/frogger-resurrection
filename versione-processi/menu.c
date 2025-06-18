@@ -12,7 +12,7 @@ int menu(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    init_pair(26, COLOR_GREEN, COLOR_BLACK);
+    init_pair(TitleColor, COLOR_GREEN, COLOR_BLACK);
 
 
 
@@ -38,11 +38,11 @@ int menu(){
         int righe = sizeof(ascii) / sizeof(ascii[0]);
 
         //Stampa del titolo
-        wattron(stdscr, COLOR_PAIR(26));
+        wattron(stdscr, COLOR_PAIR(TitleColor));
         for (int i = 0; i < righe; i++) {
             mvwprintw(stdscr, i + 2, 10, "%s", ascii[i]);  // Riga + colonna per padding
         }
-        wattroff(stdscr, COLOR_PAIR(26));
+        wattroff(stdscr, COLOR_PAIR(TitleColor));
 
 
 
@@ -51,6 +51,7 @@ int menu(){
             case KEY_UP:  if(scelta - 1 >= Play){scelta--;} else {scelta = Exit;} break;         
             case KEY_DOWN: if(scelta + 1 <= Exit){scelta++;} else {scelta = Play;} break;
             case '\n': if(scelta >= Play && scelta <= Exit){check = false;} break;
+            case ESCAPE: scelta = Exit; check = false; break;
             default: break;
         }
 
@@ -82,7 +83,6 @@ int menu(){
         
         
         wrefresh(stdscr);
-        // wbkgd(stdscr, );
 
         usleep(10000);
     }
@@ -188,15 +188,15 @@ int pausa(){
     int msg_len = strlen(msg[0]);
 
     // Crea una nuova finestra larga quanto il messaggio, posizionata al centro
-    WINDOW *pause_win = newwin(2, msg_len, LINES / 2, 20);
+    WINDOW *pause_win = newwin(N_RIGHE + 2, msg_len + 2, LINES / 2 - 4, 20);
 
     // Visualizza il messaggio in grassetto nella finestra
     wattron(pause_win, A_BOLD);
-    for (int i = 0; i < N_RIGHE; i++)
-    {
-        mvwprintw(pause_win, i, 0, "%s", msg[i]);
+    for (int i = 0; i < N_RIGHE; i++){
+        mvwprintw(pause_win, i+1, 1, "%s", msg[i]);
     }
     wattroff(pause_win, A_BOLD);
+    box(pause_win, ACS_VLINE, ACS_HLINE);
     wrefresh(pause_win);
 
     int c;

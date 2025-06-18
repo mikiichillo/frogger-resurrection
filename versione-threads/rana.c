@@ -10,7 +10,7 @@ void* movRana(){
     keypad(stdscr, true);
     nodelay(stdscr, true);
 
-    while(!killRana) {
+    while(1) {
         rana.input = None;
 
         entityPause(); // Controlla se la pausa è attiva, e se lo è, attende la ripresa
@@ -49,7 +49,6 @@ void* movRana(){
         	bufferIn(rana); // Inserisce la rana nel buffer se ha effettuato un'azione
         
     }
-    pthread_exit(NULL);
 }
 
 void printRana(Entity rana, WINDOW *finestra, int distance){

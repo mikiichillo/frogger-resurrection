@@ -15,10 +15,6 @@ void movGranata(Entity spawn){
     } else if(dir == -1){
         granata.xRight = granata.xLeft = spawn.xLeft;
     }
-
-    // if(write(pipefd[1], &granata, sizeof(granata)) == -1){
-    //     perror("Errore scrittura pipe granata");
-    // }
     
     granata.input = Movimento;
 

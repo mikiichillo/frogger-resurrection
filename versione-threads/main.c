@@ -98,9 +98,8 @@ void gioco(){
         int dirCorsie[N_CORSIE];
         int velCorsie[N_CORSIE] = {VEL_CORSIE};
         
-        bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, ranaSuCoccodrillo = false, granataSparata = false;
-        int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, nGranate = 0;
-        int idCoccodrillo = -1;
+        bool quit = false, roundOver, dead, gameOver = false, win = false, collisioneCoccodrilli = false, granataSparata = false;
+        int vite = N_VITE, points = 0, taneChiuse = 0, t, tP = 0, totalPause = 0,  movOnCoccodrillo, nGranate = 0, idCoccodrillo = -1;
         time_t actual, start, pauseStart, pauseEnd;
 
         FILE *fp;
@@ -133,7 +132,6 @@ void gioco(){
 
         // Inizializzazione thread rana
         pthread_t threadRana;
-        killRana = false;
         if(pthread_create(&threadRana, NULL, movRana, NULL) != 0){
             perror("Errore generazione thread Rana.\n");
             exit(1);
@@ -144,7 +142,6 @@ void gioco(){
             roundOver = false;
             
             // Creazione personaggi
-            ranaIsDead = false;
         
             // Set posizione rana a inizio manche
             rana.xLeft = (COLS/2 - LUNGHEZZA_RANA/2);
@@ -194,9 +191,9 @@ void gioco(){
             // Granate
             pthread_t threadGranate[N_GRANATE];
             Entity granate[N_GRANATE];
-            bool granataKilled[N_GRANATE];
+            bool granataKilled[N_GRANATE];  // Aiuta a gestire la creazione e distruzione delle granate
             for(int i = 0; i < N_GRANATE; i++){
-                granataKilled[i] = true; // Aiuta a gestire la creazione e distruzione delle granate
+                granataKilled[i] = true; // Inizializzo lo stato delle granate come "libere" (non attive)
             }
 
             // Proiettili
@@ -387,7 +384,6 @@ void gioco(){
                         ranaIn(rana);
                         ranaOnCrocBool = true;
                     }
-
                 }
 
                 
@@ -565,12 +561,6 @@ void gioco(){
 
                 // Stampa delle statistiche
                 mvwprintw(stats, 1, 1, "Vite: %d - Tempo rimanente: %d - Tane chiuse: %d - Punti: %d", vite, t, taneChiuse, points);
-
-
-                for (int i = 0; i < MAX_PROIETTILI; i++)
-                {
-                    // mvwprintw(stats, 1, 1+i*2, "%d", proiettiliKilled[i]);
-                }
                 
 
                 // Controllo morte rana
@@ -657,8 +647,6 @@ void gioco(){
                 }
             }
             
-            ranaIsDead = true;
-
 
             // Aggiornamento dati partita
             if(dead){
@@ -674,10 +662,8 @@ void gioco(){
             // Controllo delle condizioni di fine gioco
             if(vite == 0){
                 gameOver = true;
-                killRana = true;
             } else if(taneChiuse == N_TANE){
                 win = true;
-                killRana = true;
             }
 
         }
@@ -749,7 +735,7 @@ void gioco(){
             
             wbkgd(endWnd, COLOR_PAIR(EndBkgd));
             
-            usleep(100000); // Breve attesa per mostrare il messaggio finale
+            usleep(1000000); // Breve attesa per mostrare il messaggio finale
 
             // Mostra il messaggio finale una sola volta e attende il tasto 'q' o 'r'
             werase(endWnd);

@@ -45,7 +45,7 @@
 #define PROB_SPARO_PROIETTILE 10 //Più il numero è alto, meno le probabilità che un coccodrillo spari un proiettile saranno alte
 
 
-typedef enum {Sponda = 8, TaneBkgd, Tane, TaneClosedBkgd, TaneClosed, Fiume, EndBkgd, WinColor, LoseColor, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataBkgd, GranataColor, ProiettileBkgd, ProiettileColor, Stats} Colori;
+typedef enum {Sponda = 8, TaneBkgd, Tane, TaneClosedBkgd, TaneClosed, Fiume, EndBkgd, WinColor, LoseColor, RanaBkgd, RanaColor, CoccodrilloLine, CoccodrilloColor,  GranataBkgd, GranataColor, ProiettileBkgd, ProiettileColor, Stats, TitleColor} Colori;
 typedef enum {None, Movimento, Sparo, SparoCroc, Pausa, Escape} tipoInput;
 
 extern int pipefd[2];       //Pipe di comunicazione da processi figli a processo padre

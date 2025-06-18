@@ -6,7 +6,7 @@ pthread_cond_t cond;
 
 Entity buffer[N_THREADS], ranaOnCroc;
 int in, out;
-bool ranaOnCrocBool = false, startManche = false, pausaOn = false, killRana = false, ranaIsDead = false;
+bool ranaOnCrocBool = false, startManche = false, pausaOn = false, ranaIsDead = false;
 
 void initializeSync(){
     // Inizializzazione mutex

@@ -81,7 +81,6 @@ int menu(){
         
         
         wrefresh(stdscr);
-        // wbkgd(stdscr, );
 
         usleep(10000);
     }
